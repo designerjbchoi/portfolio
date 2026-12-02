@@ -182,14 +182,14 @@ body.page-nmm {
 .item-name {
     display: block;
     padding-top: 2px;
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 700;
+    font-family: "Zilla Slab", var(--mono);
+    font-size: 17px;
+    font-weight: 600;
 }
 
 .item-type {
     display: block;
-    margin-top: 4px;
+    margin-top: 5px;
     font-size: 13px;
     font-weight: 200;
     letter-spacing: 0.5px;
