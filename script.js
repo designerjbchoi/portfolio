@@ -24,6 +24,59 @@ document.addEventListener('DOMContentLoaded', () => {
         grid.append(link);
     });
 
+    document.querySelectorAll('.section-description, .cg-row li, .section-subtitle').forEach(block => {
+        const nodes = [];
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        const map = [];
+        let text = '';
+        nodes.forEach((node, n) => {
+            for (let i = 0; i < node.data.length; i++) map.push([n, i]);
+            text += node.data;
+        });
+        const ends = [...text.matchAll(/[.?!:]["')\]]*(?=\s|$)/g)].map(m => m.index);
+        const last = text.search(/\S\s*$/);
+        if (last >= 0 && !ends.includes(last)) ends.push(last);
+        const glue = new Set();
+        const keep = new Set();
+        ends.forEach(end => {
+            let spaces = 0;
+            let i = end;
+            for (; i >= 0 && spaces < 2; i--) {
+                if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
+                if (text[i] === ' ') {
+                    glue.add(i);
+                    spaces++;
+                }
+                if (text[i] === '-') keep.add(i);
+            }
+        });
+        const chars = nodes.map(node => node.data.split(''));
+        glue.forEach(i => {
+            const [n, k] = map[i];
+            chars[n][k] = ' ';
+        });
+        nodes.forEach((node, n) => {
+            const data = chars[n].join('');
+            if (data !== node.data) node.data = data;
+        });
+        [...keep].sort((x, y) => y - x).forEach(i => {
+            const [n, k] = map[i];
+            const node = nodes[n];
+            if (node.data[k] !== '-' || node.parentElement.classList.contains('nowrap')) return;
+            let start = k;
+            let stop = k;
+            while (start > 0 && !/\s/.test(node.data[start - 1])) start--;
+            while (stop < node.data.length && !/\s/.test(node.data[stop])) stop++;
+            const range = document.createRange();
+            range.setStart(node, start);
+            range.setEnd(node, stop);
+            const span = document.createElement('span');
+            span.className = 'nowrap';
+            range.surroundContents(span);
+        });
+    });
+
     const rewindVideos = document.querySelectorAll('.yt-rewind');
     if (rewindVideos.length) {
         window.onYouTubeIframeAPIReady = () => rewindVideos.forEach(box => {
