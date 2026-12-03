@@ -195,6 +195,14 @@
         align-self: start;
         font-family: var(--sans);
         text-align: center;
+        transition: color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+        .portfolio-item:hover .item-title,
+        .portfolio-item:focus-visible .item-title {
+            color: #4351c8;
+        }
     }
 
     .item-name {
