@@ -534,6 +534,16 @@
         font-size: 15px;
     }
 
+    .session-label {
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 500;
+        color: #555;
+        padding-top: 16px;
+        border-top: 1px solid #eaeaea;
+        margin-bottom: 24.8px;
+    }
+
     div:has(> .section-title) + :is(.cg-row, .project-detail, .image-stack, .grid-7-3):has(img, video, iframe, .cg-caption, .video-wrapper, .text-group-title),
     .cg-col > .section-title + :is(img, video, .video-wrapper) {
         margin-top: 40px;
@@ -789,7 +799,8 @@
         .section-description,
         .cg-row ul,
         .text-columns,
-        .text-group-title {
+        .text-group-title,
+        .session-label {
             max-width: 640px;
             margin-inline: auto;
         }
