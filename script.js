@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ends = [...text.matchAll(/[.?!:]["')\]]*(?=\s|$)/g)].map(m => m.index);
         const last = text.search(/\S\s*$/);
         if (last >= 0 && !ends.includes(last)) ends.push(last);
+        const blank = nodes.map(node => !/\S/.test(node.data));
         const glue = new Set();
         const keep = new Set();
         ends.forEach(end => {
@@ -94,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let i = end;
             for (; i >= 0 && spaces < 2; i--) {
                 if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
+                if (blank[map[i][0]]) break;
                 if (text[i] === ' ') {
                     glue.add(i);
                     spaces++;
