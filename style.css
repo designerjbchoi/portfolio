@@ -150,16 +150,31 @@
         letter-spacing: 0.5px;
         color: #000;
         text-decoration: none;
-        transition: opacity 0.2s ease;
+        position: relative;
     }
 
-    .main-nav.on-busy .nav-item:hover {
-        opacity: 1;
-        color: #666;
+    .nav-item::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        background: linear-gradient(90deg, #e8ffb0, #ffe45c, #ffab94, #e8ffb0) 0 0 / 200% 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-item:hover {
-        opacity: 0.6;
+    @media (hover: hover) {
+        .nav-item:hover::after {
+            transform: scaleX(1);
+            animation: underline-flow 1.2s linear infinite;
+        }
+    }
+
+    .nav-item:focus-visible::after {
+        transform: scaleX(1);
     }
 
     .intro-container {
@@ -237,7 +252,7 @@
         background: linear-gradient(90deg, #9df2c4, #8fd3ff, #c7b8ff, #9df2c4) 0 0 / 200% 100%;
         transform: scaleX(0);
         transform-origin: left;
-        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @media (hover: hover) {
@@ -258,11 +273,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .item-name::after {
+        .item-name::after,
+        .nav-item::after {
             transition: none;
         }
 
-        .portfolio-item:hover .item-name::after {
+        .portfolio-item:hover .item-name::after,
+        .nav-item:hover::after {
             animation: none;
         }
     }
