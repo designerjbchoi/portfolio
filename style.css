@@ -128,11 +128,15 @@
     .nav-item {
         font-family: var(--sans);
         font-size: 13px;
-        font-weight: 300;
+        font-weight: 400;
         letter-spacing: 0.5px;
         color: #000;
         text-decoration: none;
-        transition: opacity 0.2s ease;
+        transition: opacity 0.2s ease, text-shadow 0.3s ease;
+    }
+
+    .main-nav.on-busy .nav-item {
+        text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 4px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.5);
     }
 
     .nav-item:hover {
@@ -548,6 +552,49 @@
         font-size: 15px;
     }
 
+    .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 32px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .project-facts:has(+ .project-links) {
+        padding-bottom: 24px;
+    }
+
+    .project-facts + .project-links {
+        max-width: calc(min(1120px, 100%) - 184px);
+        margin-inline: auto;
+        padding-bottom: 60px;
+    }
+
+    .project-links a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .phone-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 56px 32px;
+        max-width: 1120px;
+        margin-inline: auto;
+    }
+
+    .phone-grid figure {
+        margin: 0;
+    }
+
+    .phone-grid video {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
     .session-label {
         font-family: var(--sans);
         font-size: 13px;
@@ -753,6 +800,16 @@
             grid-template-columns: 1fr;
             max-width: none;
             padding-bottom: 48px;
+        }
+
+        .project-facts + .project-links {
+            max-width: none;
+            padding-bottom: 48px;
+        }
+
+        .phone-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 16px;
         }
 
         .how-might-we-text {

@@ -57,6 +57,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const nav = document.querySelector('.main-nav');
+    if (nav) {
+        const dark = color => {
+            const [r, g, b, a = 1] = (color.match(/[\d.]+/g) || []).map(Number);
+            return a > 0.5 && 0.2126 * r + 0.7152 * g + 0.0722 * b < 180;
+        };
+        const busy = () => {
+            const box = nav.getBoundingClientRect();
+            const y = box.top + box.height / 2;
+            return [box.left + 2, box.left + box.width / 2, box.right - 2].some(x =>
+                document.elementsFromPoint(x, y).some(el => !nav.contains(el) &&
+                    (el.matches('img, video, iframe, canvas') || dark(getComputedStyle(el).backgroundColor))));
+        };
+        let navFrame;
+        const checkNav = () => nav.classList.toggle('on-busy', busy());
+        const queueNav = () => {
+            cancelAnimationFrame(navFrame);
+            navFrame = requestAnimationFrame(checkNav);
+        };
+        checkNav();
+        window.addEventListener('scroll', queueNav, { passive: true });
+        window.addEventListener('resize', queueNav);
+    }
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lazyVideos = reduceMotion ? [] : document.querySelectorAll('video[data-src]');
     const loadVideo = video => {
