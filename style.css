@@ -195,7 +195,7 @@
     .intro-container {
         display: flex;
         justify-content: center;
-        margin: 84px 0 48px;
+        margin: 84px 0 10px;
     }
 
     .intro-text {
