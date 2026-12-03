@@ -710,10 +710,13 @@
     }
 
     .toast {
+        /* only the hover line colours: titles (mint, sky, lavender) and nav (violet, berry, coral) */
         --toast-1: #9df2c4;
         --toast-2: #8fd3ff;
         --toast-3: #c7b8ff;
-        --toast-4: #e8ffb0;
+        --toast-4: #b65cff;
+        --toast-5: #ff4f8b;
+        --toast-6: #ff8a5c;
         position: fixed;
         top: 50%;
         left: 50%;
@@ -722,7 +725,7 @@
         gap: 6px;
         padding: 18px 30px;
         border-radius: 14px;
-        background: #f9fffb;
+        background: #fff;
         color: #000;
         text-align: center;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
@@ -744,7 +747,7 @@
     .toast::before {
         inset: 0;
         width: 300%;
-        background: linear-gradient(100deg, transparent 0%, var(--toast-4) 18%, var(--toast-1) 30%, var(--toast-2) 42%, var(--toast-3) 54%, transparent 72%);
+        background: linear-gradient(100deg, transparent 0%, var(--toast-1) 14%, var(--toast-2) 24%, var(--toast-3) 34%, var(--toast-4) 44%, var(--toast-5) 54%, var(--toast-6) 64%, transparent 78%);
     }
 
     .toast::after {
