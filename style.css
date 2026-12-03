@@ -600,17 +600,17 @@
     }
 
     .toast {
-        --toast-1: #ffe45c;
-        --toast-2: #8de6b4;
-        --toast-3: #a8b4ff;
-        --toast-4: #ffab94;
+        --toast-1: #9df2c4;
+        --toast-2: #8fd3ff;
+        --toast-3: #c7b8ff;
+        --toast-4: #e8ffb0;
         position: fixed;
         top: 50%;
         left: 50%;
         z-index: 10;
         display: grid;
         gap: 6px;
-        padding: 22px 34px;
+        padding: 18px 30px;
         border-radius: 14px;
         background: #fff;
         color: #000;
@@ -658,11 +658,6 @@
         font-family: var(--sans);
         font-size: 17px;
         font-weight: 500;
-    }
-
-    .toast span {
-        font-family: var(--mono);
-        font-size: 14px;
     }
 
     .toast.show {
