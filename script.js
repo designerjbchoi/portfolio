@@ -81,6 +81,25 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', queueNav);
     }
 
+    const mail = document.querySelector('.main-nav a[href^="mailto:"]');
+    if (mail && navigator.clipboard) {
+        const address = mail.getAttribute('href').slice(7);
+        const toast = document.createElement('p');
+        toast.className = 'toast';
+        toast.setAttribute('role', 'status');
+        document.body.append(toast);
+        let hide;
+        mail.addEventListener('click', event => {
+            event.preventDefault();
+            navigator.clipboard.writeText(address).then(() => {
+                toast.textContent = `Email copied: ${address}`;
+                toast.classList.add('show');
+                clearTimeout(hide);
+                hide = setTimeout(() => toast.classList.remove('show'), 2400);
+            }, () => { window.location.href = mail.href; });
+        });
+    }
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lazyVideos = reduceMotion ? [] : document.querySelectorAll('video[data-src]');
     const loadVideo = video => {

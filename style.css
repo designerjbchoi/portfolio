@@ -132,13 +132,11 @@
         letter-spacing: 0.5px;
         color: #000;
         text-decoration: none;
-        -webkit-text-stroke: 3px transparent;
-        paint-order: stroke fill;
-        transition: opacity 0.2s ease, -webkit-text-stroke-color 0.3s ease;
+        transition: opacity 0.2s ease, text-shadow 0.3s ease;
     }
 
     .main-nav.on-busy .nav-item {
-        -webkit-text-stroke-color: #fff;
+        text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 10px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.8);
     }
 
     .nav-item:hover {
@@ -595,6 +593,35 @@
         display: block;
         width: 100%;
         height: auto;
+    }
+
+    .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 32px;
+        z-index: 10;
+        padding: 10px 18px;
+        background: #000;
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translate(-50%, 8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+    }
+
+    .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .toast {
+            transform: translate(-50%, 0);
+        }
     }
 
     .session-label {
