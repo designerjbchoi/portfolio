@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = box.top + box.height / 2;
             return [box.left + 2, box.left + box.width / 2, box.right - 2].some(x =>
                 document.elementsFromPoint(x, y).some(el => !nav.contains(el) &&
-                    (el.matches('img, video, iframe, canvas') || dark(getComputedStyle(el).backgroundColor))));
+                    (el.matches('img, video, iframe, canvas') || getComputedStyle(el).backgroundImage !== 'none' || dark(getComputedStyle(el).backgroundColor))));
         };
         let navFrame;
         const checkNav = () => nav.classList.toggle('on-busy', busy());

@@ -128,15 +128,17 @@
     .nav-item {
         font-family: var(--sans);
         font-size: 13px;
-        font-weight: 400;
+        font-weight: 300;
         letter-spacing: 0.5px;
         color: #000;
         text-decoration: none;
-        transition: opacity 0.2s ease, text-shadow 0.3s ease;
+        -webkit-text-stroke: 3px transparent;
+        paint-order: stroke fill;
+        transition: opacity 0.2s ease, -webkit-text-stroke-color 0.3s ease;
     }
 
     .main-nav.on-busy .nav-item {
-        text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 4px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.5);
+        -webkit-text-stroke-color: #fff;
     }
 
     .nav-item:hover {
