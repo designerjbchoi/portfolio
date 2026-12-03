@@ -1,5 +1,5 @@
 const portfolioData = [
-    { title: 'Healthfirst', type: 'UX/UI, Design System, Marketing', image: 'healthfirst.jpg', size: [900, 506], width: 99.81 },
+    { title: 'Healthfirst', type: 'UX/UI, Design System, Print', image: 'healthfirst.jpg', size: [900, 506], width: 99.81 },
     { title: 'Safey', type: 'Product Design, User Research', video: 'safey.mp4', poster: 'safey-poster.jpg', size: [1000, 562], width: 99.76, shift: '1.075%' },
     { title: 'Snow Joe', type: 'UX/UI, Email, Social Media', video: 'snow-joe.mp4', poster: 'snow-joe-poster.jpg', size: [1000, 588], width: 95.52 },
     { title: 'SitEat', type: 'Product Design, User Research', video: 'siteat.mp4', poster: 'siteat-poster.jpg', size: [1000, 722], width: 86.06 },
