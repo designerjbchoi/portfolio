@@ -87,12 +87,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const toast = document.createElement('p');
         toast.className = 'toast';
         toast.setAttribute('role', 'status');
+        const title = document.createElement('b');
+        const text = document.createElement('span');
+        toast.append(title, text);
         document.body.append(toast);
         let hide;
         mail.addEventListener('click', event => {
             event.preventDefault();
             navigator.clipboard.writeText(address).then(() => {
-                toast.textContent = `Email copied: ${address}`;
+                title.textContent = 'Email copied';
+                text.textContent = address;
                 toast.classList.add('show');
                 clearTimeout(hide);
                 hide = setTimeout(() => toast.classList.remove('show'), 2400);
