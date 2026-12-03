@@ -645,12 +645,22 @@
     }
 
     .toast.show::before {
-        animation: toast-spread 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+        animation: toast-spread 1.4s cubic-bezier(0.6, 0, 0.3, 1) both;
+    }
+
+    .toast.show b {
+        animation: toast-text 1.4s cubic-bezier(0.6, 0, 0.3, 1) both;
     }
 
     @keyframes toast-spread {
         from {
             transform: translateX(-66%);
+        }
+    }
+
+    @keyframes toast-text {
+        from {
+            clip-path: inset(0 0 0 100%);
         }
     }
 
@@ -670,7 +680,8 @@
             transform: translate(-50%, -50%);
         }
 
-        .toast.show::before {
+        .toast.show::before,
+        .toast.show b {
             animation: none;
         }
     }
