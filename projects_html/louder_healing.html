@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=199c8167">
+    <link rel="stylesheet" href="../style.css?v=cdadcc65">
 </head>
 
 <body>
@@ -62,7 +62,7 @@
 
         <div class="cg-row">
             <div class="cg-col col-4 start-3">
-                <p class="section-description"><b class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></b><br>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner. It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In user testing, watching the flowers move with their favorite songs made people smile right away and gave them a calm, almost hypnotic break.</p>
+                <p class="section-description"><b class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></b><br>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner. It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In five informal tests, people watched closely and described the motion as "hypnotic". The tests also found four motion problems, and <strong>three changes in the final build</strong> fixed them: smoother tempo changes, more variety with a softer idle state, and separate drum detection.</p>
             </div>
         </div>
 
@@ -96,7 +96,7 @@
                     <li><b>Noise Stunts Plant Life:</b> Studies by Zaffaroni-Caorsi et al. (2026) and Phillips et al. (2021) show that constant man-made noise, such as traffic and industrial machines, delays seed germination, reduces photosynthetic efficiency, and disrupts plant ecosystems over the long term.</li>
                     <li><b>Music Helps Plants Thrive:</b> In contrast, Ye et al. (2023) and Sharan et al. (2025) found that harmonious sound waves and melodic music stimulate cell metabolism, activate key signal pathways (Ca²⁺ and glutamate), and increase plant growth and protein content.</li>
                 </ul>
-                <p class="section-description"><b class="desc-title">The Design Pivot: Closing the Emotional Loop</b>These studies show that music benefits plants, but little research has looked at the reverse. Can watching plants react to our favorite songs comfort us in return?</p>
+                <p class="section-description"><b class="desc-title">The Design Pivot: Turning the Question Around</b>These studies show that music benefits plants, but little research has looked at the reverse. Can watching plants react to our favorite songs comfort us in return?</p>
                 <p class="section-description">My hypothesis was that watching nature move to music we love would create a direct, positive emotional response. To test it, I built Louder Healing in TouchDesigner.</p>
             </div>
         </div>
@@ -126,7 +126,7 @@
                     <p class="section-description"><b class="desc-title">Real-Time Audio Analysis (CHOP)</b>To make the motion responsive, the system captures room sound and music playback through the built-in microphone. The audio runs through Audio Device, Math, Analyze, and Lag CHOPs, which extract volume, tempo, and beat hits and smooth the data to avoid sudden spikes.</p>
                     <p class="section-description"><b class="desc-title">Procedural Flora &amp; Botanical Modeling (POP)</b>Flower shapes and organic geometry are generated procedurally with TouchDesigner's POP network (Pattern, Skin, Twist, Circle, Copy, and Normal). Because they are procedural, the petals and stems bend organically with the incoming sound data.</p>
                     <p class="section-description"><b class="desc-title">Grass Dynamics &amp; Field Distribution (CHOP + POP X)</b>Grass motion uses a hybrid system: CHOP channels (Speed, Noise) drive the animation rate and sway speed. To scatter grass across the whole canvas, the setup uses POP X (Instancer, Randomize, Texture Falloff, and Remap Falloff), which gives dense instancing with varied directions without dropping the frame rate.</p>
-                    <p class="section-description"><b class="desc-title">Post-Processing &amp; Visual Fidelity (TOP)</b>The final image runs through a real-time TOP pipeline (Render, Bloom, Luma Blur, and OpenColorIO color calibration). It adds depth, a soft glow and accurate color to the raw geometry.</p>
+                    <p class="section-description"><b class="desc-title">Post-Processing &amp; Final Look (TOP)</b>The final image runs through a real-time TOP pipeline (Render, Bloom, Luma Blur, and OpenColorIO color calibration). It adds depth, a soft glow and accurate color to the raw geometry.</p>
                 </div>
                 <h3 class="text-group-title">Hardware &amp; Physical Setup</h3>
                 <p class="section-description">A 16-inch MacBook Pro (M5 Max) runs the rendering and the audio analysis, and its built-in microphones pick up the sound. A JBL SoundBar 2.0 MK2 plays the music, and a Samsung The Freestyle (2nd Gen) projects the plants onto the wall.</p>
@@ -274,10 +274,10 @@
                 <div class="text-columns hero-width">
                     <div>
                         <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P2</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large mb-4">Observation</b>The participant reacted with energy and joy. When the heavy bassline kicked in, her eyes widened and she pointed at the screen, noticing right away that the flowers changed with it. Her focused attention and bright expression showed that tight sync between beats and digital plants creates instant engagement and a better mood.</p>
+                        <p class="section-description align-observation"><b class="desc-title large mb-4">Observation</b>The participant reacted with energy and joy. When the heavy bassline kicked in, her eyes widened and she pointed at the screen, noticing right away that the flowers changed with it. Her focused attention and bright expression suggested that tight sync between beats and digital plants catches attention fast.</p>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>The session brought spontaneous laughter and deep fascination. She said she was completely lost in the visuals and could not take her eyes off the elements moving to the bass. This showed that the TouchDesigner network mapped audio to visuals precisely enough for people to link specific sounds to specific changes. Her response supported the core idea: watching plants move to music you enjoy can lift your mood right away.</p>
+                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>The session brought spontaneous laughter and close attention. She said she was completely lost in the visuals and could not take her eyes off the elements moving to the bass. This showed that the TouchDesigner network mapped audio to visuals precisely enough for people to link specific sounds to specific changes. Her response supported the core idea: watching plants move to music you enjoy can lift your mood right away.</p>
                     </div>
                 </div>
             </div>
@@ -349,7 +349,7 @@
                             <li><b>Procedural Variety &amp; Softened Idle State:</b> Expanded the procedural layout logic to create more plant variety over time, and added gentler easing curves for a calm, subtle breathing motion during silence.</li>
                             <li><b>Multi-Band Audio Separation:</b> Rebuilt the audio analysis pipeline to separate high-frequency percussion from melodic channels, so drum hits now drive their own micro-interactions.</li>
                         </ol>
-                        <p class="section-description"><b class="desc-title large mb-4">Core Takeaways on the Research Question</b>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience. So the final build added smooth beat interpolation and better audio separation to keep the calm, healing state unbroken.</p>
+                        <p class="section-description"><b class="desc-title large mb-4">Core Takeaways on the Research Question</b>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience. So the final build added smooth beat interpolation and better audio separation to keep the calm mood from breaking.</p>
                     </div>
                 </div>
             </div>
@@ -364,7 +364,7 @@
     </aside>
 
     <script src="../data.js?v=989415b2"></script>
-    <script src="../script.js?v=51a5d785"></script>
+    <script src="../script.js?v=433362ba"></script>
 </body>
 
 </html>

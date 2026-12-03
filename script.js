@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const slug = item => item.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
-    portfolioData.forEach(item => {
+    const addCard = item => {
         const link = document.createElement('a');
         link.className = 'portfolio-item';
         link.href = pageBase + slug(item) + '.html';
@@ -26,29 +26,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const title = document.createElement('p');
         title.className = 'item-title';
-        title.innerHTML = `<span class="item-name">${item.title}</span><span class="item-type">${item.type}</span>`;
+        const name = document.createElement('span');
+        name.className = 'item-name';
+        name.textContent = item.title;
+        const type = document.createElement('span');
+        type.className = 'item-type';
+        type.textContent = item.type;
+        title.append(name, type);
 
         link.append(thumb, title);
         grid.append(link);
-    });
+    };
 
+    // thumbnails in one row share the lowest bottom edge, so their titles line up
     const alignTitles = () => {
+        const cards = [...grid.children].map(item => ({ thumb: item.querySelector('.thumb'), title: item.querySelector('.item-title') }));
+        // reset every card before measuring any, so the browser lays out the grid once instead of once per card
+        cards.forEach(card => { card.thumb.style.marginBottom = ''; });
         const rows = new Map();
-        [...grid.children].forEach(item => {
-            const thumb = item.querySelector('.thumb');
-            thumb.style.marginBottom = '';
-            const key = Math.round(item.querySelector('.item-title').getBoundingClientRect().top);
+        cards.forEach(({ thumb, title }) => {
+            const key = Math.round(title.getBoundingClientRect().top);
             if (!rows.has(key)) rows.set(key, []);
             rows.get(key).push({ thumb, bottom: thumb.getBoundingClientRect().bottom });
         });
+        const gap = parseFloat(getComputedStyle(grid.firstElementChild).rowGap);
         rows.forEach(row => {
             const lowest = Math.max(...row.map(cell => cell.bottom));
             const average = row.reduce((sum, cell) => sum + lowest - cell.bottom, 0) / row.length;
-            const lift = Math.min(average, parseFloat(getComputedStyle(row[0].thumb.parentElement).rowGap));
+            const lift = Math.min(average, gap);
             row.forEach(cell => { cell.thumb.style.marginBottom = `${-lift}px`; });
         });
     };
     if (grid) {
+        portfolioData.forEach(addCard);
         let frame;
         alignTitles();
         window.addEventListener('resize', () => {
@@ -94,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault();
             navigator.clipboard.writeText(address).then(() => {
                 toast.classList.remove('show');
+                // reading the width forces a layout, so the animation starts again on a second click
                 void toast.offsetWidth;
                 toast.classList.add('show');
                 clearTimeout(hide);
@@ -119,7 +130,18 @@ document.addEventListener('DOMContentLoaded', () => {
         lazyVideos.forEach(loadVideo);
     }
 
-    document.querySelectorAll('.intro-text, .how-might-we-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption').forEach(block => {
+    // each block's original content, so the joins can be redone from scratch for a new column width
+    const originals = new Map();
+    const measure = document.createElement('canvas').getContext('2d');
+    const unglue = () => {
+        originals.forEach((kids, block) => {
+            if (block.isConnected) block.replaceChildren(...kids.map(kid => kid.cloneNode(true)));
+        });
+        originals.clear();
+    };
+    const glueAll = () => document.querySelectorAll('.intro-text, .how-might-we-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption').forEach(block => {
+        if (block.closest('.pc-screens, .pc-pair') && block.getBoundingClientRect().width < 200) return; // captions under small phones are too narrow for the line-break rule
+        if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
         const nodes = [];
         const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -135,18 +157,34 @@ document.addEventListener('DOMContentLoaded', () => {
         const blank = nodes.map(node => !/\S/.test(node.data));
         const glue = new Set();
         const keep = new Set();
+        // a joined phrase stays under 26 characters and narrower than this block, so it never runs past a narrow column
+        const longest = 26;
+        const width = block.getBoundingClientRect().width;
+        const style = getComputedStyle(block);
+        const spacing = parseFloat(style.letterSpacing) || 0;
+        measure.font = style.font || `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const upper = style.textTransform === 'uppercase';
+        const fits = phrase => measure.measureText(upper ? phrase.toUpperCase() : phrase).width + spacing * phrase.length <= width - 2;
+        const wordStart = space => {
+            let j = space - 1;
+            while (j >= 0 && !/\s/.test(text[j])) j--;
+            return j + 1;
+        };
         ends.forEach(end => {
-            let spaces = 0;
+            const spaces = [];
+            const hyphens = [];
             let i = end;
-            for (; i >= 0 && spaces < 2; i--) {
+            for (; i >= 0 && spaces.length < 2; i--) {
                 if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
                 if (blank[map[i][0]]) break;
-                if (text[i] === ' ') {
-                    glue.add(i);
-                    spaces++;
-                }
-                if (text[i] === '-') keep.add(i);
+                if (text[i] === ' ' && /[.?!:]["')\]]*$/.test(text.slice(Math.max(0, i - 3), i))) break;
+                if (text[i] === ' ') spaces.push(i);
+                if (text[i] === '-') hyphens.push(i);
             }
+            while (spaces.length && (end - wordStart(spaces[spaces.length - 1]) + 1 > longest || !fits(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)))) spaces.pop();
+            spaces.forEach(space => glue.add(space));
+            const from = wordStart(spaces.length ? spaces[spaces.length - 1] : end + 1);
+            hyphens.filter(h => h >= from).forEach(h => keep.add(h));
         });
         const chars = nodes.map(node => node.data.split(''));
         glue.forEach(i => {
@@ -172,6 +210,19 @@ document.addEventListener('DOMContentLoaded', () => {
             span.className = 'nowrap';
             range.surroundContents(span);
         });
+    });
+    glueAll();
+    let glueWidth = window.innerWidth;
+    let glueTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(glueTimer);
+        glueTimer = setTimeout(() => {
+            if (window.innerWidth === glueWidth) return;
+            glueWidth = window.innerWidth;
+            unglue();
+            glueAll();
+            window.dispatchEvent(new Event('reglue'));
+        }, 150);
     });
 
     const intro = document.querySelector('.intro-text');
@@ -205,31 +256,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             intro.style.width = `${best.size + 0.5}ch`;
         };
-        let introFrame;
         fitIntro();
         document.fonts?.ready.then(fitIntro);
-        window.addEventListener('resize', () => {
-            cancelAnimationFrame(introFrame);
-            introFrame = requestAnimationFrame(fitIntro);
-        });
+        // a new width redoes the joins, which move the line breaks, so the intro is fitted once after that
+        window.addEventListener('reglue', fitIntro);
     }
 
+    // YouTube videos return to their cover image when they end, instead of showing suggested videos
     const rewindVideos = document.querySelectorAll('.yt-rewind');
     if (rewindVideos.length) {
-        window.onYouTubeIframeAPIReady = () => rewindVideos.forEach(box => {
+        // each embed loads from youtube-nocookie first. The API only connects once the frame has loaded,
+        // so it never sends a message to a frame that is still blank
+        const frames = [...rewindVideos].map(box => {
             const videoId = box.dataset.video;
-            const player = new YT.Player(box, {
-                host: 'https://www.youtube-nocookie.com',
-                videoId,
-                playerVars: { rel: 0, playsinline: 1 },
+            const frame = document.createElement('iframe');
+            frame.className = 'video-iframe cg-embed';
+            frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.title = 'YouTube video';
+            const loaded = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+            box.replaceWith(frame);
+            return { frame, videoId, loaded };
+        });
+        window.onYouTubeIframeAPIReady = () => frames.forEach(({ frame, videoId, loaded }) => loaded.then(() => {
+            const player = new YT.Player(frame, {
                 events: {
+                    onReady: () => { frame.title = player.getVideoData().title || frame.title; },
                     onStateChange: event => {
                         if (event.data === YT.PlayerState.ENDED) player.cueVideoById(videoId);
                     }
                 }
             });
-            player.getIframe().className = 'video-iframe cg-embed';
-        });
+        }));
         const api = document.createElement('script');
         api.src = 'https://www.youtube.com/iframe_api';
         document.head.append(api);
@@ -245,4 +304,65 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.head.append(api);
     }
+
+    // charts and tables open at the full width of the screen when clicked
+    document.querySelectorAll('figure.pc').forEach(chart => {
+        const label = chart.getAttribute('aria-label') || 'Chart';
+        chart.tabIndex = 0;
+        chart.setAttribute('role', 'button');
+        chart.setAttribute('aria-label', `Open chart full screen: ${label}`);
+        const open = () => {
+            const width = chart.offsetWidth;
+            const height = chart.offsetHeight;
+            const room = window.innerWidth < 600 ? 24 : 48;
+            const scale = Math.max(1, (document.documentElement.clientWidth - room) / width);
+            const layer = document.createElement('div');
+            layer.className = 'pc-zoom';
+            layer.setAttribute('role', 'dialog');
+            layer.setAttribute('aria-modal', 'true');
+            layer.setAttribute('aria-label', label);
+            const stage = document.createElement('div');
+            stage.className = 'pc-zoom-stage';
+            stage.style.width = `${width * scale}px`;
+            stage.style.height = `${height * scale}px`;
+            const copy = chart.cloneNode(true);
+            copy.removeAttribute('tabindex');
+            copy.setAttribute('role', 'group');
+            copy.setAttribute('aria-label', label);
+            copy.style.width = `${width}px`;
+            copy.style.transform = `scale(${scale})`;
+            stage.append(copy);
+            const close = document.createElement('button');
+            close.className = 'pc-zoom-close';
+            close.setAttribute('aria-label', 'Close');
+            close.textContent = '×';
+            layer.append(close, stage);
+            document.body.append(layer);
+            document.documentElement.style.overflow = 'hidden';
+            const shut = () => {
+                layer.remove();
+                document.documentElement.style.overflow = '';
+                document.removeEventListener('keydown', onKey);
+                chart.focus();
+            };
+            // the close button is the only control in the dialog, so Tab stays on it
+            const onKey = event => {
+                if (event.key === 'Escape') shut();
+                if (event.key === 'Tab') {
+                    event.preventDefault();
+                    close.focus();
+                }
+            };
+            layer.addEventListener('click', shut);
+            document.addEventListener('keydown', onKey);
+            close.focus();
+        };
+        chart.addEventListener('click', open);
+        chart.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
+    });
 });
