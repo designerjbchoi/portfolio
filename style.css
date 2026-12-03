@@ -132,7 +132,7 @@
     }
 
     .main-nav.on-busy .nav-item {
-        text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 7px #fff, 0 0 11px #fff, 0 0 16px #fff, 0 0 24px rgba(255, 255, 255, 0.9);
+        text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px #fff, 0 0 13px #fff, 0 0 20px #fff, 0 0 30px #fff, 0 0 42px rgba(255, 255, 255, 0.9);
     }
 
     .main-nav.on-busy .nav-item:hover {
@@ -196,22 +196,40 @@
         align-self: start;
         font-family: var(--sans);
         text-align: center;
-        transition: color 0.2s ease;
-    }
-
-    @media (hover: hover) {
-        .portfolio-item:hover .item-title,
-        .portfolio-item:focus-visible .item-title {
-            color: #4351c8;
-        }
     }
 
     .item-name {
+        position: relative;
         display: block;
+        width: fit-content;
+        margin-inline: auto;
         padding-top: 2px;
         font-family: "Zilla Slab", var(--mono);
         font-size: 17px;
         font-weight: 600;
+    }
+
+    .item-name::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 3px;
+        background: linear-gradient(90deg, #9df2c4, #8fd3ff, #c7b8ff);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1);
+    }
+
+    @media (hover: hover) {
+        .portfolio-item:hover .item-name::after {
+            transform: scaleX(1);
+        }
+    }
+
+    .portfolio-item:focus-visible .item-name::after {
+        transform: scaleX(1);
     }
 
     .item-type {
