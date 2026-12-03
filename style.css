@@ -606,7 +606,7 @@
     }
 
     div:has(> .section-title) + :is(.cg-row, .project-detail, .image-stack, .grid-7-3):has(img, video, iframe, .cg-caption, .video-wrapper, .text-group-title),
-    .cg-col > .section-title + :is(img, video) {
+    .cg-col > .section-title + :is(img, video, .video-wrapper) {
         margin-top: 40px;
     }
 
