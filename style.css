@@ -645,11 +645,11 @@
     }
 
     .toast.show::before {
-        animation: toast-spread 1.4s cubic-bezier(0.6, 0, 0.3, 1) both;
+        animation: toast-spread 0.9s cubic-bezier(0.6, 0, 0.3, 1) both;
     }
 
     .toast.show b {
-        animation: toast-text 1.4s cubic-bezier(0.6, 0, 0.3, 1) both;
+        animation: toast-text 0.9s cubic-bezier(0.6, 0, 0.3, 1) both;
     }
 
     @keyframes toast-spread {
