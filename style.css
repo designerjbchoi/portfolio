@@ -126,7 +126,7 @@
     .main-nav::before {
         content: "";
         position: absolute;
-        inset: -7px -16px -12px;
+        inset: -10px -16px;
         z-index: -1;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.78);
@@ -159,7 +159,7 @@
         position: absolute;
         left: -2px;
         right: -2px;
-        height: 3px;
+        height: 2.5px;
         border-radius: 2px;
         background: linear-gradient(90deg, #b8e830, #ffcc00, #ff6f4a, #b8e830) 0 0 / 200% 100%;
         transform: scaleX(0);
@@ -168,7 +168,7 @@
     }
 
     .nav-item::before {
-        top: -3.5px;
+        top: -3.75px;
     }
 
     .nav-item::after {
@@ -259,7 +259,8 @@
         position: absolute;
         left: -3px;
         right: -3px;
-        height: 3px;
+        height: 3.25px;
+        border-radius: 2px;
         background: linear-gradient(90deg, #9df2c4, #8fd3ff, #c7b8ff, #9df2c4) 0 0 / 200% 100%;
         transform: scaleX(0);
         transform-origin: left;
@@ -267,7 +268,7 @@
     }
 
     .item-name::before {
-        top: 0;
+        top: -0.75px;
     }
 
     .item-name::after {
