@@ -86,12 +86,8 @@
         justify-content: center;
     }
 
-    .logo-link,
     .logo-img {
         display: block;
-    }
-
-    .logo-img {
         width: 72px;
         height: 72px;
         object-fit: contain;
