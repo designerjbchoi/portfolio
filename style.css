@@ -612,7 +612,7 @@
         gap: 6px;
         padding: 18px 30px;
         border-radius: 14px;
-        background: #fff;
+        background: #f9fffb;
         color: #000;
         text-align: center;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
@@ -632,13 +632,9 @@
     }
 
     .toast::before {
-        inset: -80%;
-        background:
-            radial-gradient(circle at 25% 30%, var(--toast-1) 0, transparent 38%),
-            radial-gradient(circle at 75% 28%, var(--toast-3) 0, transparent 40%),
-            radial-gradient(circle at 30% 75%, var(--toast-2) 0, transparent 40%),
-            radial-gradient(circle at 74% 74%, var(--toast-4) 0, transparent 40%);
-        animation: toast-drift 3s linear infinite;
+        inset: 0;
+        width: 300%;
+        background: linear-gradient(100deg, transparent 0%, var(--toast-4) 18%, var(--toast-1) 30%, var(--toast-2) 42%, var(--toast-3) 54%, transparent 72%);
     }
 
     .toast::after {
@@ -648,13 +644,30 @@
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    @keyframes toast-drift {
-        to {
-            transform: rotate(360deg);
+    .toast.show::before {
+        animation: toast-spread 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    .toast.show b {
+        animation: toast-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    @keyframes toast-spread {
+        from {
+            transform: translateX(-66%);
         }
     }
 
+    @keyframes toast-draw {
+        from {
+            clip-path: inset(0 0 0 100%);
+        }
+    }
+
+
     .toast b {
+        justify-self: center;
+        clip-path: inset(0 0 0 0);
         font-family: var(--sans);
         font-size: 17px;
         font-weight: 500;
@@ -670,7 +683,8 @@
             transform: translate(-50%, -50%);
         }
 
-        .toast::before {
+        .toast.show::before,
+        .toast.show b {
             animation: none;
         }
     }

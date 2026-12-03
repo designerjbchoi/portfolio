@@ -93,9 +93,11 @@ document.addEventListener('DOMContentLoaded', () => {
         mail.addEventListener('click', event => {
             event.preventDefault();
             navigator.clipboard.writeText(address).then(() => {
+                toast.classList.remove('show');
+                void toast.offsetWidth;
                 toast.classList.add('show');
                 clearTimeout(hide);
-                hide = setTimeout(() => toast.classList.remove('show'), 2400);
+                hide = setTimeout(() => toast.classList.remove('show'), 2800);
             }, () => { window.location.href = mail.href; });
         });
     }
