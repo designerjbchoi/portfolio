@@ -604,14 +604,46 @@
         gap: 6px;
         padding: 22px 34px;
         border-radius: 14px;
-        background: #dfe3ff;
+        background: #fbfaf7;
         color: #000;
+        overflow: hidden;
+        isolation: isolate;
         text-align: center;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
         opacity: 0;
         transform: translate(-50%, -50%) scale(0.97);
         transition: opacity 0.25s ease, transform 0.25s ease;
         pointer-events: none;
+    }
+
+    .toast::before,
+    .toast::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+    }
+
+    .toast::before {
+        inset: -60%;
+        background:
+            radial-gradient(circle at 22% 30%, #fff1a0 0, transparent 42%),
+            radial-gradient(circle at 78% 26%, #dce2ff 0, transparent 46%),
+            radial-gradient(circle at 30% 78%, #d4f1dc 0, transparent 46%),
+            radial-gradient(circle at 76% 76%, #ffd9c8 0, transparent 46%);
+        animation: toast-drift 7s ease-in-out infinite alternate;
+    }
+
+    .toast::after {
+        inset: 0;
+        opacity: 0.2;
+        mix-blend-mode: multiply;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes toast-drift {
+        to {
+            transform: rotate(40deg) scale(1.15);
+        }
     }
 
     .toast b {
@@ -633,6 +665,10 @@
     @media (prefers-reduced-motion: reduce) {
         .toast {
             transform: translate(-50%, -50%);
+        }
+
+        .toast::before {
+            animation: none;
         }
     }
 
