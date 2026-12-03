@@ -232,7 +232,8 @@
 
     .intro-text {
         font-family: var(--mono);
-        font-size: 15px;
+        font-size: 13px;
+        /* the width is set in characters, so the lines keep the same breaks at this size */
         /* the 404 page sets this text as its heading, at the same plain weight */
         font-weight: 400;
         line-height: 1.6;
