@@ -126,10 +126,10 @@
                     <p class="section-description"><b class="desc-title">Real-Time Audio Analysis (CHOP)</b>To make the motion responsive, the system captures room sound and music playback through the built-in microphone. The audio runs through Audio Device, Math, Analyze, and Lag CHOPs, which extract volume, tempo, and beat hits and smooth the data to avoid sudden spikes.</p>
                     <p class="section-description"><b class="desc-title">Procedural Flora &amp; Botanical Modeling (POP)</b>Flower shapes and organic geometry are generated procedurally with TouchDesigner's POP network (Pattern, Skin, Twist, Circle, Copy, and Normal). Because they are procedural, the petals and stems bend organically with the incoming sound data.</p>
                     <p class="section-description"><b class="desc-title">Grass Dynamics &amp; Field Distribution (CHOP + POP X)</b>Grass motion uses a hybrid system: CHOP channels (Speed, Noise) drive the animation rate and sway speed. To scatter grass across the whole canvas, the setup uses POP X (Instancer, Randomize, Texture Falloff, and Remap Falloff), which gives dense instancing with varied directions without dropping the frame rate.</p>
-                    <p class="section-description"><b class="desc-title">Post-Processing &amp; Visual Fidelity (TOP)</b>The final image runs through a real-time TOP pipeline (Render, Bloom, Luma Blur, and OpenColorIO color calibration) that adds depth, a soft glow and accurate color to the raw geometry.</p>
+                    <p class="section-description"><b class="desc-title">Post-Processing &amp; Visual Fidelity (TOP)</b>The final image runs through a real-time TOP pipeline (Render, Bloom, Luma Blur, and OpenColorIO color calibration). It adds depth, a soft glow and accurate color to the raw geometry.</p>
                 </div>
                 <h3 class="text-group-title">Hardware &amp; Physical Setup</h3>
-                <p class="section-description">A 16-inch MacBook Pro (M5 Max) runs the rendering and the audio analysis, its built-in microphones listen, a JBL SoundBar 2.0 MK2 plays the music, and a Samsung The Freestyle (2nd Gen) projects the plants onto the wall.</p>
+                <p class="section-description">A 16-inch MacBook Pro (M5 Max) runs the rendering and the audio analysis, and its built-in microphones pick up the sound. A JBL SoundBar 2.0 MK2 plays the music, and a Samsung The Freestyle (2nd Gen) projects the plants onto the wall.</p>
             </div>
         </div>
 
@@ -155,7 +155,7 @@
 
         <div>
             <h2 class="section-title mt-140 mb-16">
-                Final Wall Projection Showcase</h2>
+                Final Wall Projection</h2>
         </div>
 
         <div class="cg-row">
@@ -410,7 +410,7 @@
                             <li><b>Procedural Variety &amp; Softened Idle State:</b> Expanded the procedural layout logic to create more plant variety over time, and added gentler easing curves for a calm, subtle breathing motion during silence.</li>
                             <li><b>Multi-Band Audio Separation:</b> Rebuilt the audio analysis pipeline to separate high-frequency percussion from melodic channels, so drum hits now drive their own micro-interactions.</li>
                         </ol>
-                        <p class="section-description"><b class="desc-title large mb-4">Core Takeaways on the Research Question</b>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience, so smooth beat interpolation and better audio separation in the final build were essential to keep the calm, healing state unbroken.</p>
+                        <p class="section-description"><b class="desc-title large mb-4">Core Takeaways on the Research Question</b>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience. So the final build added smooth beat interpolation and better audio separation to keep the calm, healing state unbroken.</p>
                     </div>
                 </div>
             </div>
