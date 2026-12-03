@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 void toast.offsetWidth;
                 toast.classList.add('show');
                 clearTimeout(hide);
-                hide = setTimeout(() => toast.classList.remove('show'), 2800);
+                hide = setTimeout(() => toast.classList.remove('show'), 2400);
             }, () => { window.location.href = mail.href; });
         });
     }

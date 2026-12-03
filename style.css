@@ -645,11 +645,7 @@
     }
 
     .toast.show::before {
-        animation: toast-spread 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
-    }
-
-    .toast.show b {
-        animation: toast-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+        animation: toast-spread 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
     }
 
     @keyframes toast-spread {
@@ -658,16 +654,7 @@
         }
     }
 
-    @keyframes toast-draw {
-        from {
-            clip-path: inset(0 0 0 100%);
-        }
-    }
-
-
     .toast b {
-        justify-self: center;
-        clip-path: inset(0 0 0 0);
         font-family: var(--sans);
         font-size: 17px;
         font-weight: 500;
@@ -683,8 +670,7 @@
             transform: translate(-50%, -50%);
         }
 
-        .toast.show::before,
-        .toast.show b {
+        .toast.show::before {
             animation: none;
         }
     }
