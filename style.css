@@ -710,13 +710,11 @@
     }
 
     .toast {
-        /* only the hover line colours: titles (mint, sky, lavender) and nav (violet, berry, coral) */
+        /* hover line colours only, without the dark violet and the red berry, so it never reads as a warning */
         --toast-1: #9df2c4;
         --toast-2: #8fd3ff;
         --toast-3: #c7b8ff;
-        --toast-4: #b65cff;
-        --toast-5: #ff4f8b;
-        --toast-6: #ff8a5c;
+        --toast-4: #ff8a5c;
         position: fixed;
         top: 50%;
         left: 50%;
@@ -747,7 +745,7 @@
     .toast::before {
         inset: 0;
         width: 300%;
-        background: linear-gradient(100deg, transparent 0%, var(--toast-1) 14%, var(--toast-2) 24%, var(--toast-3) 34%, var(--toast-4) 44%, var(--toast-5) 54%, var(--toast-6) 64%, transparent 78%);
+        background: linear-gradient(100deg, transparent 0%, var(--toast-1) 16%, var(--toast-2) 28%, var(--toast-3) 40%, var(--toast-4) 54%, transparent 72%);
     }
 
     .toast::after {
