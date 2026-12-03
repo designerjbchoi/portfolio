@@ -126,7 +126,7 @@
     .main-nav::before {
         content: "";
         position: absolute;
-        inset: -10px -16px;
+        inset: -9.25px -16px -10.25px;
         z-index: -1;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.78);
@@ -161,18 +161,20 @@
         right: -2px;
         height: 2.5px;
         border-radius: 2px;
-        background: linear-gradient(90deg, #b8e830, #ffcc00, #ff6f4a, #b8e830) 0 0 / 200% 100%;
+        background: linear-gradient(90deg, #ff8a5c, #ff4f8b, #b65cff, #ff8a5c) 0 0 / 200% 100%;
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* top and bottom snap to whole pixels, so this fine shift evens the gaps above and below capital letters */
+        translate: 0 -0.25px;
     }
 
     .nav-item::before {
-        top: -3.75px;
+        top: -3px;
     }
 
     .nav-item::after {
-        bottom: -4px;
+        bottom: -4.5px;
     }
 
     @media (hover: hover) {
@@ -268,7 +270,7 @@
     }
 
     .item-name::before {
-        top: -0.75px;
+        top: -1px;
     }
 
     .item-name::after {
