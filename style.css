@@ -99,6 +99,7 @@
         justify-content: flex-end;
         position: fixed;
         top: clamp(16px, calc(10vw - 20px), 80px);
+        top: round(clamp(16px, calc(10vw - 20px), 80px), 1px);
         right: 74px;
         z-index: 1000;
     }
@@ -106,14 +107,15 @@
     .header-center ~ .header-right {
         height: 72px;
         align-items: flex-start;
-        margin-top: -7.4px;
+        margin-top: -7px;
         right: 88px;
     }
 
     .header-left ~ .header-right {
         top: clamp(8px, calc(5vw - 10px), 40px);
+        top: round(clamp(8px, calc(5vw - 10px), 40px), 1px);
         right: var(--page-pad);
-        margin-top: 8.4px;
+        margin-top: 8px;
     }
 
     .main-nav {
@@ -126,9 +128,7 @@
     .main-nav::before {
         content: "";
         position: absolute;
-        inset: -9.25px -16px -10.25px;
-        /* fine shift so the padding outside the lines is the same above and below */
-        translate: 0 0.25px;
+        inset: -10px -16px -9.5px;
         z-index: -1;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.78);
@@ -167,16 +167,15 @@
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-        /* top and bottom snap to whole pixels, so this fine shift evens the gaps above and below capital letters */
-        translate: 0 -0.25px;
     }
 
+    /* the nav sits on a whole pixel, so these half-pixel offsets give even gaps above and below capital letters */
     .nav-item::before {
-        top: -3px;
+        top: -3.5px;
     }
 
     .nav-item::after {
-        bottom: -4.5px;
+        bottom: -3px;
     }
 
     @media (hover: hover) {
@@ -276,12 +275,12 @@
     /* gaps scale with the type: 17/13 of the nav gap, even above and below capital letters */
     .item-name::before {
         top: -3px;
-        translate: 0 0.55px;
+        translate: 0 1.02px;
     }
 
     .item-name::after {
         bottom: -5px;
-        translate: 0 0.25px;
+        translate: 0 -1.28px;
     }
 
     @media (hover: hover) {
@@ -321,7 +320,8 @@
 
     .item-type {
         display: block;
-        margin-top: 7px;
+        /* 17px from the title baseline to the top of the type's capitals */
+        margin-top: 9.28px;
         font-size: 13px;
         font-weight: 200;
         letter-spacing: 0.5px;
