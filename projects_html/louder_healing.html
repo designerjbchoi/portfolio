@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=f70466f3">
+    <link rel="stylesheet" href="../style.css?v=45cc5973">
 </head>
 
 <body>
@@ -54,7 +54,7 @@
                 </p>
                 <dl class="project-facts">
                     <div><dt>Role</dt><dd>Concept, TouchDesigner build, installation and user testing</dd></div>
-                    <div><dt>Team</dt><dd>Solo project</dd></div>
+                    <div><dt>Team</dt><dd>Solo project, tested with five people</dd></div>
                     <div><dt>When</dt><dd>2026, MSc Creative Computing, University of the Arts London</dd></div>
                 </dl>
             </section>
@@ -62,7 +62,7 @@
 
         <div class="cg-row">
             <div class="cg-col col-4 start-3">
-                <p class="section-description"><b class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></b><br>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner. It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In five informal tests, people watched closely and described the motion as "hypnotic". The tests also found four motion problems, and <strong>three changes in the final build</strong> fixed them: smoother tempo changes, more variety with a softer idle state, and separate drum detection.</p>
+                <p class="section-description"><b class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></b><br>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner, a real-time visual programming tool where connected nodes handle sound (CHOPs), 3D shapes (POPs) and images (TOPs). It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In five informal tests, people watched closely and described the motion as <b>"hypnotic"</b>. The tests also found four motion problems, and <strong>three changes in the final build</strong> fixed them: smoother tempo changes, more variety, with softer motion when no music plays, and separate drum detection.</p>
             </div>
         </div>
 
@@ -94,7 +94,7 @@
                 <p class="section-description"><b>Ecological and biological research shows a clear divide between harsh noise and harmonious music:</b></p>
                 <ul class="section-description">
                     <li><b>Noise Stunts Plant Life:</b> Studies by Zaffaroni-Caorsi et al. (2026) and Phillips et al. (2021) show that constant man-made noise, such as traffic and industrial machines, delays seed germination, reduces photosynthetic efficiency, and disrupts plant ecosystems over the long term.</li>
-                    <li><b>Music Helps Plants Thrive:</b> In contrast, Ye et al. (2023) and Sharan et al. (2025) found that harmonious sound waves and melodic music stimulate cell metabolism, activate key signal pathways (Ca²⁺ and glutamate), and increase plant growth and protein content.</li>
+                    <li><b>Music Helps Plants Thrive:</b> In contrast, Ye et al. (2023) and Kumari et al. (2025) found that harmonious sound waves and melodic music stimulate cell metabolism, activate key signal pathways (Ca²⁺ and glutamate), and increase plant growth and protein content.</li>
                 </ul>
                 <p class="section-description"><b class="desc-title">The Design Pivot: Turning the Question Around</b>These studies show that music benefits plants, but little research has looked at the reverse. Can watching plants react to our favorite songs comfort us in return?</p>
                 <p class="section-description">My hypothesis was that watching nature move to music we love would create a direct, positive emotional response. To test it, I built Louder Healing in TouchDesigner.</p>
@@ -262,7 +262,7 @@
                         <p class="section-description align-observation"><b class="desc-title large mb-4">Observation</b>The participant responded with enthusiasm and an analytical eye. She kept an attentive but relaxed posture and a bright expression, and connected strongly with the organic visuals. She said the lifelike plant motion felt emotionally meaningful, especially for someone living in a dense city.</p>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>Her response supported the project's core emotional goal: nature-themed generative visuals can give city dwellers a comforting mental escape. She praised the color palette and gave a detailed sound-to-visual critique. Separating high-frequency percussion from melodic elements in the audio analysis would allow more nuanced, distinct micro-choreographies. This gave me a concrete direction for refining the CHOP network.</p>
+                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>Her response supported the project's core emotional goal: nature-themed generative visuals can give city dwellers a comforting mental escape. She praised the color palette and gave a detailed sound-to-visual critique. Separating high-frequency percussion from melodic elements in the audio analysis would allow micro-choreographies that are more nuanced and distinct. This gave me a concrete direction for refining the CHOP network.</p>
                     </div>
                 </div>
             </div>
@@ -292,7 +292,7 @@
                         <p class="section-description align-observation"><b class="desc-title large mb-4">Observation</b>The participant said right away that she loved the project. She especially liked the depth-of-field rendering and the balance between sharp foreground elements and soft backgrounds. Her open, engaged body language showed that the visual quality kept her interested and made the experience uplifting.</p>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>Her feedback supported the variable focus technique: cinematic camera rendering added real depth to the experience. She also gave a sharp critique of the animation flow. The procedural movement felt slightly "jerky" during sudden tempo shifts. Her suggestion to smooth these moments gave me a clear next step: refining the CHOP interpolation and damping filters between beat changes for smoother, more organic transitions.</p>
+                        <p class="section-description"><b class="desc-title large mb-4">Key Insights &amp; Feedback</b>Her feedback supported the depth-of-field effect: cinematic camera rendering added real depth to the experience. She also gave a sharp critique of the animation flow. The procedural movement felt slightly "jerky" during sudden tempo shifts. Her suggestion to smooth these moments gave me a clear next step: refining the CHOP interpolation and damping filters between beat changes for smoother, more organic transitions.</p>
                     </div>
                 </div>
             </div>
@@ -364,7 +364,7 @@
     </aside>
 
     <script src="../data.js?v=60313d77"></script>
-    <script src="../script.js?v=310f1573"></script>
+    <script src="../script.js?v=7ebed70d"></script>
 </body>
 
 </html>

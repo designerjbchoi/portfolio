@@ -284,6 +284,11 @@
         white-space: nowrap;
     }
 
+    /* a text block whose line breaks were chosen by script.js: its line feeds are the breaks */
+    .composed {
+        white-space: pre-line;
+    }
+
     .item-title {
         align-self: start;
         font-family: var(--sans);
@@ -623,6 +628,11 @@
         margin-top: 24px;
     }
 
+    /* a one-line note under a title keeps the same 24px above the media that follows it, also when that media sits in a project-detail block */
+    .cg-row:has(> .cg-col > .image-caption:only-child) + .project-detail {
+        margin-top: 24px;
+    }
+
     .cg-col {
         min-width: 0;
     }
@@ -650,7 +660,7 @@
     .cg-caption,
     .image-caption {
         font-family: var(--mono);
-        font-size: 13px;
+        font-size: 14px;
         font-weight: bold;
         line-height: 1.6;
         text-align: center;
@@ -662,6 +672,17 @@
 
     .image-caption {
         margin-top: 16px;
+    }
+
+    /* A credit or note under a picture or video: its own line, in parentheses, not bold, under the bold title if there is one.
+       It sits 32px below the media, measured to the top of the capitals, which start 5.9px into the line. */
+    .image-caption:has(.caption-note) {
+        margin-top: calc(32px - 5.9px);
+    }
+
+    .caption-note {
+        display: block;
+        font-weight: normal;
     }
 
     .video-caption {
@@ -796,19 +817,24 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
+        /* 40px of air between the two links, measured from the first link's lowest letter (y, p)
+           to the capitals of the second. The 15px bold Courier lines add 14.4px of their own */
+        gap: calc(40px - 14.4px);
         text-align: center;
         font-family: var(--mono);
         font-size: 15px;
         line-height: 1.8;
     }
 
+    /* 80px above the links, from the baseline of the facts' last line to the capitals of the first link.
+       The line boxes add 16px of their own */
     .project-facts:has(+ .project-links) {
-        padding-bottom: 24px;
+        padding-bottom: calc(80px - 16px);
     }
 
+    /* the space under the links is set by the next row's margin (see the end of the utilities layer) */
     .project-facts + .project-links {
-        padding-bottom: 60px;
+        padding-bottom: 0;
     }
 
     /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
@@ -816,7 +842,7 @@
         max-width: var(--measure);
         margin: 16px auto 0;
         font-family: var(--mono);
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.6;
     }
 
@@ -825,6 +851,10 @@
         color: inherit;
         text-decoration: underline;
         text-underline-offset: 3px;
+    }
+
+    .project-links a {
+        font-weight: 700;
     }
 
     /* ten clips, two to a row across the body text measure. Rows sit far apart so each caption belongs to its own phone */
@@ -1208,12 +1238,16 @@
         /* warm brand browns instead of black, all at readable contrast on the pastels */
         --ink1: #2d2619;
         --ink3: #6b6352;
-        /* deep versions of the brand colors, one per text level */
-        --head: #2e3778;
+        /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the near-black of the app,
+           and caps a lighter, still neutral brown, so the brown leads without turning red; numbers and values (big figures,
+           means, totals, counts) are navy and names are teal, to balance it */
+        --head: #3a2c1b;
         --label: #1b5e6e;
-        --caps: #a24d29;
+        --caps: #6a4a2c;
+        --value: #2e3778;
         --line: rgba(68, 61, 43, 0.14);
         --edge: rgba(68, 61, 43, 0.32);
+        --ring: #e2825a;
         --coral: #fcb897;
         --aqua: #a2dbe8;
         --lav: #ccd8fe;
@@ -1253,7 +1287,6 @@
     .pc-sea { --fill: #e4f5ed; }
     .pc-peach { --fill: #ffedd6; }
     .pc-rose { --fill: #fdeef4; }
-    .pc-cream { --fill: #fff1d6; }
 
     .pc-head {
         margin-bottom: 28px;
@@ -1272,6 +1305,19 @@
         font-size: var(--t-body);
         color: var(--ink3);
         max-width: 64ch;
+    }
+
+    /* one key sentence on its own card, such as the research question: a caps lead-in, then the sentence large in the title serif */
+    .pc-question {
+        margin-top: 12px;
+        font-family: var(--serif);
+        font-size: var(--t-title);
+        line-height: 1.25;
+        color: var(--head);
+    }
+
+    .pc-em {
+        color: var(--value);
     }
 
     .pc-card {
@@ -1297,7 +1343,6 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: var(--t-head);
     }
 
     .pc-card > .pc-label:first-child + .pc-note {
@@ -1376,14 +1421,14 @@
         font-family: var(--serif);
         font-size: var(--t-big);
         line-height: 1;
-        color: var(--head);
+        color: var(--value);
     }
 
     .pc-mean {
         font-family: var(--serif);
-        font-size: var(--t-title);
+        font-size: var(--t-head);
         line-height: 1;
-        color: var(--head);
+        color: var(--value);
         text-align: right;
     }
 
@@ -1419,10 +1464,10 @@
         height: 28px;
         border-radius: 50%;
         font-size: var(--t-small);
-        font-weight: 700;
+        font-weight: 600;
         color: var(--ink1);
         background: var(--c, var(--lav-d));
-        box-shadow: inset 0 0 0 1px rgba(68, 61, 43, 0.45);
+        box-shadow: inset 0 0 0 1px var(--edge);
     }
 
     .pc-steps {
@@ -1473,7 +1518,8 @@
         margin-inline: auto;
     }
 
-    figure.pc {
+    figure.pc,
+    img.zoomable {
         cursor: zoom-in;
     }
 
@@ -1501,6 +1547,28 @@
         cursor: zoom-out;
     }
 
+    .pc-zoom-img {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        max-width: calc(100% - 48px);
+        max-height: calc(100% - 48px);
+        cursor: zoom-out;
+    }
+
+    .pc-zoom-img.can-grow {
+        cursor: zoom-in;
+    }
+
+    .pc-zoom-img.is-full {
+        position: static;
+        display: block;
+        max-width: none;
+        max-height: none;
+        margin: 24px auto;
+        cursor: zoom-out;
+    }
+
     .pc-zoom-close {
         position: fixed;
         top: 16px;
@@ -1522,6 +1590,9 @@
     .pc-tint-lav { background: #f8faff; }
     .pc-tint-aqua { background: #f3fbfd; }
     .pc-tint-coral { background: #fff6f2; }
+    .pc-tint-rose { background: #fef8fa; }
+    .pc-tint-sea { background: #f6fbf8; }
+    .pc-tint-lilac { background: #fcf8fe; }
 
     .pc-list {
         display: grid;
@@ -1570,6 +1641,7 @@
     }
 
     .pc-table td:first-child {
+        line-height: 1.25;
         font-family: var(--serif);
         font-size: var(--t-label);
         font-weight: 400;
@@ -1598,6 +1670,7 @@
         height: 14px;
         border-radius: 50%;
         background: var(--aqua-d);
+        box-shadow: inset 0 0 0 1px var(--edge);
     }
 
     .pc-dots i.hint {
@@ -1609,7 +1682,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 8px 20px;
-        margin-top: 22px;
+        margin-top: 16px;
     }
 
     .pc-key > span {
@@ -1652,6 +1725,13 @@
         display: flex;
         align-items: center;
         gap: 10px;
+    }
+
+    /* a value at the end of a bar or row: one serif size everywhere */
+    .pc-bar-wrap .pc-label {
+        font-size: var(--t-head);
+        line-height: 1;
+        color: var(--value);
     }
 
     .pc-bar {
@@ -1723,8 +1803,9 @@
 
     .pc-time .total {
         font-family: var(--serif);
-        font-size: var(--t-label);
-        color: var(--head);
+        font-size: var(--t-head);
+        line-height: 1;
+        color: var(--value);
         text-align: right;
     }
 
@@ -1734,7 +1815,7 @@
         row-gap: 6px;
         background: var(--cell);
         border-radius: 16px;
-        padding: 18px 22px 14px;
+        padding: 16px 18px;
     }
 
     .pc-plot .lane {
@@ -1761,7 +1842,7 @@
         margin-left: -7px;
         border-radius: 50%;
         background: #fff;
-        box-shadow: inset 0 0 0 1.5px rgba(68, 61, 43, 0.4);
+        box-shadow: inset 0 0 0 1.5px var(--edge);
     }
 
     .pc-plot .dot.picked {
@@ -1774,7 +1855,7 @@
         position: absolute;
         inset: -5px;
         border-radius: 50%;
-        border: 1.5px solid #e2825a;
+        border: 1.5px solid var(--ring);
     }
 
     .pc-plot .tag {
@@ -1819,7 +1900,7 @@
     .pc-swatches .sw::before {
         content: "";
         height: 40px;
-        border-radius: 10px;
+        border-radius: 12px;
         background: var(--c);
         box-shadow: inset 0 0 0 0.75px var(--edge);
     }
@@ -1960,43 +2041,44 @@
     .pc-map-rows .part {
         background: var(--cell);
         border-radius: 12px;
-        padding: 10px 16px;
+        padding: 12px 18px;
         color: var(--ink1);
     }
 
+    /* tiles with a big number or phrase: three a row, or --tiles where a figure needs another count */
     .pc-themes {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(var(--tiles, 3), minmax(0, 1fr));
+        gap: 24px 20px;
     }
 
+    /* a tile takes its fill from a .pc-tint-* class, and the same padding and rhythm as a card */
     .pc-theme {
         border-radius: 16px;
-        padding: 22px 24px 24px;
-        background: var(--c);
+        padding: 16px 18px;
     }
 
     .pc-theme > * + * {
+        margin-top: 14px;
+    }
+
+    .pc-theme > .pc-big + .pc-label,
+    .pc-card > .pc-big + .pc-label {
         margin-top: 8px;
     }
 
-    .pc-theme > .pc-big + .pc-label {
-        margin-top: 10px;
-    }
-
     .pc-theme > .pc-quote {
-        margin-top: 16px;
         padding-left: 12px;
-        border-left: 2px solid rgba(162, 77, 41, 0.35);
+        border-left: 2px solid var(--coral);
     }
 
     /* before and after pairs at the page's phone size, two pairs a row where they fit */
     .pc-pairs {
         display: grid;
-        grid-template-columns: repeat(auto-fill, calc(2 * var(--framed) + 36px));
+        grid-template-columns: repeat(auto-fill, calc(2 * var(--framed) + 32px));
         justify-content: center;
         gap: 48px var(--phone-gap);
-        max-width: calc(4 * var(--framed) + 72px + var(--phone-gap));
+        max-width: calc(4 * var(--framed) + 64px + var(--phone-gap));
         margin-inline: auto;
     }
 
@@ -2007,10 +2089,10 @@
 
     .pc-pair {
         display: grid;
-        grid-template-columns: var(--framed) 24px var(--framed);
+        grid-template-columns: var(--framed) 32px var(--framed);
         justify-content: center;
         align-items: center;
-        gap: 6px;
+        gap: 0;
         text-align: center;
     }
 
@@ -2028,7 +2110,7 @@
     }
 
     .pc-pair figcaption {
-        margin-top: 10px;
+        margin-top: 12px;
     }
 
     /* five steps or six tiles in one row need a wide chart. At the body text measure they wrap to three a row */
@@ -2070,8 +2152,9 @@
         }
     }
 
-    .pc-code-note {
-        margin-top: 12px;
+    .pc-code-note,
+    .pc-table + .pc-note {
+        margin-top: 16px;
     }
 
     /* a part, what it gets and what it never gets */
@@ -2605,5 +2688,26 @@
 
     .project-section:has(> .project-facts) > .cg-statement {
         padding-bottom: 40px;
+    }
+
+    /* On larger screens, a statement followed by a facts block keeps 80px of air on both sides,
+       measured to the letters: from the hero (its media, or the letters of its caption) down to the
+       statement's capitals, and from the statement's baseline down to the facts rule.
+       At 46/54 px, the capitals start 11px into the line and the baseline sits 8.9px above its end.
+       A hero caption's letters end 5.7px above its box (Courier New 14/22.4). */
+    @media (min-width: 769px) {
+        .project-section:has(> .project-facts) > .cg-statement {
+            padding-top: calc(80px - 11px);
+            padding-bottom: calc(80px - 8.9px);
+        }
+
+        .project-detail:has(> .project-hero > .image-caption) + .project-detail > .project-section > .cg-statement {
+            padding-top: calc(80px - 11px - 5.7px);
+        }
+
+        /* 120px from the letters of the links to the capitals of the next section title, whose line box adds 15.2px */
+        .project-detail:has(.project-facts + .project-links) + .cg-row {
+            margin-top: calc(120px - 15.2px);
+        }
     }
 }

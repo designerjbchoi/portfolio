@@ -140,41 +140,74 @@ document.addEventListener('DOMContentLoaded', () => {
         lazyVideos.forEach(loadVideo);
     }
 
-    // each block's original content, so the joins can be redone from scratch for a new column width
+    // Line breaks. Each block's original content is kept, so the breaks can be worked out again for a new column width
     const originals = new Map();
     const measure = document.createElement('canvas').getContext('2d');
+    const textBlocks = '.intro-text, .how-might-we-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption, .pc td';
+    // the home intro is fitted to its own lines afterwards, so it keeps the simple joins instead of chosen line breaks.
+    // (A table cell whose column moves once its breaks are written fails the check in glueAll and gets the simple joins too.)
+    const joinsOnly = '.intro-text';
+    // a block with 8 or more words a line counts as wide, and its last line should fill at least 35% of the width
+    const LAST_LINE = { words: 8, fill: 0.35 };
+    const isSpace = char => /[ \t\n\r\f]/.test(char || '');
     const unglue = () => {
         originals.forEach((kids, block) => {
-            if (block.isConnected) block.replaceChildren(...kids.map(kid => kid.cloneNode(true)));
+            if (!block.isConnected) return;
+            block.replaceChildren(...kids.map(kid => kid.cloneNode(true)));
+            block.classList.remove('composed');
         });
         originals.clear();
     };
-    const glueAll = () => document.querySelectorAll('.intro-text, .how-might-we-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption').forEach(block => {
-        if (block.closest('.pc-screens, .pc-pair') && block.getBoundingClientRect().width < 200) return; // captions under small phones are too narrow for the line-break rule
-        if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
+
+    // a block's text as one string, with a map back to its text nodes, and the places where a <br> or a block element starts a new line
+    const readText = block => {
         const nodes = [];
-        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) nodes.push(walker.currentNode);
         const map = [];
+        const hard = new Set();
         let text = '';
-        nodes.forEach((node, n) => {
-            for (let i = 0; i < node.data.length; i++) map.push([n, i]);
+        let box = null;
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.tagName === 'BR' && getComputedStyle(node).display !== 'none') hard.add(text.length);
+                continue;
+            }
+            let parent = node.parentElement;
+            while (parent !== block && getComputedStyle(parent).display === 'inline') parent = parent.parentElement;
+            if (box && parent !== box) hard.add(text.length);
+            box = parent;
+            for (let i = 0; i < node.data.length; i++) map.push([nodes.length, i]);
+            nodes.push(node);
             text += node.data;
-        });
+        }
+        return { nodes, map, hard, text };
+    };
+
+    // The sentence rules. The last three words of a sentence stay together, so the next sentence never follows one or two leftover words
+    // (the block's final sentence has nothing after it, so its last two words are enough), and a new sentence never leaves its first word
+    // alone at the end of a line. Returns the spaces that should not break, and the hyphens inside the phrases they hold.
+    // With `simple`, these spaces become hard joins, so each phrase is kept short enough to fit the column
+    const sentenceJoins = (block, { nodes, map, text }, simple) => {
         const ends = [...text.matchAll(/[.?!:]["')\]]*(?=\s|$)/g)].map(m => m.index);
         const last = text.search(/\S\s*$/);
         if (last >= 0 && !ends.includes(last)) ends.push(last);
         const blank = nodes.map(node => !/\S/.test(node.data));
         const glue = new Set();
         const keep = new Set();
-        // a joined phrase stays under 26 characters and narrower than this block, so it never runs past a narrow column
-        const longest = 26;
+        // a joined phrase stays under 34 characters and narrower than this block, so it never runs past a narrow column
+        const longest = 34;
         const width = block.getBoundingClientRect().width;
         const style = getComputedStyle(block);
         const spacing = parseFloat(style.letterSpacing) || 0;
         measure.font = style.font || `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const upper = style.textTransform === 'uppercase';
-        const fits = phrase => measure.measureText(upper ? phrase.toUpperCase() : phrase).width + spacing * phrase.length <= width - 2;
+        const phraseWidth = phrase => measure.measureText(upper ? phrase.toUpperCase() : phrase).width + spacing * phrase.length;
+        const fits = phrase => !simple || phraseWidth(phrase) <= width - 2;
+        // in a wide block (8 or more words a line), the last line fills at least 35% of the width, so a long paragraph never ends on a stub
+        // (chosen line breaks handle this themselves, see composeLines)
+        const words = text.trim().split(/\s+/).length;
+        const wide = simple && words > 1 && width / (phraseWidth(text.trim()) / words) >= LAST_LINE.words;
         const wordStart = space => {
             let j = space - 1;
             while (j >= 0 && !/\s/.test(text[j])) j--;
@@ -183,19 +216,46 @@ document.addEventListener('DOMContentLoaded', () => {
         ends.forEach(end => {
             const spaces = [];
             const hyphens = [];
+            const joins = end === last ? 1 : 2;
+            const fill = end === last && wide ? LAST_LINE.fill * width : 0;
+            const enough = () => spaces.length >= joins && (!fill || phraseWidth(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)) >= fill);
             let i = end;
-            for (; i >= 0 && spaces.length < 2; i--) {
+            for (; i >= 0 && !enough(); i--) {
                 if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
                 if (blank[map[i][0]]) break;
-                if (text[i] === ' ' && /[.?!:]["')\]]*$/.test(text.slice(Math.max(0, i - 3), i))) break;
-                if (text[i] === ' ') spaces.push(i);
+                if (isSpace(text[i]) && /[.?!:]["')\]]*$/.test(text.slice(Math.max(0, i - 3), i))) break;
+                if (isSpace(text[i])) spaces.push(i);
                 if (text[i] === '-') hyphens.push(i);
             }
-            while (spaces.length && (end - wordStart(spaces[spaces.length - 1]) + 1 > longest || !fits(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)))) spaces.pop();
+            while (simple && spaces.length && ((!fill && end - wordStart(spaces[spaces.length - 1]) + 1 > longest) || !fits(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)))) spaces.pop();
             spaces.forEach(space => glue.add(space));
             const from = wordStart(spaces.length ? spaces[spaces.length - 1] : end + 1);
             hyphens.filter(h => h >= from).forEach(h => keep.add(h));
         });
+        ends.forEach(end => {
+            let start = end + 1;
+            while (start < text.length && /["')\]]/.test(text[start])) start++;
+            if (!isSpace(text[start])) return;
+            while (start < text.length && /\s/.test(text[start])) start++;
+            let space = start;
+            while (space < text.length && !isSpace(text[space])) space++;
+            if (start >= text.length || space >= text.length || blank[map[space][0]]) return;
+            if (/[.?!:]["')\]]*$/.test(text.slice(start, space))) return; // a one-word sentence has nothing to join
+            const next = text.slice(space + 1).search(/\s|$/);
+            const phrase = text.slice(start, space + 1 + next);
+            if (!/\s/.test(text[space + 1]) && (!simple || (phrase.length <= longest && fits(phrase)))) glue.add(space);
+        });
+        // a citation such as (Cela and Wood, 2026) reads as one unit, so it is not split across lines either.
+        // Chosen line breaks only avoid it; the simple joins skip citations too long to fit
+        for (const m of text.matchAll(/\([^()]*\d{4}[a-z]?\)/g)) {
+            if (simple && !(m[0].length <= longest && fits(m[0]))) continue;
+            for (let i = m.index; i < m.index + m[0].length; i++) if (isSpace(text[i])) glue.add(i);
+        }
+        return { glue, keep };
+    };
+
+    // the simple joins: the rule spaces become no-break spaces, and hyphenated words inside a joined phrase never split
+    const writeJoins = ({ nodes, map }, { glue, keep }) => {
         const chars = nodes.map(node => node.data.split(''));
         glue.forEach(i => {
             const [n, k] = map[i];
@@ -220,8 +280,155 @@ document.addEventListener('DOMContentLoaded', () => {
             span.className = 'nowrap';
             range.surroundContents(span);
         });
-    });
+    };
+
+    // the rendered boxes of a run of text, read one text node at a time so an element's own box is never counted
+    const rangeRects = ({ nodes, map }, start, end) => {
+        const range = document.createRange();
+        const rects = [];
+        for (let i = start; i < end;) {
+            const [n, k] = map[i];
+            const stop = Math.min(end, i + nodes[n].data.length - k);
+            range.setStart(nodes[n], k);
+            range.setEnd(nodes[n], k + stop - i);
+            rects.push(...range.getClientRects());
+            i = stop;
+        }
+        return rects;
+    };
+
+    // Chosen line breaks, worked out for the whole block at once, like a typesetter does, instead of filling each line and joining words
+    // afterwards. Every possible set of breaks is scored, and the cheapest one wins:
+    // - each line costs a little, so the block never grows a line it does not need,
+    // - a line that ends early costs more the more room it leaves, so no line is left with a big gap,
+    // - breaking inside a sentence rule (see sentenceJoins) costs a lot,
+    // - in a wide block, a last line under 35% of the width costs a lot.
+    // A gap the rules would force on one line is spread over several lines instead.
+    const LINE_COST = 15;
+    const RULE_COST = 60;
+    const composeLines = (block, info, avoid) => {
+        const { nodes, map, hard, text } = info;
+        const style = getComputedStyle(block);
+        const box = block.getBoundingClientRect();
+        const width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+        if (width <= 0) return null;
+        const together = nodes.map(node => /^(nowrap|pre)$/.test(getComputedStyle(node.parentElement).whiteSpace));
+        const breakable = i => isSpace(text[i]) && !together[map[i][0]];
+        const tokens = [];
+        let start = -1;
+        for (let i = 0; i <= text.length; i++) {
+            if (start >= 0 && (i === text.length || hard.has(i) || breakable(i))) {
+                tokens.push({ start, end: i });
+                start = -1;
+            }
+            if (i < text.length && start < 0 && !breakable(i)) start = i;
+        }
+        if (tokens.length < 2) return null;
+        measure.font = style.font || `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const space = measure.measureText(' ').width + (parseFloat(style.letterSpacing) || 0) + (parseFloat(style.wordSpacing) || 0);
+        let previous = null;
+        for (const [k, token] of tokens.entries()) {
+            const rects = rangeRects(info, token.start, token.end);
+            if (!rects.length) return null;
+            token.width = rects.reduce((sum, rect) => sum + rect.width, 0);
+            token.newLine = k > 0 && [...hard].some(h => h >= tokens[k - 1].end && h <= token.start);
+            // the space before a word, read from the page where both words share a line
+            token.gap = previous && Math.abs(rects[0].top - previous.top) < 2 ? rects[0].left - previous.right : space;
+            token.rule = 0;
+            for (let i = k ? tokens[k - 1].end : 0; i < token.start; i++) if (avoid.has(i)) token.rule = RULE_COST;
+            previous = rects[rects.length - 1];
+        }
+        const total = tokens.reduce((sum, token, k) => sum + token.width + (k ? token.gap : 0), 0);
+        const wide = width / (total / tokens.length) >= LAST_LINE.words;
+        // where each word would sit if the block were one long line, so a line's width is a subtraction
+        const x = [0];
+        tokens.forEach((token, k) => { if (k) x[k] = x[k - 1] + tokens[k - 1].width + token.gap; });
+        const breaks = new Set();
+        const segments = [];
+        tokens.forEach((token, k) => { if (!k || token.newLine) segments.push(k); });
+        segments.forEach((a, s) => {
+            const b = segments[s + 1] ?? tokens.length;
+            const cost = [0];
+            const from = [];
+            for (let j = a + 1; j <= b; j++) {
+                cost[j - a] = Infinity;
+                for (let i = j - 1; i >= a; i--) {
+                    const line = x[j - 1] + tokens[j - 1].width - x[i];
+                    if (line > width - 1 && i < j - 1) break;
+                    const fill = line / width;
+                    let c = cost[i - a] + LINE_COST + (i > a ? tokens[i].rule : 0);
+                    if (j < b) c += 100 * Math.max(0, 1 - fill) ** 2;
+                    else if (wide && i > a && fill < LAST_LINE.fill) c += RULE_COST * (1 - fill / LAST_LINE.fill) + 10;
+                    if (c < cost[j - a]) {
+                        cost[j - a] = c;
+                        from[j - a] = i;
+                    }
+                }
+            }
+            for (let j = b; j > a; j = from[j - a]) if (from[j - a] > a) breaks.add(from[j - a]);
+        });
+        return { tokens, breaks, breakable, width: box.width };
+    };
+
+    // writes the chosen breaks as line feeds, which the block keeps (white-space: pre-line). Every other space stays a normal space,
+    // so if a line ever comes out wider than planned, the browser still wraps it instead of letting it run out of the column
+    const writeLines = ({ nodes, map, text }, { tokens, breaks, breakable }, block) => {
+        const chars = nodes.map(node => node.data.split(''));
+        for (let i = 0; i < text.length; i++) {
+            if (!breakable(i)) continue;
+            const [n, k] = map[i];
+            chars[n][k] = ' ';
+        }
+        breaks.forEach(k => {
+            const [n, i] = map[tokens[k - 1].end];
+            chars[n][i] = '\n';
+        });
+        nodes.forEach((node, n) => {
+            const data = chars[n].join('');
+            if (data !== node.data) node.data = data;
+        });
+        block.classList.add('composed');
+    };
+
+    // the page laid the block out as planned: same width, and each word starts a new line exactly where a break was chosen
+    const followsPlan = (info, { tokens, breaks, width }, block) => {
+        if (Math.abs(block.getBoundingClientRect().width - width) > 0.5) return false;
+        let previous = null;
+        return tokens.every((token, k) => {
+            const rects = rangeRects(info, token.start, token.end);
+            if (!rects.length) return false;
+            const newLine = previous && rects[0].top >= previous.bottom - 1;
+            previous = rects[rects.length - 1];
+            return !k || newLine === (breaks.has(k) || token.newLine);
+        });
+    };
+
+    // all blocks are read first and written after, so the page is laid out once, not once per block
+    const glueAll = () => {
+        const jobs = [...document.querySelectorAll(textBlocks)].flatMap(block => {
+            if (block.closest('.pc-screens, .pc-pair') && block.getBoundingClientRect().width < 200) return []; // captions under small phones are too narrow for the line-break rules
+            if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
+            const info = readText(block);
+            const plan = !block.matches(joinsOnly) && composeLines(block, info, sentenceJoins(block, info, false).glue);
+            return [{ block, info, plan, joins: plan ? null : sentenceJoins(block, info, true) }];
+        });
+        jobs.forEach(({ block, info, plan, joins }) => plan ? writeLines(info, plan, block) : writeJoins(info, joins));
+        // a block that came out differently (an inline image, a font that loaded late) goes back to the simple joins
+        jobs.filter(({ block, info, plan }) => plan && !followsPlan(info, plan, block)).forEach(({ block }) => {
+            block.replaceChildren(...originals.get(block).map(kid => kid.cloneNode(true)));
+            block.classList.remove('composed');
+            const info = readText(block);
+            writeJoins(info, sentenceJoins(block, info, true));
+        });
+    };
+    const reglue = () => {
+        unglue();
+        glueAll();
+        window.dispatchEvent(new Event('reglue'));
+    };
     glueAll();
+    // web fonts change word widths, so the breaks are worked out again once they have loaded
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(reglue);
     let glueWidth = window.innerWidth;
     let glueTimer;
     window.addEventListener('resize', () => {
@@ -229,9 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
         glueTimer = setTimeout(() => {
             if (window.innerWidth === glueWidth) return;
             glueWidth = window.innerWidth;
-            unglue();
-            glueAll();
-            window.dispatchEvent(new Event('reglue'));
+            reglue();
         }, 150);
     });
 
@@ -315,22 +520,61 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.append(api);
     }
 
-    // charts and tables open at the full width of the screen when clicked
+    // charts, tables and images open full screen when clicked, and close with a click, the button or Escape
+    const openZoom = (label, content, back) => {
+        const layer = document.createElement('div');
+        layer.className = 'pc-zoom';
+        layer.setAttribute('role', 'dialog');
+        layer.setAttribute('aria-modal', 'true');
+        layer.setAttribute('aria-label', label);
+        const close = document.createElement('button');
+        close.className = 'pc-zoom-close';
+        close.setAttribute('aria-label', 'Close');
+        close.textContent = '×';
+        layer.append(close, content);
+        document.body.append(layer);
+        document.documentElement.style.overflow = 'hidden';
+        const shut = () => {
+            layer.remove();
+            document.documentElement.style.overflow = '';
+            document.removeEventListener('keydown', onKey);
+            back.focus();
+        };
+        // the close button is the only control in the dialog, so Tab stays on it
+        const onKey = event => {
+            if (event.key === 'Escape') shut();
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                close.focus();
+            }
+        };
+        layer.addEventListener('click', shut);
+        document.addEventListener('keydown', onKey);
+        close.focus();
+        return layer;
+    };
+
+    const zoomable = (el, label, open) => {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', label);
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
+    };
+
+    // a chart is copied and scaled up to the width of the screen
     document.querySelectorAll('figure.pc').forEach(chart => {
         const label = chart.getAttribute('aria-label') || 'Chart';
-        chart.tabIndex = 0;
-        chart.setAttribute('role', 'button');
-        chart.setAttribute('aria-label', `Open chart full screen: ${label}`);
-        const open = () => {
+        zoomable(chart, `Open chart full screen: ${label}`, () => {
             const width = chart.offsetWidth;
             const height = chart.offsetHeight;
             const room = window.innerWidth < 600 ? 24 : 48;
             const scale = Math.max(1, (document.documentElement.clientWidth - room) / width);
-            const layer = document.createElement('div');
-            layer.className = 'pc-zoom';
-            layer.setAttribute('role', 'dialog');
-            layer.setAttribute('aria-modal', 'true');
-            layer.setAttribute('aria-label', label);
             const stage = document.createElement('div');
             stage.className = 'pc-zoom-stage';
             stage.style.width = `${width * scale}px`;
@@ -342,37 +586,35 @@ document.addEventListener('DOMContentLoaded', () => {
             copy.style.width = `${width}px`;
             copy.style.transform = `scale(${scale})`;
             stage.append(copy);
-            const close = document.createElement('button');
-            close.className = 'pc-zoom-close';
-            close.setAttribute('aria-label', 'Close');
-            close.textContent = '×';
-            layer.append(close, stage);
-            document.body.append(layer);
-            document.documentElement.style.overflow = 'hidden';
-            const shut = () => {
-                layer.remove();
-                document.documentElement.style.overflow = '';
-                document.removeEventListener('keydown', onKey);
-                chart.focus();
-            };
-            // the close button is the only control in the dialog, so Tab stays on it
-            const onKey = event => {
-                if (event.key === 'Escape') shut();
-                if (event.key === 'Tab') {
-                    event.preventDefault();
-                    close.focus();
+            openZoom(label, stage, chart);
+        });
+    });
+
+    // an image fits the screen. If the file is much bigger (a poster), a click on it shows it at full size to scroll around.
+    document.querySelectorAll('main img:not(figure.pc img, a img)').forEach(img => {
+        const label = img.alt || 'Image';
+        img.classList.add('zoomable');
+        zoomable(img, `Open image full screen: ${label}`, () => {
+            const big = new Image();
+            big.className = 'pc-zoom-img';
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            const layer = openZoom(label, big, img);
+            big.addEventListener('click', event => {
+                const fit = big.getBoundingClientRect();
+                if (!big.classList.contains('is-full') && big.naturalWidth < fit.width * 1.3) return;
+                event.stopPropagation();
+                const full = big.classList.toggle('is-full');
+                if (full) {
+                    const across = (event.clientX - fit.left) / fit.width;
+                    const down = (event.clientY - fit.top) / fit.height;
+                    layer.scrollLeft = across * layer.scrollWidth - event.clientX;
+                    layer.scrollTop = down * layer.scrollHeight - event.clientY;
                 }
-            };
-            layer.addEventListener('click', shut);
-            document.addEventListener('keydown', onKey);
-            close.focus();
-        };
-        chart.addEventListener('click', open);
-        chart.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                open();
-            }
+            });
+            big.addEventListener('load', () => {
+                big.classList.toggle('can-grow', big.naturalWidth >= big.getBoundingClientRect().width * 1.3);
+            });
         });
     });
 });
