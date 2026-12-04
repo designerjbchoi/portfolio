@@ -257,7 +257,8 @@
         display: grid;
         grid-row: span 2;
         grid-template-rows: subgrid;
-        row-gap: 28px;
+        /* the gap from the bottom of the art to the title, the same on every card, page and screen size */
+        row-gap: 26px;
         justify-items: center;
         position: relative;
         color: inherit;
@@ -266,7 +267,7 @@
 
     .thumb {
         display: block;
-        align-self: center;
+        align-self: end;
         max-width: none;
         height: auto;
     }
@@ -381,7 +382,7 @@
         letter-spacing: 1px;
     }
 
-    .other-projects-section {
+    .more-projects-section {
         margin-top: 152px;
         margin-bottom: 100px;
         padding-top: 80px;

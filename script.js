@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
         thumb.className = 'thumb';
         [thumb.width, thumb.height] = item.size;
         thumb.style.width = `${item.width}%`;
+        // thumbnails sit on the row's bottom line. White rows under the art hang below it, so the art itself lines up
+        // (a margin in % is a share of the card's width, so this scales with the image)
+        if (item.inset) thumb.style.marginBottom = `${-item.width * item.inset / item.size[0]}%`;
         if (item.video) {
             Object.assign(thumb, { poster: imageBase + item.poster, autoplay: true, muted: true, loop: true, playsInline: true });
             thumb.dataset.src = imageBase + item.video;
@@ -38,32 +41,34 @@ document.addEventListener('DOMContentLoaded', () => {
         grid.append(link);
     };
 
-    // thumbnails in one row share the lowest bottom edge, so their titles line up
-    const alignTitles = () => {
-        const cards = [...grid.children].map(item => ({ thumb: item.querySelector('.thumb'), title: item.querySelector('.item-title') }));
-        // reset every card before measuring any, so the browser lays out the grid once instead of once per card
-        cards.forEach(card => { card.thumb.style.marginBottom = ''; });
-        const rows = new Map();
-        cards.forEach(({ thumb, title }) => {
-            const key = Math.round(title.getBoundingClientRect().top);
-            if (!rows.has(key)) rows.set(key, []);
-            rows.get(key).push({ thumb, bottom: thumb.getBoundingClientRect().bottom });
-        });
-        const gap = parseFloat(getComputedStyle(grid.firstElementChild).rowGap);
-        rows.forEach(row => {
-            const lowest = Math.max(...row.map(cell => cell.bottom));
-            const average = row.reduce((sum, cell) => sum + lowest - cell.bottom, 0) / row.length;
-            const lift = Math.min(average, gap);
-            row.forEach(cell => { cell.thumb.style.marginBottom = `${-lift}px`; });
-        });
-    };
     if (grid) {
-        portfolioData.forEach(addCard);
+        // a project page lists every other project, not the one being read
+        const current = inProject ? location.pathname.split('/').pop().replace('.html', '') : '';
+        portfolioData.filter(item => slug(item) !== current).forEach(addCard);
+
+        // the row gap is measured to the tallest thumbnail, so shorter ones sit further down. Each row moves up by the
+        // average of that extra space, so the gap above a row's thumbnails is the row gap on average
+        const evenRows = () => {
+            const thumbs = [...grid.querySelectorAll('.thumb')];
+            // reset, then read every position before writing any, so the browser lays out the grid once
+            thumbs.forEach(thumb => { thumb.style.marginTop = ''; });
+            const rows = new Map();
+            thumbs.forEach(thumb => {
+                const key = Math.round(thumb.nextElementSibling.getBoundingClientRect().top);
+                if (!rows.has(key)) rows.set(key, []);
+                rows.get(key).push({ thumb, top: thumb.getBoundingClientRect().top });
+            });
+            rows.forEach(row => {
+                const highest = Math.min(...row.map(cell => cell.top));
+                const lift = row.reduce((sum, cell) => sum + cell.top - highest, 0) / row.length;
+                row.forEach(cell => { cell.thumb.style.marginTop = `${-lift}px`; });
+            });
+        };
         let frame;
-        alignTitles();
+        evenRows();
         window.addEventListener('resize', () => {
             cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(alignTitles);
+            frame = requestAnimationFrame(evenRows);
         });
     }
 
