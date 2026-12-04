@@ -18,7 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
         thumb.style.width = `${item.width}%`;
         // thumbnails sit on the row's bottom line. White rows under the art hang below it, so the art itself lines up
         // (a margin in % is a share of the card's width, so this scales with the image)
-        if (item.inset) thumb.style.marginBottom = `${-item.width * item.inset / item.size[0]}%`;
+        const [above = 0, below = 0] = item.white || [];
+        if (below) thumb.style.marginBottom = `${-item.width * below / item.size[0]}%`;
+        // the share of the image that is white above the art, so the row spacing below measures to the art
+        if (above) thumb.dataset.above = above / item.size[1];
         if (item.video) {
             Object.assign(thumb, { poster: imageBase + item.poster, autoplay: true, muted: true, loop: true, playsInline: true });
             thumb.dataset.src = imageBase + item.video;
@@ -46,8 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const current = inProject ? location.pathname.split('/').pop().replace('.html', '') : '';
         portfolioData.filter(item => slug(item) !== current).forEach(addCard);
 
-        // the row gap is measured to the tallest thumbnail, so shorter ones sit further down. Each row moves up by the
-        // average of that extra space, so the gap above a row's thumbnails is the row gap on average
+        // the row gap is measured to the tallest thumbnail, so shorter art sits further down. Each row moves up by the
+        // average of that extra space, so the gap above a row's art is the row gap on average
         const evenRows = () => {
             const thumbs = [...grid.querySelectorAll('.thumb')];
             // reset, then read every position before writing any, so the browser lays out the grid once
@@ -56,11 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
             thumbs.forEach(thumb => {
                 const key = Math.round(thumb.nextElementSibling.getBoundingClientRect().top);
                 if (!rows.has(key)) rows.set(key, []);
-                rows.get(key).push({ thumb, top: thumb.getBoundingClientRect().top });
+                const box = thumb.getBoundingClientRect();
+                rows.get(key).push({ thumb, box: box.top, art: box.top + box.height * (Number(thumb.dataset.above) || 0) });
             });
             rows.forEach(row => {
-                const highest = Math.min(...row.map(cell => cell.top));
-                const lift = row.reduce((sum, cell) => sum + cell.top - highest, 0) / row.length;
+                // the row gap ends at the top of the highest image
+                const rowTop = Math.min(...row.map(cell => cell.box));
+                const lift = row.reduce((sum, cell) => sum + cell.art - rowTop, 0) / row.length;
                 row.forEach(cell => { cell.thumb.style.marginTop = `${-lift}px`; });
             });
         };

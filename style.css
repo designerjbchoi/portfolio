@@ -248,17 +248,25 @@
         --col: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
         display: grid;
         grid-template-columns: repeat(var(--cols), 1fr);
+        /* from the bottom of the art to the title, the same on every card */
+        --title-gap: 26px;
+        /* from one row's titles to the next row's art, on average (script.js evens out the rows) */
+        --row-space: 148px;
         column-gap: var(--gap);
-        row-gap: 120px;
+        row-gap: var(--title-gap);
         padding-top: calc(var(--col) * 0.0944);
+    }
+
+    /* every row after the first: the grid gap plus this margin is the row space. A margin, not padding,
+       so the space is not part of the card's link */
+    .portfolio-item:nth-child(n + 4) {
+        margin-top: calc(var(--row-space) - var(--title-gap));
     }
 
     .portfolio-item {
         display: grid;
         grid-row: span 2;
         grid-template-rows: subgrid;
-        /* the gap from the bottom of the art to the title, the same on every card, page and screen size */
-        row-gap: 26px;
         justify-items: center;
         position: relative;
         color: inherit;
@@ -1044,6 +1052,10 @@
         .portfolio-grid {
             --cols: 2;
         }
+
+        .portfolio-item:nth-child(n + 3) {
+            margin-top: calc(var(--row-space) - var(--title-gap));
+        }
     }
 
     @media (max-width: 768px) {
@@ -1112,6 +1124,10 @@
 
         .portfolio-grid {
             --cols: 1;
+        }
+
+        .portfolio-item:nth-child(n + 2) {
+            margin-top: calc(var(--row-space) - var(--title-gap));
         }
 
         .project-facts {
