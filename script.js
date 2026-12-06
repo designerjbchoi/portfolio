@@ -302,10 +302,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // - each line costs a little, so the block never grows a line it does not need,
     // - a line that ends early costs more the more room it leaves, so no line is left with a big gap,
     // - breaking inside a sentence rule (see sentenceJoins) costs a lot,
+    // - ending a line on a small joining word (and, the, of...) costs half as much, so the word starts the next line with its phrase,
     // - in a wide block, a last line under 35% of the width costs a lot.
     // A gap the rules would force on one line is spread over several lines instead.
     const LINE_COST = 15;
     const RULE_COST = 60;
+    const WEAK_END = /^(and|or|but|nor|a|an|the|to|of|in|on|at|by|for|from|with|as)$/i;
     const composeLines = (block, info, avoid) => {
         const { nodes, map, hard, text } = info;
         const style = getComputedStyle(block);
@@ -336,6 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
             token.gap = previous && Math.abs(rects[0].top - previous.top) < 2 ? rects[0].left - previous.right : space;
             token.rule = 0;
             for (let i = k ? tokens[k - 1].end : 0; i < token.start; i++) if (avoid.has(i)) token.rule = RULE_COST;
+            if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = RULE_COST / 2;
             previous = rects[rects.length - 1];
         }
         const total = tokens.reduce((sum, token, k) => sum + token.width + (k ? token.gap : 0), 0);
@@ -520,8 +523,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.append(api);
     }
 
-    // charts, tables and images open full screen when clicked, and close with a click, the button or Escape
+    // charts, tables and images open full screen when clicked, and close with a click, the button or Escape.
+    // A click that ends a text selection does neither, so text can still be copied.
+    const selectingIn = el => {
+        const selection = window.getSelection();
+        return !selection.isCollapsed && el.contains(selection.anchorNode);
+    };
+
     const openZoom = (label, content, back) => {
+        window.getSelection().removeAllRanges();
         const layer = document.createElement('div');
         layer.className = 'pc-zoom';
         layer.setAttribute('role', 'dialog');
@@ -534,24 +544,44 @@ document.addEventListener('DOMContentLoaded', () => {
         layer.append(close, content);
         document.body.append(layer);
         document.documentElement.style.overflow = 'hidden';
-        const shut = () => {
+        // focus goes back to what opened the view, for the keyboard. After a mouse close it shows no ring: the
+        // focusVisible option where the browser has it, and data-quiet for the CSS everywhere else, until focus moves on
+        const shut = byKey => {
             layer.remove();
             document.documentElement.style.overflow = '';
             document.removeEventListener('keydown', onKey);
-            back.focus();
+            back.focus({ focusVisible: byKey });
+            if (byKey) return;
+            back.dataset.quiet = '';
+            back.addEventListener('blur', () => delete back.dataset.quiet, { once: true });
         };
         // the close button is the only control in the dialog, so Tab stays on it
         const onKey = event => {
-            if (event.key === 'Escape') shut();
+            if (event.key === 'Escape') shut(true);
             if (event.key === 'Tab') {
                 event.preventDefault();
                 close.focus();
             }
         };
-        layer.addEventListener('click', shut);
+        // a click inside a chart keeps the view open, so its text can be selected at the larger size
+        layer.addEventListener('click', event => {
+            if (event.target.closest('.pc') || selectingIn(layer)) return;
+            // a click from Enter or Space on the close button has no click count
+            shut(event.detail === 0);
+        });
         document.addEventListener('keydown', onKey);
         close.focus();
         return layer;
+    };
+
+    // every chart and image opens at the same width, so text reads at about the same size in all of them:
+    // 1200px at most, or the whole window less the side air on a smaller screen. One already shown wider than
+    // 1200px on the page opens across the whole window instead, so opening it never makes it smaller.
+    const ZOOM_MAX = 1200;
+    const zoomWidth = el => {
+        const room = window.innerWidth < 600 ? 24 : 48;
+        const screen = document.documentElement.clientWidth - room;
+        return el.getBoundingClientRect().width > ZOOM_MAX ? screen : Math.min(ZOOM_MAX, screen);
     };
 
     const zoomable = (el, label, open) => {
@@ -567,30 +597,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // a chart is copied and scaled up to the width of the screen
+    // a chart is copied and scaled up to the zoom width. A click anywhere on the chart opens it, unless the pointer
+    // moved (a drag to select text) or the click lands on a link. The chart itself stays a figure, so its tables read as
+    // tables; a button in the corner opens it for the keyboard and screen readers.
+    const EXPAND_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h3.5V6M13.5 2.5 9 7M6 13.5H2.5V10M2.5 13.5 7 9"/></svg>';
     document.querySelectorAll('figure.pc').forEach(chart => {
         const label = chart.getAttribute('aria-label') || 'Chart';
-        zoomable(chart, `Open chart full screen: ${label}`, () => {
+        const expand = document.createElement('button');
+        expand.type = 'button';
+        expand.className = 'pc-expand';
+        expand.setAttribute('aria-label', `Open chart full screen: ${label}`);
+        expand.innerHTML = EXPAND_ICON;
+        chart.append(expand);
+
+        const open = () => {
             const width = chart.offsetWidth;
             const height = chart.offsetHeight;
-            const room = window.innerWidth < 600 ? 24 : 48;
-            const scale = Math.max(1, (document.documentElement.clientWidth - room) / width);
+            const scale = Math.max(1, zoomWidth(chart) / width);
             const stage = document.createElement('div');
             stage.className = 'pc-zoom-stage';
             stage.style.width = `${width * scale}px`;
             stage.style.height = `${height * scale}px`;
             const copy = chart.cloneNode(true);
-            copy.removeAttribute('tabindex');
-            copy.setAttribute('role', 'group');
-            copy.setAttribute('aria-label', label);
+            copy.querySelector('.pc-expand').remove();
             copy.style.width = `${width}px`;
             copy.style.transform = `scale(${scale})`;
             stage.append(copy);
-            openZoom(label, stage, chart);
+            openZoom(label, stage, expand);
+        };
+
+        expand.addEventListener('click', event => {
+            event.stopPropagation();
+            open();
+        });
+
+        let start = null;
+        chart.addEventListener('pointerdown', event => {
+            start = [event.clientX, event.clientY];
+        });
+        chart.addEventListener('click', event => {
+            const moved = start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 4;
+            if (moved || selectingIn(chart) || event.target.closest('a')) return;
+            open();
         });
     });
 
-    // an image fits the screen. If the file is much bigger (a poster), a click on it shows it at full size to scroll around.
+    // an image opens at the zoom width, or its own width if that is smaller, and a tall one scrolls.
+    // If the file is much bigger (a poster), a click on it shows it at full size to scroll around.
     document.querySelectorAll('main img:not(figure.pc img, a img)').forEach(img => {
         const label = img.alt || 'Image';
         img.classList.add('zoomable');
@@ -599,6 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
             big.className = 'pc-zoom-img';
             big.src = img.currentSrc || img.src;
             big.alt = img.alt;
+            big.style.setProperty('--fit', `${zoomWidth(img)}px`);
             const layer = openZoom(label, big, img);
             big.addEventListener('click', event => {
                 const fit = big.getBoundingClientRect();

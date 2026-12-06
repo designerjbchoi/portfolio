@@ -5,7 +5,7 @@
         --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
         --mono: "Courier New", Courier, monospace;
         --system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        --page-pad: 66.6px;
+        --page-pad: 68px;
         /* space above the page: the home page uses all of it, project pages start their title at half */
         --page-top: clamp(16px, calc(10vw - 20px), 80px);
         --title-top: calc(var(--page-top) / 2);
@@ -13,10 +13,12 @@
         --wide: 1120px;
         /* the gap between the 12 columns of a content row */
         --gutter: 24px;
+        /* the air between text and the picture, clip or chart next to it above or below, measured from the letters */
+        --text-media: 128px;
         /* the longest comfortable line: 80 characters of 15px body text. Body text and body-width charts share it */
         --measure: 720px;
         /* text set side by side in two or three columns: the 10-column width of a 1440 laptop, at most */
-        --columns: 1085px;
+        --columns: 1084px;
         /* secondary text and hairline rules */
         --muted: #555;
         --rule: #eaeaea;
@@ -37,7 +39,7 @@
         background-color: #ffffff;
         color: #000000;
         font-family: var(--system);
-        padding: var(--page-top) 74px 136px;
+        padding: var(--page-top) 72px 136px;
     }
 
     body:has(.header-left) {
@@ -52,10 +54,22 @@
     /* near-white Palet washes, held in place so they stay even while scrolling (works on iPhone too) */
     body.page-palet {
         background-color: #fffffc;
-        /* every phone screen on the page shows at the same size: bare screens use --screen, framed phones add their 5.2% frame */
-        --screen: 260px;
-        --framed: calc(var(--screen) / 0.948);
+        /* every phone screen on the page shows at the same width. Bare screens use --screen. A phone in its case adds the
+           case on each side; the files hold only the screen and CSS draws the case, so every case matches */
+        --screen-max: 280px;
+        --page-screen: var(--screen-max);
+        --screen: var(--page-screen);
+        --case-color: #222017;
         --phone-gap: 56px;
+        --pair-gap: 32px;
+    }
+
+    /* what follows from the screen width. A before and after pair works it out again from its own screen width */
+    body.page-palet,
+    .pc-pairs {
+        --case: calc(var(--screen) * 3 / 140);
+        --screen-radius: calc(var(--screen) * 0.14);
+        --framed: calc(var(--screen) + 2 * var(--case));
     }
 
     body.page-palet::before {
@@ -135,7 +149,7 @@
         position: fixed;
         /* on a whole pixel, so the nav underlines stay sharp */
         top: round(var(--page-top), 1px);
-        right: 74px;
+        right: 72px;
         z-index: 1000;
     }
 
@@ -156,7 +170,7 @@
         position: relative;
         isolation: isolate;
         display: flex;
-        gap: 25px;
+        gap: 24px;
     }
 
     .main-nav::before {
@@ -227,7 +241,7 @@
     .intro-container {
         display: flex;
         justify-content: center;
-        margin: 82px 0 22px;
+        margin: 80px 0 20px;
     }
 
     .intro-text {
@@ -249,7 +263,7 @@
         display: grid;
         grid-template-columns: repeat(var(--cols), 1fr);
         /* from the bottom of the art to the title, the same on every card */
-        --title-gap: 26px;
+        --title-gap: 24px;
         /* from one row's titles to the next row's art, on average (script.js evens out the rows) */
         --row-space: 148px;
         column-gap: var(--gap);
@@ -534,12 +548,6 @@
         text-align: center;
     }
 
-    .walk-video video {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 12px;
-    }
 
     .video-iframe {
         position: absolute;
@@ -690,7 +698,7 @@
         font-size: 16px;
         line-height: 20px;
         text-align: center;
-        margin-top: 26px;
+        margin-top: 24px;
         padding-bottom: 2px;
     }
 
@@ -723,7 +731,7 @@
     }
 
     ul.section-description {
-        padding-left: 18px;
+        padding-left: 16px;
     }
 
     ol.section-description {
@@ -862,7 +870,8 @@
         display: grid;
         grid-template-columns: repeat(2, var(--framed));
         justify-content: space-between;
-        gap: 96px 32px;
+        /* the caption's line box adds 7.4px under its letters, so each caption sits the text-to-media air above the next phone */
+        gap: calc(var(--text-media) - 7.4px) 32px;
         max-width: var(--measure);
         margin-inline: auto;
     }
@@ -871,10 +880,9 @@
         margin: 0;
     }
 
-    .phone-grid video {
-        display: block;
-        width: 100%;
-        height: auto;
+    /* the clip captions are full sentences that describe a moment, not titles, so they drop the caption bold */
+    .phone-grid .image-caption {
+        font-weight: normal;
     }
 
     .toast {
@@ -888,8 +896,8 @@
         z-index: 10;
         display: grid;
         gap: 6px;
-        padding: 18px 30px;
-        border-radius: 14px;
+        padding: 16px 28px;
+        border-radius: 12px;
         background: #fff;
         color: #fff;
         text-align: center;
@@ -995,9 +1003,10 @@
         margin-top: 140px;
     }
 
+    /* the line box adds 10px under the last line's letters */
     .section-description + :is(img, video),
     .cg-row:has(.section-description:last-child) + .cg-row:has(> .cg-col > :is(img, video):first-child) {
-        margin-top: 120px;
+        margin-top: calc(var(--text-media) - 10px);
     }
 
     .project-detail:has(.cg-statement) + .cg-row:not(:has(img, video)) {
@@ -1090,11 +1099,11 @@
 
     @media (max-width: 768px) {
         :root {
-            --page-pad: 12.6px;
+            --page-pad: 12px;
         }
 
         body {
-            padding: var(--page-top) 14px 92px;
+            padding: var(--page-top) 12px 92px;
         }
 
         .header {
@@ -1256,7 +1265,7 @@
         --aqua-d: #7fcde0;
         --lav-d: #aebffd;
         /* the near-white surface of cards, tables and code inside a panel */
-        --cell: rgba(255, 255, 255, 0.92);
+        --cell: rgba(255, 255, 255, 0.95);
         --serif: "DM Serif Display", Georgia, serif;
         --voice: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
         --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -1276,17 +1285,18 @@
         border-radius: 24px;
         padding: 32px 32px 36px;
         container-type: inline-size;
+        position: relative;
     }
 
-    /* each panel differs from the page by about 8 delta E, so it reads as its own surface */
-    .pc-blue { --fill: #f0f4ff; }
-    .pc-aqua { --fill: #e4f5f9; }
-    .pc-coral { --fill: #ffece5; }
-    .pc-lilac { --fill: #f6f3ff; }
-    .pc-peri { --fill: #f3f2ff; }
-    .pc-sea { --fill: #e4f5ed; }
-    .pc-peach { --fill: #ffedd6; }
-    .pc-rose { --fill: #fdeef4; }
+    /* each panel differs from the page by at least 8 delta E, so it reads as its own surface */
+    .pc-blue { --fill: #e8eeff; }
+    .pc-aqua { --fill: #d6f0f6; }
+    .pc-coral { --fill: #ffe2d8; }
+    .pc-lilac { --fill: #f2edff; }
+    .pc-peri { --fill: #edecff; }
+    .pc-sea { --fill: #d6f0e4; }
+    .pc-peach { --fill: #ffe9cc; }
+    .pc-rose { --fill: #fbe5ee; }
 
     .pc-head {
         margin-bottom: 28px;
@@ -1298,6 +1308,8 @@
         font-weight: 400;
         line-height: 1.15;
         color: var(--head);
+        /* room for the full-screen button in the corner, so a long title never runs under it */
+        padding-right: 28px;
     }
 
     .pc-sub {
@@ -1323,12 +1335,12 @@
     .pc-card {
         background: var(--cell);
         border-radius: 16px;
-        padding: 16px 18px;
+        padding: 16px;
     }
 
     /* spacing by relationship: tight inside a group, wider between groups */
     .pc-card > * + * {
-        margin-top: 14px;
+        margin-top: 12px;
     }
 
     .pc-card > .pc-eyebrow + *,
@@ -1361,7 +1373,7 @@
     .pc-sample {
         background: #fff8ea;
         border-radius: 12px;
-        padding: 14px 16px 16px;
+        padding: 12px 16px 16px;
     }
 
     .pc-sample > * + * {
@@ -1369,7 +1381,7 @@
     }
 
     .pc-sample > .pc-eyebrow:not(:first-child) {
-        margin-top: 18px;
+        margin-top: 16px;
     }
 
     .pc-sample > p:not(.pc-eyebrow) {
@@ -1451,6 +1463,10 @@
     .cat-future { --c: #fff1c4; }
     .cat-hobbies { --c: #ece4fb; }
     .cat-tastes { --c: #dcf1e3; }
+    /* the user flow pills: violet while photos are hidden, green once they are shown. Both are deeper than the lane fills
+       and a hue away from them, so they never blend into the table */
+    .photos-hidden { --c: #e6dcfa; }
+    .photos-shown { --c: #cdeedb; }
     .lvl-high { --c: var(--coral); }
     .lvl-medium { --c: var(--lav); }
     .lvl-low { --c: var(--butter); }
@@ -1466,8 +1482,11 @@
         font-size: var(--t-small);
         font-weight: 600;
         color: var(--ink1);
-        background: var(--c, var(--lav-d));
-        box-shadow: inset 0 0 0 1px var(--edge);
+        /* a deep ring and a pale fill of one color: the step color made darker and richer, and mixed toward white */
+        --badge-ring: oklch(from var(--c, var(--lav-d)) calc(l - 0.2) calc(c * 1.6) h);
+        --badge-fill: color-mix(in srgb, var(--c, var(--lav-d)) 30%, #fff);
+        background: var(--badge-fill);
+        box-shadow: inset 0 0 0 1.5px var(--badge-ring);
     }
 
     .pc-steps {
@@ -1501,6 +1520,425 @@
         content: none !important;
     }
 
+    /* when the steps wrap to a second row, an elbow line leads from the end of one row to the start of the next:
+       down from the last card, back across, and down into the first card. With three columns 32px apart, the last
+       card's center sits two card widths and two gaps to the right of the first card's center */
+    .pc-steps:has(> .pc-new-row, > .pc-wrap-3) {
+        row-gap: 48px;
+    }
+
+    .pc-steps > .pc-new-row::after,
+    .pc-steps > .pc-wrap-3::after {
+        --stroke: 1.5px;
+        content: "";
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: calc(50% - 5px);
+        width: calc(200% + 64px + 10px);
+        height: 36px;
+        color: var(--ink3);
+        opacity: 0.55;
+        /* the arrowhead is drawn in --ink3 (#6b6352), like the arrow glyphs between cards */
+        background:
+            linear-gradient(currentColor, currentColor) calc(100% - 4.25px) 0 / var(--stroke) calc(50% + 0.75px) no-repeat,
+            linear-gradient(currentColor, currentColor) 5px 50% / calc(100% - 10px) var(--stroke) no-repeat,
+            linear-gradient(currentColor, currentColor) 4.25px 100% / var(--stroke) calc(50% + 0.75px) no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 5 4-5' fill='none' stroke='%236b6352' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 100% / 10px 7px no-repeat;
+    }
+
+    /* a five-step row only wraps in a chart at the body measure, so a wider chart keeps one row and no elbow */
+    @container (min-width: 861px) {
+        .pc-steps > .pc-wrap-3::after {
+            content: none;
+        }
+    }
+
+    /* a swimlane flow: five phases read left to right, with a lane each for the user, the AI and my code. Color marks only
+       the lanes; the phases are parted by thin lines, and so are the steps inside a lane. Every step carries its number, so
+       the order reads across the lanes. Below a wide chart (the base rules) each phase stacks its steps as cards in number
+       order, each in its lane's fill with a tag that says who does it */
+    .pc-lanes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+    }
+
+    .pc-band,
+    .pc-lane-name {
+        display: none;
+    }
+
+    .pc-phase {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+
+    .pc-phase-head {
+        grid-column: 1 / -1;
+        padding-bottom: 4px;
+        text-align: center;
+    }
+
+    .pc-phase-head > * + * {
+        margin-top: 8px;
+    }
+
+    .pc-lane {
+        display: contents;
+    }
+
+    .pc-lane > .pc-card {
+        order: var(--o);
+        background: var(--lane-bg);
+    }
+
+    .pc-lanes .pc-decision {
+        box-shadow: inset 0 0 0 1px var(--edge);
+    }
+
+    .pc-decision .pc-note b {
+        color: var(--ink1);
+    }
+
+    /* an AI or code step names the user step it serves, in place of a number of its own */
+    .pc-for {
+        font-size: var(--t-small);
+        font-weight: 600;
+        color: var(--ink3);
+    }
+
+    .pc-card > .pc-for + .pc-note {
+        margin-top: 4px;
+        color: var(--ink1);
+    }
+
+    /* a step number in a 22px ring, smaller than a card's, so the title keeps more of the column. The line under the
+       title starts where the title starts, past the ring and the label's 8px gap */
+    .pc-lanes {
+        --step-badge: 22px;
+    }
+
+    .pc-lanes .pc-label .pc-badge {
+        width: var(--step-badge);
+        height: var(--step-badge);
+        font-family: var(--ui);
+    }
+
+    .pc-lanes .pc-label:has(> .pc-badge) ~ .pc-note {
+        padding-left: calc(var(--step-badge) + 8px);
+    }
+
+    /* a decision takes a diamond, the flowchart sign for a choice, in place of a step number */
+    .pc-badge.pc-q {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        box-shadow: none;
+    }
+
+    .pc-badge.pc-q::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        z-index: -1;
+        border-radius: 4px;
+        background: var(--badge-fill);
+        box-shadow: inset 0 0 0 1.5px var(--badge-ring);
+        transform: rotate(45deg);
+    }
+
+    /* the down arrow sits in the middle of the 56px gap: half the gap plus half its own 20px height */
+    .pc-phase + .pc-phase::before {
+        content: "\2193";
+        position: absolute;
+        top: -38px;
+        left: calc(50% - 16px);
+        width: 32px;
+        text-align: center;
+        font-family: var(--serif);
+        font-size: var(--t-head);
+        line-height: 1;
+        color: var(--ink3);
+        opacity: 0.55;
+    }
+
+    /* the lane colors: a deeper one for the step numbers and tags, and a pale fill for the lane, all three fills at the same
+       lightness so no lane looks heavier than another */
+    .lane-user { --c: #ccd8fe; --lane-bg: #eef1fe; }
+    .lane-ai { --c: #a2dbe8; --lane-bg: #e8f5f8; }
+    .lane-code { --c: #fcb897; --lane-bg: #fdf0ea; }
+    /* every row takes its own hue, so no two rows look alike unless they belong together: the phase names and the notes,
+       the table's head and foot, share a pale rose; the rows of how testers felt take purple, butter and sage, the hues
+       left between the lanes'. All at about the same lightness and strength (L* 95, C* 5 to 7). No grey: here grey
+       would read as switched off */
+    .lane-head,
+    .lane-note { --lane-bg: #fcf0f4; }
+    .lane-rating { --lane-bg: #f8eefa; }
+    .lane-agreed { --lane-bg: #f7f1e4; }
+    .lane-did { --lane-bg: #ecf4e8; }
+
+    /* on a near-white panel with an edge, because the lanes carry the color: white with a quarter of Palet's brand
+       cream (#fef9db, the app's text color), so it reads warm against the page without becoming a cream panel */
+    .pc-white {
+        --fill: color-mix(in srgb, #fef9db 25%, #fff);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    /* a chart at the 10-column width of a 1440 laptop, the full content width below it */
+    .pc-columns {
+        width: min(var(--columns), 100%);
+        margin-inline: auto;
+    }
+
+    /* a wide chart: a slim lane name, then the five phases with a 24px slot (--slot) between them. The lane fills meet 8px
+       apart (--rule), a white line between them, and reach 12px past the content on both sides, so no text meets their edge */
+    @container (min-width: 960px) {
+        .pc-lanes {
+            position: relative;
+            --slot: 24px;
+            --rule: 8px;
+            grid-template-columns: 16px repeat(5, minmax(0, 1fr));
+            gap: var(--rule) var(--slot);
+            /* the table of fills gets one set of round corners, 12px out to where the fills reach */
+            clip-path: inset(0 -12px round 12px);
+        }
+
+        /* a lane fill is placed out of flow, so it takes no grid cells and the phases still fill the five columns. Out of
+           flow, a fill needs its row end too (span 1 in the markup), or it would run to the bottom of the grid */
+        .pc-band {
+            display: block;
+            position: absolute;
+            inset: 0 -12px;
+            grid-column: 1 / -1;
+            background: var(--lane-bg);
+        }
+
+        /* the lane name reads up the left edge, as in a swimlane diagram */
+        .pc-lane-name {
+            display: block;
+            position: relative;
+            grid-column: 1;
+            align-self: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            /* a row is always tall enough for its name, with 8px to spare at each end. In vertical text the inline
+               size is the height, and max-content keeps the grid from squeezing it */
+            inline-size: max-content;
+            padding-inline: 8px;
+        }
+
+        .pc-phase {
+            grid-row: 1 / span 4;
+            grid-template-columns: none;
+            grid-template-rows: subgrid;
+            gap: var(--rule);
+        }
+
+        /* every lane shows 12px of air above and below its letters, measured on screen. The paddings are 12px less the
+           room a line of text keeps above its letters, or the 2px a note keeps below. The phase row holds two lines and a
+           pill, so it keeps 16px, or it would look tighter than the rest */
+        .pc-phase-head {
+            position: relative;
+            padding: 12px 0 16px;
+        }
+
+        .pc-phase-head > * + * {
+            margin-top: 12px;
+        }
+
+        .pc-phase-head .pc-pill {
+            padding: 4px 12px;
+            font-size: calc(var(--t-small) - 1px);
+        }
+
+        .pc-lane {
+            position: relative;
+            display: grid;
+            align-content: start;
+            gap: 4px;
+            padding: 12px 0 10px;
+        }
+
+        .pc-lane > .pc-behind:first-child {
+            margin-top: -4px;
+        }
+
+        /* on a wide chart a step is plain text on its lane. A thin line parts the steps in a lane, and one runs down the
+           middle of every slot between columns, across the white lines between the lanes, top to bottom */
+        .pc-lanes .pc-card {
+            padding: 0;
+            border-radius: 0;
+            background: none;
+        }
+
+        .pc-lane > .pc-card + .pc-card {
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        .pc-lane::before,
+        .pc-phase-head::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: calc(var(--rule) * -1);
+            left: calc(var(--slot) / -2);
+            border-left: 1px solid var(--line);
+        }
+
+        .pc-lane:last-child::before {
+            bottom: 0;
+        }
+
+        .pc-lanes .pc-decision {
+            box-shadow: none;
+        }
+
+        .pc-actors {
+            display: none;
+        }
+
+        /* the lines between the columns run through the phase names too, so the numbers carry the order and no
+           arrow is needed */
+        .pc-phase + .pc-phase::before {
+            content: none;
+        }
+    }
+
+    /* how testers felt: three more rows in the user flow, under its last lane, so each phase's feelings sit under its
+       steps. One row plots the mean rating of each phase on a 1 to 5 scale, with a face for the feeling it rated. Below
+       a wide chart each phase ends with these rows as cards, after its steps */
+    .pc-lane:is(.lane-feel, .lane-note) {
+        order: 1000;
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--lane-bg);
+    }
+
+    .pc-lane.lane-feel:empty,
+    .pc-feel-axis,
+    .pc-feel-seg,
+    .pc-feel-dot {
+        display: none;
+    }
+
+    .pc-feel-mark {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .pc-feel-emoji {
+        font-size: var(--t-head);
+        line-height: 1;
+    }
+
+    .lane-feel b {
+        font-weight: 600;
+        color: var(--ink1);
+    }
+
+    @container (min-width: 960px) {
+        /* the rating row holds 36px above the plot for the faces, a 48px plot (12px a point) and 16px below it for the lowest tick */
+        .pc-feel {
+            --plot: 48px;
+            grid-template-rows: repeat(4, auto) calc(36px + var(--plot) + 16px) repeat(3, auto);
+        }
+
+        .pc-feel .pc-phase {
+            grid-row: 1 / span 8;
+        }
+
+
+        .pc-lane:is(.lane-feel, .lane-note) {
+            display: grid;
+            padding: 12px 0 10px;
+            border-radius: 0;
+            background: none;
+        }
+
+        /* rules at every whole rating, drawn by each phase's plot across its column and half of each slot, so they meet
+           in one line. In the phase with no rating they start right of the ticks, clear of the lane name and the key */
+        .pc-feel-plot {
+            position: absolute;
+            inset: 36px 0 16px;
+        }
+
+        .pc-feel-plot::before {
+            content: "";
+            position: absolute;
+            inset: 0 calc(var(--slot) / -2);
+            height: calc(var(--plot) + 1px);
+            background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(var(--plot) / 4));
+        }
+
+        .pc-feel-axis::before {
+            left: calc(100% + 4px);
+        }
+
+
+        .pc-feel-axis {
+            display: block;
+        }
+
+        /* the key to the scale sits left of its ticks, in the phase that has no rating */
+        .pc-feel-key {
+            padding-right: 24px;
+        }
+
+        .pc-feel-tick {
+            position: absolute;
+            top: var(--y);
+            right: 0;
+            font-size: var(--t-small);
+            line-height: 1;
+            color: var(--ink3);
+            transform: translateY(-50%);
+        }
+
+        .pc-feel-dot {
+            display: block;
+            position: absolute;
+            top: var(--y);
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--coral);
+            box-shadow: inset 0 0 0 1px var(--edge);
+            transform: translate(-50%, -50%);
+        }
+
+        /* the line from this phase's dot to the next one's, across the slot between them */
+        .pc-feel-seg {
+            display: block;
+            position: absolute;
+            inset: 0 auto 0 50%;
+            width: calc(100% + var(--slot));
+            height: 100%;
+            overflow: visible;
+        }
+
+        .pc-feel-seg line {
+            stroke: var(--coral-d);
+            stroke-width: 1.5;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .pc-feel-mark {
+            position: absolute;
+            top: calc(var(--y) - 32px);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
     /* every chart sits in its own row: the same width, the same air above and below */
     .cg-row:has(> .cg-col > .pc) {
         margin-top: 48px;
@@ -1523,19 +1961,76 @@
         cursor: zoom-in;
     }
 
+    /* the corner button that opens a chart full screen. It stays quiet until the chart is hovered or the button has focus,
+       and it is always shown on touch screens, where there is no hover */
+    .pc-expand {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--ink3);
+        cursor: zoom-in;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    figure.pc:hover > .pc-expand,
+    .pc-expand:focus-visible {
+        opacity: 1;
+    }
+
+    .pc-expand:focus-visible {
+        outline: 2px solid var(--label);
+        outline-offset: 2px;
+    }
+
+    /* while it is pressed the arrows take the label color, with no ring */
+    .pc-expand:active {
+        color: var(--label);
+    }
+
+    /* back from a full screen view closed with the mouse: focus stays for the keyboard, but shows no ring */
+    [data-quiet]:focus-visible {
+        outline: none;
+    }
+
+    .pc-expand[data-quiet]:focus-visible {
+        opacity: 0;
+    }
+
+    @media (hover: none) {
+        .pc-expand {
+            opacity: 1;
+        }
+    }
+
     .pc-zoom {
         position: fixed;
         inset: 0;
         z-index: 2000;
+        /* flex with auto margins centers what fits and scrolls what does not from its top left edge */
+        display: flex;
+        padding: 24px;
         overflow: auto;
         background: rgba(255, 252, 247, 0.97);
         cursor: zoom-out;
         overscroll-behavior: contain;
     }
 
+    @media (max-width: 599px) {
+        .pc-zoom { padding: 12px; }
+    }
+
     .pc-zoom-stage {
         position: relative;
-        margin: 24px auto;
+        flex: none;
+        margin: auto;
     }
 
     .pc-zoom-stage > .pc {
@@ -1544,15 +2039,14 @@
         left: 0;
         margin: 0;
         transform-origin: 0 0;
-        cursor: zoom-out;
+        cursor: auto;
     }
 
     .pc-zoom-img {
-        position: absolute;
-        inset: 0;
+        flex: none;
+        max-width: var(--fit);
+        height: auto;
         margin: auto;
-        max-width: calc(100% - 48px);
-        max-height: calc(100% - 48px);
         cursor: zoom-out;
     }
 
@@ -1561,11 +2055,7 @@
     }
 
     .pc-zoom-img.is-full {
-        position: static;
-        display: block;
         max-width: none;
-        max-height: none;
-        margin: 24px auto;
         cursor: zoom-out;
     }
 
@@ -1586,13 +2076,13 @@
         cursor: pointer;
     }
 
-    .pc-tint-butter { background: #fffbef; }
-    .pc-tint-lav { background: #f8faff; }
-    .pc-tint-aqua { background: #f3fbfd; }
-    .pc-tint-coral { background: #fff6f2; }
-    .pc-tint-rose { background: #fef8fa; }
-    .pc-tint-sea { background: #f6fbf8; }
-    .pc-tint-lilac { background: #fcf8fe; }
+    .pc-tint-butter { background: #fffefa; }
+    .pc-tint-lav { background: #fdfdff; }
+    .pc-tint-aqua { background: #fbfefe; }
+    .pc-tint-coral { background: #fffcfb; }
+    .pc-tint-rose { background: #fefdfd; }
+    .pc-tint-sea { background: #fcfefd; }
+    .pc-tint-lilac { background: #fefdfe; }
 
     .pc-list {
         display: grid;
@@ -1625,7 +2115,7 @@
     }
 
     .pc-table th {
-        padding: 14px 12px 8px;
+        padding: 12px 12px 8px;
         text-align: left;
         font-size: var(--t-small);
         font-weight: 600;
@@ -1724,7 +2214,7 @@
     .pc-bar-wrap {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
     }
 
     /* a value at the end of a bar or row: one serif size everywhere */
@@ -1780,7 +2270,7 @@
 
     .pc-rows {
         display: grid;
-        gap: 18px;
+        gap: 16px;
     }
 
     .pc-rate {
@@ -1792,7 +2282,7 @@
 
     .pc-time {
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) 58px 48px;
+        grid-template-columns: 72px minmax(0, 1fr) 56px 48px;
         align-items: center;
         gap: 16px;
     }
@@ -1815,7 +2305,7 @@
         row-gap: 6px;
         background: var(--cell);
         border-radius: 16px;
-        padding: 16px 18px;
+        padding: 16px;
     }
 
     .pc-plot .lane {
@@ -1885,7 +2375,7 @@
     .pc-swatches {
         display: grid;
         grid-template-columns: 96px repeat(5, minmax(0, 1fr));
-        gap: 14px 12px;
+        gap: 12px;
         align-items: center;
     }
 
@@ -1954,28 +2444,29 @@
         text-align: center;
     }
 
-    /* every main screen at full length: four phones a row with 64px between them both ways, the most a 1440 laptop allows.
-       Where four do not fit, two a row in a body-width panel, so every row stays full */
+    /* every main screen at full length: four phones a row with 40px between them both ways, the most a 1440 laptop allows.
+       Where four do not fit (4 x 280 + 3 x 40 = 1240), two a row in a body-width panel, so every row stays full */
     .pc-screens.pc-four {
         grid-template-columns: repeat(4, var(--screen));
-        gap: 64px;
+        gap: 40px;
         max-width: none;
     }
 
-    @container (max-width: 1231px) {
+    @container (max-width: 1239px) {
         .pc-screens.pc-four {
             grid-template-columns: repeat(2, var(--screen));
         }
     }
 
-    @media (max-width: 1428px) {
+    @media (max-width: 1436px) {
         .pc:has(> .pc-screens.pc-four) {
             max-width: var(--measure);
             margin-inline: auto;
         }
     }
 
-    @media (max-width: 768px) {
+    /* two full-length screens a row on tablets and phones sit closer, so the pair fits the panel */
+    @media (max-width: 900px) {
         .pc-screens.pc-four {
             gap: 40px 24px;
         }
@@ -1992,14 +2483,9 @@
         margin-inline: auto;
     }
 
-    /* drawn screens have only a hairline edge. The final iPhone frame is 412 wide around a 390 screen */
+    /* drawn screens have only a hairline edge */
     .pc-screens.pc-drawn img {
         width: var(--screen);
-    }
-
-    .pc-screens.pc-framed img {
-        width: calc(var(--screen) * 412 / 390);
-        max-width: none;
     }
 
     .pc-screens {
@@ -2034,14 +2520,14 @@
     .pc-map-rows {
         display: grid;
         grid-template-columns: max-content 1fr;
-        gap: 12px 18px;
+        gap: 12px 16px;
         align-items: center;
     }
 
     .pc-map-rows .part {
         background: var(--cell);
         border-radius: 12px;
-        padding: 12px 18px;
+        padding: 12px 16px;
         color: var(--ink1);
     }
 
@@ -2055,11 +2541,11 @@
     /* a tile takes its fill from a .pc-tint-* class, and the same padding and rhythm as a card */
     .pc-theme {
         border-radius: 16px;
-        padding: 16px 18px;
+        padding: 16px;
     }
 
     .pc-theme > * + * {
-        margin-top: 14px;
+        margin-top: 12px;
     }
 
     .pc-theme > .pc-big + .pc-label,
@@ -2072,10 +2558,12 @@
         border-left: 2px solid var(--coral);
     }
 
-    /* before and after pairs at the page's phone size, two pairs a row where they fit */
+    /* before and after pairs at the page's phone size, two pairs a row where they fit. In a narrow chart the phones
+       shrink just enough for one pair to fit (two cased screens are 146/70 of one screen) */
     .pc-pairs {
+        --screen: min(var(--page-screen), (100cqi - var(--pair-gap)) * 35 / 73);
         display: grid;
-        grid-template-columns: repeat(auto-fill, calc(2 * var(--framed) + 32px));
+        grid-template-columns: repeat(auto-fill, calc(2 * var(--framed) + var(--pair-gap)));
         justify-content: center;
         gap: 48px var(--phone-gap);
         max-width: calc(4 * var(--framed) + 64px + var(--phone-gap));
@@ -2089,17 +2577,26 @@
 
     .pc-pair {
         display: grid;
-        grid-template-columns: var(--framed) 32px var(--framed);
+        grid-template-columns: var(--framed) var(--pair-gap) var(--framed);
         justify-content: center;
         align-items: center;
         gap: 0;
         text-align: center;
     }
 
-    .pc-pair img {
+    /* a phone in its case: the clip or picture is the screen, and its border is the case */
+    .phone-grid video,
+    .walk-video video,
+    .pc-pair img,
+    .pc-screens.pc-framed img {
+        box-sizing: border-box;
         display: block;
-        width: 100%;
+        width: var(--framed);
+        max-width: none;
         height: auto;
+        border: var(--case) solid var(--case-color);
+        border-radius: calc(var(--screen-radius) + var(--case));
+        background: var(--case-color);
     }
 
     .pc-pair .arrow {
@@ -2202,6 +2699,10 @@
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
         }
+
+        .pc-steps:not([style*="--n:5"]) > .pc-new-row::after {
+            content: none;
+        }
     }
 
     @media (max-width: 1100px) {
@@ -2221,7 +2722,7 @@
     @media (max-width: 900px) {
         .pc {
             padding: 28px 20px 24px;
-            border-radius: 18px;
+            border-radius: 16px;
         }
 
         .pc-steps,
@@ -2237,6 +2738,11 @@
             top: -31px;
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
+        }
+
+        .pc-steps > .pc-new-row::after,
+        .pc-steps > .pc-wrap-3::after {
+            content: none;
         }
 
         .pc-bars {
@@ -2256,7 +2762,7 @@
         }
 
         .pc-table tr {
-            padding: 14px 16px;
+            padding: 12px 16px;
             border-top: 1px solid var(--line);
         }
 
@@ -2297,13 +2803,13 @@
         }
 
         .pc-plot {
-            grid-template-columns: 58px minmax(0, 1fr);
-            padding: 14px 14px 10px;
+            grid-template-columns: 56px minmax(0, 1fr);
+            padding: 12px 12px 8px;
         }
 
         .pc-swatches {
             grid-template-columns: 72px repeat(5, minmax(0, 1fr));
-            gap: 10px 6px;
+            gap: 8px 6px;
         }
 
         .pc-figs[style*="--n:6"] {
@@ -2324,18 +2830,14 @@
         }
 
         body.page-palet {
-            /* two phones side by side, the largest that also fits a before and after pair inside a chart */
-            --screen: min(260px, calc((100vw - 84px) * 0.474));
+            /* two phones side by side, the largest that fit the screen with the page margins */
+            --page-screen: min(var(--screen-max), calc((100vw - 84px) * 35 / 73));
             --phone-gap: 32px;
-        }
-
-        .pc-pair {
-            grid-template-columns: var(--framed) 16px var(--framed);
-            gap: 0;
+            --pair-gap: 16px;
         }
 
         .pc-pairs {
-            grid-template-columns: calc(2 * var(--framed) + 16px);
+            grid-template-columns: calc(2 * var(--framed) + var(--pair-gap));
         }
 
         .pc-key .pc-key-note {
@@ -2561,6 +3063,11 @@
         margin-top: 108px;
     }
 
+    /* text after a chart or picture: the line box adds 8.4px above the capitals */
+    .mt-text-media {
+        margin-top: calc(var(--text-media) - 8.4px);
+    }
+
     .mt-132 {
         margin-top: 132px;
     }
@@ -2670,6 +3177,31 @@
         .cg-row > .cg-col.text-wide,
         .cg-row > .cg-col:has(> .img-scale-c) {
             grid-column: 1 / -1;
+        }
+    }
+
+    /* on a phone, a screen that stands alone shows one a row at full phone size, so the text inside it stays readable.
+       Only before and after pairs stay side by side, because the two are meant to be compared */
+    @media (max-width: 600px) {
+        body.page-palet {
+            --page-screen: var(--screen-max);
+        }
+
+        .phone-grid,
+        .pc-stage > .pc-screens {
+            grid-template-columns: min(var(--framed), 100%);
+            justify-content: center;
+        }
+
+        .pc-screens.pc-four {
+            grid-template-columns: min(var(--screen), 100%);
+        }
+
+        .phone-grid video,
+        .walk-video,
+        .walk-video video,
+        .pc-screens img {
+            max-width: 100%;
         }
     }
 
