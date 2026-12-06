@@ -574,14 +574,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return layer;
     };
 
-    // every chart and image opens at the same width, so text reads at about the same size in all of them:
-    // 1200px at most, or the whole window less the side air on a smaller screen. One already shown wider than
-    // 1200px on the page opens across the whole window instead, so opening it never makes it smaller.
+    // a chart or image opens 30% larger in area than it shows on the page (1.14 times as wide), up to 1200px wide and
+    // never past the window less its side air. One already shown wider than 1100px opens across the whole window.
+    const ZOOM_GROW = Math.sqrt(1.3);
     const ZOOM_MAX = 1200;
+    const ZOOM_FULL_FROM = 1100;
     const zoomWidth = el => {
         const room = window.innerWidth < 600 ? 24 : 48;
         const screen = document.documentElement.clientWidth - room;
-        return el.getBoundingClientRect().width > ZOOM_MAX ? screen : Math.min(ZOOM_MAX, screen);
+        const shown = el.getBoundingClientRect().width;
+        return shown > ZOOM_FULL_FROM ? screen : Math.min(shown * ZOOM_GROW, ZOOM_MAX, screen);
     };
 
     const zoomable = (el, label, open) => {
