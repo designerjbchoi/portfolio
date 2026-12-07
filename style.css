@@ -1430,19 +1430,19 @@
         margin-top: 4px;
     }
 
-    /* the first line of a card, or of a step row in a table, is its title */
-    :is(.pc-card, .pc-stage-table td) > .pc-label:first-child {
+    /* the first line of a card, or of a numbered row in a table, is its title */
+    :is(.pc-card, .pc-table td) > .pc-label:first-child {
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    :is(.pc-card, .pc-stage-table td) > .pc-label:first-child + .pc-note {
+    :is(.pc-card, .pc-table td) > .pc-label:first-child + .pc-note {
         margin-top: 4px;
     }
 
     /* a footnote closes a card under a thin rule */
-    :is(.pc-card, .pc-stage-table td) > :is(.pc-list, .pc-sample) ~ .pc-note:last-child {
+    :is(.pc-card, .pc-table td) > :is(.pc-list, .pc-sample) ~ .pc-note:last-child {
         margin-top: 16px;
         padding-top: 12px;
         border-top: 1px solid var(--line);
@@ -1608,12 +1608,11 @@
     /* when the steps wrap to a second row, an elbow line leads from the end of one row to the start of the next:
        down from the last card, back across, and down into the first card. With three columns 32px apart, the last
        card's center sits two card widths and two gaps to the right of the first card's center */
-    .pc-steps:has(> .pc-new-row, > .pc-wrap-3) {
+    .pc-steps:has(> .pc-new-row) {
         row-gap: 48px;
     }
 
-    .pc-steps > .pc-new-row::after,
-    .pc-steps > .pc-wrap-3::after {
+    .pc-steps > .pc-new-row::after {
         --stroke: 1.5px;
         content: "";
         position: absolute;
@@ -1629,13 +1628,6 @@
             linear-gradient(currentColor, currentColor) 5px 50% / calc(100% - 10px) var(--stroke) no-repeat,
             linear-gradient(currentColor, currentColor) 4.25px 100% / var(--stroke) calc(50% + 0.75px) no-repeat,
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 5 4-5' fill='none' stroke='%236b6352' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 100% / 10px 7px no-repeat;
-    }
-
-    /* a five-step row only wraps in a chart at the body measure, so a wider chart keeps one row and no elbow */
-    @container (min-width: 861px) {
-        .pc-steps > .pc-wrap-3::after {
-            content: none;
-        }
     }
 
     /* a swimlane flow: five phases read left to right, with a lane each for the user, the AI and my code. Color marks only
@@ -2186,7 +2178,6 @@
         cursor: pointer;
     }
 
-    .pc-tint-butter { background: #fffefa; }
     .pc-tint-lav { background: #fdfdff; }
     .pc-tint-aqua { background: #fbfefe; }
     .pc-tint-coral { background: #fffcfb; }
@@ -2758,16 +2749,10 @@
         margin-top: 12px;
     }
 
-    /* five steps or six tiles in one row need a wide chart. At the body text measure they wrap to three a row */
+    /* six tiles in one row need a wide chart. At the body text measure they wrap to three a row */
     @container (max-width: 860px) {
-        .pc-steps[style*="--n:5"],
         .pc-figs[style*="--n:6"] {
             --n: 3 !important;
-        }
-
-        /* the fourth step starts the second row, so no arrow points into it from the empty edge */
-        .pc-steps[style*="--n:5"] > :nth-child(4)::before {
-            content: none;
         }
     }
 
@@ -2820,6 +2805,23 @@
         width: 37%;
     }
 
+    /* the matching table: the numbered step, its rule, then what it did on one persona's day, the count first in navy */
+    .pc-match th:nth-child(1) {
+        width: 31%;
+    }
+
+    .pc-match th:nth-child(2) {
+        width: 35%;
+    }
+
+    .pc-match td > .pc-em {
+        font-weight: 600;
+    }
+
+    .pc-match td > * + .pc-note {
+        margin-top: 4px;
+    }
+
     /* the research table: a narrow finding, the evidence, then what the design does about it */
     .pc-research th:nth-child(1) {
         width: 22%;
@@ -2831,20 +2833,20 @@
 
     /* cards stack only when a row of three would make each card too narrow to read (under about 165px) */
     @container (max-width: 560px) {
-        .pc-steps:not([style*="--n:5"]) {
+        .pc-steps {
             --n: 1 !important;
             gap: 40px;
         }
 
-        .pc-steps:not([style*="--n:5"]) > * + *::before,
-        .pc-steps:not([style*="--n:5"]) > .pc-new-row::before {
+        .pc-steps > * + *::before,
+        .pc-steps > .pc-new-row::before {
             content: "\2192";
             top: -31px;
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
         }
 
-        .pc-steps:not([style*="--n:5"]) > .pc-new-row::after {
+        .pc-steps > .pc-new-row::after {
             content: none;
         }
     }
@@ -2852,10 +2854,6 @@
     @media (max-width: 1100px) {
         body.page-palet {
             --phone-gap: 40px;
-        }
-
-        .pc-steps > .pc-wrap-3::before {
-            content: none;
         }
 
         .pc-themes {
@@ -2876,16 +2874,14 @@
         }
 
         .pc-steps > * + *::before,
-        .pc-steps > .pc-new-row::before,
-        .pc-steps > .pc-wrap-3::before {
+        .pc-steps > .pc-new-row::before {
             content: "\2192";
             top: -31px;
             left: 50%;
             transform: translateX(-50%) rotate(90deg);
         }
 
-        .pc-steps > .pc-new-row::after,
-        .pc-steps > .pc-wrap-3::after {
+        .pc-steps > .pc-new-row::after {
             content: none;
         }
 
