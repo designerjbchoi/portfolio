@@ -168,8 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // the home intro is fitted to its own lines afterwards, so it keeps the simple joins instead of chosen line breaks.
     // (A table cell whose column moves once its breaks are written fails the check in glueAll and gets the simple joins too.)
     const joinsOnly = '.intro-text';
-    // a block with 8 or more words a line counts as wide, and its last line should fill at least 35% of the width
-    const LAST_LINE = { words: 8, fill: 0.35 };
+    // Every line but the last is filled as far as the rules allow. Words are never pulled down from a line to make the last line
+    // longer: a last line that comes out too short is fixed in the text (add a needed detail, or reword), not with a gap above it.
+    // The one use of this share: a single last word at least 35% of the width may stand alone
+    const LAST_LINE = { fill: 0.35 };
     const isSpace = char => /[ \t\n\r\f]/.test(char || '');
     const unglue = () => {
         originals.forEach((kids, block) => {
@@ -226,10 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const upper = style.textTransform === 'uppercase';
         const phraseWidth = phrase => measure.measureText(upper ? phrase.toUpperCase() : phrase).width + spacing * phrase.length;
         const fits = phrase => !simple || phraseWidth(phrase) <= width - 2;
-        // in a wide block (8 or more words a line), the last line fills at least 35% of the width, so a long paragraph never ends on a stub
-        // (chosen line breaks handle this themselves, see composeLines)
-        const words = text.trim().split(/\s+/).length;
-        const wide = simple && words > 1 && width / (phraseWidth(text.trim()) / words) >= LAST_LINE.words;
         const wordStart = space => {
             let j = space - 1;
             while (j >= 0 && !/\s/.test(text[j])) j--;
@@ -241,8 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const alone = end === last && phraseWidth(text.slice(wordStart(end + 1), end + 1)) >= LAST_LINE.fill * width;
             const joins = end === last ? (alone ? 0 : 1) : 2;
             if (alone) for (let h = wordStart(end + 1); h < end; h++) if (text[h] === '-') hyphens.push(h);
-            const fill = end === last && wide ? LAST_LINE.fill * width : 0;
-            const enough = () => spaces.length >= joins && (!fill || phraseWidth(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)) >= fill);
+            const enough = () => spaces.length >= joins;
             let i = end;
             for (; i >= 0 && !enough(); i--) {
                 if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
@@ -251,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (isSpace(text[i])) spaces.push(i);
                 if (text[i] === '-') hyphens.push(i);
             }
-            while (simple && spaces.length && ((!fill && end - wordStart(spaces[spaces.length - 1]) + 1 > longest) || !fits(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)))) spaces.pop();
+            while (simple && spaces.length && (end - wordStart(spaces[spaces.length - 1]) + 1 > longest || !fits(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)))) spaces.pop();
             spaces.forEach(space => glue.add(space));
             const from = wordStart(spaces.length ? spaces[spaces.length - 1] : end + 1);
             hyphens.filter(h => h >= from).forEach(h => keep.add(h));
@@ -328,8 +325,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // - breaking inside a sentence rule (see sentenceJoins) costs a lot,
     // - ending a line on a small joining word (and, the, of...) costs very little (WEAK_COST). It only decides between breaks that leave
     //   about the same room, so a word that fits never leaves a gap: "Screens and / saved progress", not "Screens / and saved progress",
-    // - in a wide block, a last line under 35% of the width costs a lot.
-    // A gap the rules would force on one line is spread over several lines instead.
+    // - the last line costs nothing, so no line above it is left short to make it longer.
+    // A gap the sentence rules would force on one line is spread over several lines instead.
     const LINE_COST = 15;
     const RULE_COST = 60;
     const WEAK_COST = 1;
@@ -367,8 +364,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = WEAK_COST;
             previous = rects[rects.length - 1];
         }
-        const total = tokens.reduce((sum, token, k) => sum + token.width + (k ? token.gap : 0), 0);
-        const wide = width / (total / tokens.length) >= LAST_LINE.words;
         // where each word would sit if the block were one long line, so a line's width is a subtraction
         const x = [0];
         tokens.forEach((token, k) => { if (k) x[k] = x[k - 1] + tokens[k - 1].width + token.gap; });
@@ -387,7 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const fill = line / width;
                     let c = cost[i - a] + LINE_COST + (i > a ? tokens[i].rule : 0);
                     if (j < b) c += 100 * Math.max(0, 1 - fill) ** 2;
-                    else if (wide && i > a && fill < LAST_LINE.fill) c += RULE_COST * (1 - fill / LAST_LINE.fill) + 10;
                     if (c < cost[j - a]) {
                         cost[j - a] = c;
                         from[j - a] = i;

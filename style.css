@@ -1318,11 +1318,12 @@
         --ink1: #2d2619;
         --ink3: #6b6352;
         /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the near-black of the app,
-           and caps a lighter, still neutral brown, so the brown leads without turning red. Numbers and values (big figures,
-           means, totals, counts) are navy and names are teal, to balance it */
+           and caps a clearly lighter, still neutral brown, so a caps line never reads as the same tone as the text under it
+           and still passes 4.5:1 on every panel color. Numbers and values (big figures, means, totals, counts) are navy and
+           names are teal, to balance it */
         --head: #3a2c1b;
         --label: #1b5e6e;
-        --caps: #6a4a2c;
+        --caps: #806245;
         --value: #2e3778;
         --line: rgba(68, 61, 43, 0.14);
         --edge: rgba(68, 61, 43, 0.32);
@@ -1369,13 +1370,13 @@
 
     /* each panel differs from the page by at least 8 delta E, so it reads as its own surface */
     .pc-blue { --fill: #e8eeff; }
-    .pc-aqua { --fill: #d6f0f6; }
-    .pc-coral { --fill: #ffe2d8; }
+    .pc-aqua { --fill: #dff1f5; }
+    .pc-coral { --fill: #ffe6de; }
     .pc-lilac { --fill: #f2edff; }
     .pc-peri { --fill: #edecff; }
     .pc-sea { --fill: #e0f4ea; }
     .pc-peach { --fill: #fff0e4; }
-    .pc-rose { --fill: #fbe5ee; }
+    .pc-rose { --fill: #fce9f1; }
 
     .pc-head {
         margin-bottom: 28px;
@@ -1429,26 +1430,27 @@
         margin-top: 4px;
     }
 
-    /* the first line of a card is its title */
-    .pc-card > .pc-label:first-child {
+    /* the first line of a card, or of a step row in a table, is its title */
+    :is(.pc-card, .pc-stage-table td) > .pc-label:first-child {
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    .pc-card > .pc-label:first-child + .pc-note {
+    :is(.pc-card, .pc-stage-table td) > .pc-label:first-child + .pc-note {
         margin-top: 4px;
     }
 
     /* a footnote closes a card under a thin rule */
-    .pc-card > :is(.pc-list, .pc-sample) ~ .pc-note:last-child {
+    :is(.pc-card, .pc-stage-table td) > :is(.pc-list, .pc-sample) ~ .pc-note:last-child {
         margin-top: 16px;
         padding-top: 12px;
         border-top: 1px solid var(--line);
         font-style: italic;
     }
 
-    /* real product output, set in Palet's own voice */
+    /* real product output in the app's own fonts: SF Pro, the brand sans, like the points card and the people's messages in
+       the app. Only Palet's own chat lines keep New York, the serif the app saves for Palet's voice */
     .pc-sample {
         background: #fff8ea;
         border-radius: 12px;
@@ -1464,10 +1466,14 @@
     }
 
     .pc-sample > p:not(.pc-eyebrow) {
-        font-family: var(--voice);
+        font-family: var(--ui);
         font-size: var(--t-body);
         line-height: 1.5;
         color: var(--ink1);
+    }
+
+    .pc-sample > p.pc-voice {
+        font-family: var(--voice);
     }
 
     .pc-label {
@@ -2242,6 +2248,22 @@
         color: var(--label);
     }
 
+    /* a note under a row's name, such as the number of tries, keeps the panel's own font */
+    .pc-table td:first-child .pc-note {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--ui);
+    }
+
+    /* a step table: one row per step, read top to bottom, the numbered step on the left and what it holds on the right */
+    .pc-stage-table td:first-child {
+        width: 38%;
+    }
+
+    .pc-stage-table tr:first-child td {
+        border-top: 0;
+    }
+
     /* the keyword table: each category's five keywords as pills in the category color, the name lined up with them */
     .pc-keyword-table td {
         vertical-align: middle;
@@ -2789,17 +2811,13 @@
         width: 38%;
     }
 
-    /* the job, its checks, the number of tries and the fallback */
+    /* the job with its number of tries under it, its checks, then the fallback */
     .pc-fail th:nth-child(1) {
-        width: 18%;
+        width: 28%;
     }
 
     .pc-fail th:nth-child(2) {
-        width: 36%;
-    }
-
-    .pc-fail th:nth-child(3) {
-        width: 12%;
+        width: 37%;
     }
 
     /* the research table: a narrow finding, the evidence, then what the design does about it */
@@ -2900,6 +2918,15 @@
             padding: 3px 0;
             border: 0;
             text-align: left;
+        }
+
+        /* a stacked step row: the step title runs full width, its content 12px below */
+        .pc-stage-table td:first-child {
+            width: auto;
+        }
+
+        .pc-stage-table td + td {
+            margin-top: 12px;
         }
 
         /* once rows stack, numbers sit on the left like the rest of the row */
