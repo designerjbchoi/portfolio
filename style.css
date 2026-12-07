@@ -15,13 +15,44 @@
         --gutter: 24px;
         /* the air between text and the picture, clip or chart next to it above or below, measured from the letters */
         --text-media: 128px;
+        /* from a phone's caption to the next phone, pair or row of screens below: the text-to-media air, less the 8.2px the
+           caption's line box adds under its letters. Every captioned phone grid uses it, on the page and in charts */
+        --caption-media: calc(var(--text-media) - 8.2px);
+        /* the space the eye sees between a chart and anything next to it: text, a GitHub link or another chart */
+        --chart-gap: 44px;
+        /* a chart and its text or GitHub link, above or below: the line box of body text keeps 8px of air over and under its
+           letters, so the box sits 8px closer and the letters land --chart-gap away */
+        --chart-text: calc(var(--chart-gap) - 8px);
+        /* one chart under another: nothing to subtract */
+        --chart-chart: var(--chart-gap);
+        /* the space the eye sees from a chart or text to the GitHub link under it */
+        --link-gap: 72px;
         /* the longest comfortable line: 80 characters of 15px body text. Body text and body-width charts share it */
         --measure: 720px;
         /* text set side by side in two or three columns: the 10-column width of a 1440 laptop, at most */
         --columns: 1084px;
+        /* the five widths for every picture, clip, table and chart on the site, largest first: the whole window, the big
+           titles' left edge mirrored, two even steps, and the body text. The two steps split the space between the title
+           width and the text width in thirds, on a 4px grid. On a 1440 laptop: 1440, 1304, 1108, 916 and 720 */
+        --view: 100vw;
+        --size-full: 100vw;
         /* secondary text and hairline rules */
         --muted: #555;
         --rule: #eaeaea;
+    }
+
+    /* the tier sizes, worked out from --view. A chart sets its own view below, so it works them out again for itself */
+    :root, .pc {
+        --size-title: calc(var(--view) - 2 * var(--page-pad));
+        --size-text: min(var(--measure), var(--size-title));
+        --size-medium: round(nearest, calc(var(--size-text) + (var(--size-title) - var(--size-text)) / 3), 4px);
+        --size-large: round(nearest, calc(var(--size-text) + (var(--size-title) - var(--size-text)) * 2 / 3), 4px);
+    }
+
+    /* a chart stops growing past a 1440 laptop: its words were set to break well at that width, and a wider chart would
+       leave short last lines. Wider windows show it at the 1440 size, centered */
+    .pc {
+        --view: min(100vw, 1440px);
     }
 
     * {
@@ -29,6 +60,7 @@
         padding: 0;
         box-sizing: border-box;
     }
+
 
     html,
     body {
@@ -62,6 +94,8 @@
         --case-color: #222017;
         --phone-gap: 56px;
         --pair-gap: 32px;
+        /* space between a chart picture (phone, screen or art tile) and its caption */
+        --fig-cap-gap: 20px;
     }
 
     /* what follows from the screen width. A before and after pair works it out again from its own screen width */
@@ -477,6 +511,88 @@
         }
     }
 
+    /* a contents list under the facts on long pages (20 or more screens on a 1440 laptop, with 5 or more sections). It
+       lists every section title that is not a subtitle. The same width, rule and type as the facts block, with the
+       section links in up to four columns that run top to bottom. A column needs 200px, so narrow screens get fewer */
+    .project-facts:has(+ .page-toc) {
+        padding-bottom: 40px;
+    }
+
+    .page-toc {
+        width: min(var(--columns), 100%);
+        margin: 0 auto;
+        padding: 20px 0 60px;
+        border-top: 1px solid var(--rule);
+        font-family: var(--mono);
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .page-toc-title {
+        font-weight: 700;
+        margin: 0 0 12px;
+    }
+
+    .page-toc ol {
+        columns: 200px 4;
+        column-gap: 48px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .page-toc li {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: 1ch;
+        break-inside: avoid;
+        padding-block: 3px;
+    }
+
+    /* the contents list and the section titles it links to count the same way: "01." in the list, "01" over the title.
+       The number keeps its own column, so a long name wraps under its first letter */
+    main:has(.page-toc) {
+        counter-reset: part;
+    }
+
+    .page-toc ol {
+        counter-reset: entry;
+    }
+
+    .page-toc li::before {
+        counter-increment: entry;
+        content: counter(entry, decimal-leading-zero) ".";
+    }
+
+    main:has(.page-toc) .section-title[id]::before {
+        counter-increment: part;
+        content: counter(part, decimal-leading-zero);
+        display: block;
+        margin-bottom: 4px;
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--muted);
+    }
+
+    /* links look like the GitHub links under the charts */
+    .page-toc a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    /* a section reached from the contents list stops a little below the window top */
+    .section-title[id] {
+        scroll-margin-top: 48px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html:has(.page-toc) {
+            scroll-behavior: smooth;
+        }
+    }
+
     /* body text: one size everywhere (15px). Captions and labels sit below it, titles above it */
     .section-description {
         font-family: var(--mono);
@@ -730,6 +846,12 @@
         margin-top: 12px;
     }
 
+    /* a sub-head on its own line (desc-head) leads straight into the text or list under it, so the first line sits as close
+       to the sub-head as text that runs on in the same paragraph */
+    :where(.desc-head + .section-description) {
+        margin-top: 0;
+    }
+
     /* a new sub-topic inside a text block (it opens with a bold sub-head) starts 48px below the text before it.
        A large sub-head starts 120px below, the same as a sub-head that opens its own row, so sub-topics of one level
        always sit the same distance apart */
@@ -832,8 +954,10 @@
         margin-inline: calc(72px - var(--page-pad));
     }
 
-    .desc-title.large {
+    /* a large sub-head sits 8px above the text that follows it, on every page */
+    .section-description .desc-title.large {
         font-size: 18px;
+        margin-bottom: 8px;
     }
 
     /* the prototype and code links: pill buttons, one per line on the page's center line,
@@ -925,14 +1049,19 @@
     }
 
     /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
-    /* a link to the GitHub docs sits 28px under what it follows, the same as text to its chart, so it reads as part of
-       the section and not as a caption */
+    /* a link to the GitHub docs sits its own --link-gap under the chart or text it follows, wider than the chart rhythm, so it
+       reads as the close of the section and not as a caption. Its 14px line box keeps 7.2px of air above its letters */
     .doc-link {
         max-width: var(--measure);
-        margin: 28px auto 0;
+        margin: calc(var(--link-gap) - 7.2px) auto 0;
         font-family: var(--mono);
         font-size: 14px;
         line-height: 1.6;
+    }
+
+    /* under text the body line also keeps 10px of air below its last baseline, so the link moves up by that much */
+    :is(.section-description, .text-columns) + .doc-link {
+        margin-top: calc(var(--link-gap) - 7.2px - 10px);
     }
 
     /* under a centered chart, table, image or video the link is centered too, so it lines up with what it follows.
@@ -952,8 +1081,7 @@
         display: grid;
         grid-template-columns: repeat(2, var(--framed));
         justify-content: space-between;
-        /* the caption's line box adds 8.2px under its letters, so each caption sits the text-to-media air above the next phone */
-        gap: calc(var(--text-media) - 8.2px) 32px;
+        gap: var(--caption-media) 32px;
         max-width: var(--measure);
         margin-inline: auto;
     }
@@ -1255,8 +1383,8 @@
             padding-bottom: 48px;
         }
 
-        .phone-grid {
-            row-gap: 56px;
+        :root {
+            --caption-media: 56px;
         }
 
         .how-might-we-text {
@@ -1325,6 +1453,13 @@
         /* warm brand browns instead of black, all at readable contrast on the pastels */
         --ink1: #2d2619;
         --ink3: #6b6352;
+        /* the air between a chart's head and its body, and between the body and the legend under it */
+        --part: 40px;
+        /* a step number's ring, and the gap between it and the step title */
+        --badge: 28px;
+        --badge-gap: 12px;
+        /* a heading over a group of phones and the phones it heads (a caption under a phone keeps its own --fig-cap-gap) */
+        --group-gap: 44px;
         /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the near-black of the app,
            and caps a clearly lighter, still neutral brown, so a caps line never reads as the same tone as the text under it
            and still passes 4.5:1 on every panel color. Numbers and values (big figures, means, totals, counts) are navy and
@@ -1333,15 +1468,20 @@
         --label: #1b5e6e;
         --caps: #806245;
         --value: #2e3778;
+        /* a heading over a group of phones: the brand coral, deepened until it passes 4.5:1 on the blue and lilac panels */
+        --group: #a8482a;
         --line: rgba(68, 61, 43, 0.14);
         --edge: rgba(68, 61, 43, 0.32);
+        /* every pale fill in a chart (panels and lane rows) has the same lightness and strength. Only the hue angle
+           changes, so no fill looks heavier than another and a new color matches by itself */
+        --fill-l: 97.5%;
+        --fill-c: 0.013;
         /* Palet's brand cream (the app's text color). Mixed a quarter into white, it reads as a warm near-white */
         --cream: #fef9db;
         --cream-white: color-mix(in srgb, var(--cream) 25%, #fff);
         /* bars: nearly square corners and a hairline of warm white, so the color reads as a solid block */
         --bar-r: 4px;
         --bar-line: var(--cream-white);
-        --ring: #e2825a;
         --coral: #fcb897;
         --aqua: #a2dbe8;
         --lav: #ccd8fe;
@@ -1359,10 +1499,11 @@
         --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         font-family: var(--ui);
         /* one type scale for every chart: small caps and tags, body (the site caption size, which reads about as large as the
-           Courier body text), labels, card heads, titles, and big numbers */
+           Courier body text), labels, group heads, captions under images, card heads, titles, and big numbers */
         --t-small: 11px;
         --t-body: 13px;
         --t-label: 16px;
+        --t-cap: 18px;
         --t-head: 20px;
         --t-title: 26px;
         --t-big: 32px;
@@ -1371,23 +1512,27 @@
         color: var(--ink1);
         background: var(--fill, #f6f5ff);
         border-radius: 24px;
-        padding: 32px 32px 36px;
+        --pad-x: 32px;
+        padding: 32px var(--pad-x) 36px;
         container-type: inline-size;
         position: relative;
     }
 
-    /* each panel differs from the page by at least 7 delta E, so it reads as its own surface */
-    .pc-blue { --fill: #e8eeff; }
-    .pc-aqua { --fill: #e6f4f7; }
-    .pc-coral { --fill: #ffefeb; }
-    .pc-lilac { --fill: #f2edff; }
-    .pc-peri { --fill: #f4f3ff; }
-    .pc-sea { --fill: #e7f7ef; }
-    .pc-peach { --fill: #fff2e7; }
-    .pc-rose { --fill: #fdedf4; }
+    /* each panel takes its own hue angle (OKLCH) at the shared fill lightness and strength */
+    .pc-blue { --hue: 270; }
+    .pc-aqua { --hue: 212; }
+    .pc-coral { --hue: 34; }
+    .pc-lilac { --hue: 299; }
+    .pc-peri { --hue: 290; }
+    .pc-sea { --hue: 165; }
+    .pc-peach { --hue: 63; }
+    .pc-rose { --hue: 349; }
+    :is(.pc-blue, .pc-aqua, .pc-coral, .pc-lilac, .pc-peri, .pc-sea, .pc-peach, .pc-rose) {
+        --fill: oklch(var(--fill-l) var(--fill-c) var(--hue));
+    }
 
     .pc-head {
-        margin-bottom: 28px;
+        margin-bottom: var(--part);
     }
 
     .pc-title {
@@ -1432,21 +1577,42 @@
     }
 
     .pc-card > .pc-eyebrow + *,
+    .pc-figs figcaption,
+    .pc-screens figcaption,
+    .pc-pair figcaption {
+        margin-top: var(--fig-cap-gap);
+    }
+
     .pc-figs figcaption > * + *,
     .pc-screens figcaption > * + *,
     .pc-pair figcaption > * + * {
         margin-top: 4px;
     }
 
+    /* captions under images and screens read one step larger than chart text: the name at the caption size, the line under it
+       at body size */
+    :is(.pc-figs, .pc-screens, .pc-pair) :is(figcaption.pc-label, figcaption > .pc-label) {
+        font-size: var(--t-cap);
+    }
+
+    :is(.pc-figs, .pc-screens, .pc-pair) :is(figcaption.pc-note, figcaption > .pc-note) {
+        font-size: var(--t-body);
+    }
+
     /* the first line of a card, or of a numbered row in a table, is its title */
     :is(.pc-card, .pc-table td) > .pc-label:first-child {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--badge-gap);
     }
 
     :is(.pc-card, .pc-table td) > .pc-label:first-child + .pc-note {
         margin-top: 4px;
+    }
+
+    /* the line under a numbered title starts where the title's words start, past the number and its gap, not under the number */
+    .pc-label:has(> .pc-badge:first-child) ~ .pc-note {
+        padding-left: calc(var(--badge) + var(--badge-gap));
     }
 
     /* a footnote closes a card under a thin rule */
@@ -1569,8 +1735,8 @@
         align-items: center;
         justify-content: center;
         flex: none;
-        width: 28px;
-        height: 28px;
+        width: var(--badge);
+        height: var(--badge);
         border-radius: 50%;
         font-size: var(--t-small);
         font-weight: 600;
@@ -1699,20 +1865,13 @@
         color: var(--ink1);
     }
 
-    /* a step number in a 22px ring, smaller than a card's, so the title keeps more of the column. The line under the
-       title starts where the title starts, past the ring and the label's 8px gap */
+    /* a step number in a 22px ring, smaller than a card's, so the title keeps more of the column */
     .pc-lanes {
-        --step-badge: 22px;
+        --badge: 22px;
     }
 
     .pc-lanes .pc-label .pc-badge {
-        width: var(--step-badge);
-        height: var(--step-badge);
         font-family: var(--ui);
-    }
-
-    .pc-lanes .pc-label:has(> .pc-badge) ~ .pc-note {
-        padding-left: calc(var(--step-badge) + 8px);
     }
 
     /* a decision takes a diamond, the flowchart sign for a choice, in place of a step number */
@@ -1749,25 +1908,27 @@
         opacity: 0.55;
     }
 
-    /* the lane colors: a deeper one for the step numbers and tags, and a pale fill for the lane, all three fills at the same
-       lightness so no lane looks heavier than another */
-    .lane-user { --c: #ccd8fe; --lane-bg: #eef1fe; }
-    .lane-ai { --c: #a2dbe8; --lane-bg: #e8f5f8; }
-    .lane-code { --c: #fcb897; --lane-bg: #fdf0ea; }
+    /* the lane colors: a deeper one for the step numbers and tags, and a hue angle for the lane's pale fill */
+    .lane-user { --c: #ccd8fe; --lane-hue: 276; }
+    .lane-ai { --c: #a2dbe8; --lane-hue: 213; }
+    .lane-code { --c: #fcb897; --lane-hue: 47; }
     /* every row takes its own hue, so no two rows look alike unless they belong together: the phase names and the notes,
        the table's head and foot, share a pale rose. The rows of how testers felt take purple, butter and sage, the hues
-       left between the lanes'. All at about the same lightness and strength (L* 95, C* 5 to 7). No grey: here grey
-       would read as switched off */
+       left between the lanes'. No grey: here grey would read as switched off */
     .lane-head,
-    .lane-note { --lane-bg: #fcf0f4; }
-    .lane-rating { --lane-bg: #f8eefa; }
-    .lane-agreed { --lane-bg: #f7f1e4; }
-    .lane-did { --lane-bg: #ecf4e8; }
+    .lane-note { --lane-hue: 355; }
+    .lane-rating { --lane-hue: 321; }
+    .lane-agreed { --lane-hue: 86; }
+    .lane-did { --lane-hue: 135; }
+    /* the fill: the hue angle at the shared fill lightness and strength */
+    :is(.lane-user, .lane-ai, .lane-code, .lane-head, .lane-note, .lane-rating, .lane-agreed, .lane-did) {
+        --lane-bg: oklch(var(--fill-l) var(--fill-c) var(--lane-hue));
+    }
 
-    /* on a near-white panel with an edge, because the lanes carry the color: the cream white, so it reads warm
-       against the page without becoming a cream panel */
+    /* on a white panel with an edge, because the lanes carry the color: the edge keeps it apart from the warm page
+       without adding a color of its own */
     .pc-white {
-        --fill: var(--cream-white);
+        --fill: #fff;
         box-shadow: inset 0 0 0 1px var(--line);
     }
 
@@ -2023,36 +2184,37 @@
         }
     }
 
-    /* chart rhythm: a chart sits 28px under the text it belongs to and 44px under the chart before it, and text after
-       a chart starts 52px below it, so each text and its charts read as one unit. Section titles keep their own gap */
+    /* chart rhythm: text to chart, chart to text and chart to chart all look the same --chart-gap (44px). Text sits
+       --chart-text from a chart, less the air its line box keeps, and one chart sits --chart-chart under another.
+       Section titles and new sub-topics keep their own, larger gaps */
     .cg-row:has(> .cg-col > .pc) {
         margin-top: 48px;
     }
 
     .cg-row:has(> .cg-col > .pc) + .cg-row {
-        margin-top: 52px;
+        margin-top: var(--chart-text);
     }
 
     .cg-row:has(> .cg-col > :is(.section-description, .text-columns):last-child) + .cg-row:has(> .cg-col > .pc:first-child),
     .section-description + .pc {
-        margin-top: 28px;
+        margin-top: var(--chart-text);
     }
 
     .cg-row:has(> .cg-col > .pc:last-child) + .cg-row:has(> .cg-col > .pc:first-child) {
-        margin-top: 44px;
+        margin-top: var(--chart-chart);
     }
 
-    /* text after a chart inside the same column follows the same 52px, and a new sub-topic the same 120px as a row */
+    /* text after a chart inside the same column follows the same gap, and a new sub-topic the same 120px as a row */
     .pc + .section-description {
-        margin-top: 52px;
+        margin-top: var(--chart-text);
     }
 
     .pc + .section-description:has(> .desc-title.large:first-child) {
         margin-top: 120px;
     }
 
-    /* a row that opens with a sub-head starts a new topic inside the section: 120px above it, between the 52px of the chart
-       rhythm and the 140px of a section title */
+    /* a row that opens with a sub-head starts a new topic inside the section: 120px above it, between the chart rhythm
+       and the 140px of a section title */
     .cg-row:is(:has(> .cg-col > .section-description:first-child > .desc-title.large:first-child),
                :has(> .cg-col > .text-columns:first-child > div:first-child > .section-description:first-child > .desc-title.large:first-child)) {
         margin-top: 120px;
@@ -2222,8 +2384,14 @@
         overflow: hidden;
     }
 
+    /* --cell-gap is the air between two columns, set by script.js from each table's text columns: 24px for short lines,
+       4px more for each step of longer lines, so long sentences side by side stay apart */
+    .pc-table {
+        --cell-gap: 24px;
+    }
+
     .pc-table th {
-        padding: 12px 12px 8px;
+        padding: 12px calc(var(--cell-gap) / 2) 8px;
         text-align: left;
         font-size: var(--t-small);
         font-weight: 600;
@@ -2233,9 +2401,20 @@
     }
 
     .pc-table td {
-        padding: 12px 12px;
+        padding: 12px calc(var(--cell-gap) / 2);
         border-top: 1px solid var(--line);
         vertical-align: top;
+    }
+
+    /* the outer edges keep 12px whatever the gap between columns (rows stack below 901px and set their own padding) */
+    @media (min-width: 901px) {
+        .pc-table :is(th, td):first-child {
+            padding-left: 12px;
+        }
+
+        .pc-table :is(th, td):last-child {
+            padding-right: 12px;
+        }
     }
 
     .pc-table td:first-child {
@@ -2253,13 +2432,24 @@
         font-family: var(--ui);
     }
 
-    /* a step table: one row per step, read top to bottom, the numbered step on the left and what it holds on the right */
+    /* a step table: one row per step, read top to bottom, the numbered step on the left and what it holds on the right.
+       More air at the outer edges and a narrower step column bring the two columns closer, so each step reads as one line */
     .pc-stage-table td:first-child {
-        width: 38%;
+        width: 34%;
+        padding-left: 24px;
+    }
+
+    .pc-stage-table td:last-child {
+        padding-right: 24px;
     }
 
     .pc-stage-table tr:first-child td {
         border-top: 0;
+    }
+
+    /* each step holds several lines, so steps sit 40px apart (the same air as --part), not the 24px of a one-line row */
+    .pc-stage-table td {
+        padding-block: 20px;
     }
 
     /* the keyword table: each category's five keywords as pills in the category color, the name lined up with them */
@@ -2273,18 +2463,31 @@
         gap: 8px;
     }
 
+    /* a column of short numbers centers them under its head. Text, and counts written as words like "4 of 5", start on the
+       head's own left line */
     .pc-table .num {
-        text-align: right;
+        text-align: center;
         font-variant-numeric: tabular-nums;
     }
 
-    /* a table that sets two versions side by side: the two compared columns share the width equally */
+    /* every column gap reads as the same 24px of cell padding, measured from each column's widest item: a number column, or a
+       short column marked .fit, hugs that item, head included, and the text columns share the rest */
+    .pc-table :is(th.num, th.fit) {
+        width: 1%;
+    }
+
+    .pc-table :is(.num, .fit) {
+        white-space: nowrap;
+    }
+
+    /* a table that sets two versions side by side: the two compared columns share the width equally.
+       Column widths in the tables below are set so the gap after each column's longest line is the same */
     .pc-compare {
         table-layout: fixed;
     }
 
     .pc-compare th:first-child {
-        width: 26%;
+        width: 28%;
     }
 
     .pc-table tfoot td {
@@ -2316,7 +2519,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 8px 20px;
-        margin-top: 16px;
+        margin-top: var(--part);
     }
 
     .pc-key > span {
@@ -2343,18 +2546,36 @@
         margin-left: auto;
     }
 
+    /* groups of bars side by side. In a group the names share one column as wide as the longest name, set flush right,
+       so every name sits the same 8px from its bar, like the 8px from bar to value. The room the names no longer take
+       goes to the space between groups */
     .pc-bars {
         display: grid;
         grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
-        gap: 24px 40px;
+        gap: 24px 56px;
+    }
+
+    .pc-bars > div {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-content: start;
+        column-gap: 8px;
+    }
+
+    .pc-bars > div > .pc-label {
+        grid-column: 1 / -1;
     }
 
     .pc-bar-row {
+        grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: 96px 1fr;
+        grid-template-columns: subgrid;
         align-items: center;
-        gap: 12px;
         margin-top: 12px;
+    }
+
+    .pc-bar-row > :first-child {
+        justify-self: end;
     }
 
     .pc-bar-wrap {
@@ -2414,23 +2635,48 @@
         box-shadow: inset 1px 0 0 var(--bar-line);
     }
 
+    /* row charts share one column grid across their rows: a label or value column is as wide as its widest item, the bar
+       takes the rest, and every gap between columns is the same 24px, like the table cell padding */
     .pc-rows {
         display: grid;
-        gap: 16px;
+        gap: 16px 24px;
     }
 
-    .pc-rate {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 56px;
-        align-items: center;
-        gap: 24px;
+    /* the statement column is set so the longest line of every row ends the same 24px before the bar as the bar does before
+       the mean */
+    .pc-rows:has(> .pc-rate) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.7fr) max-content;
+        row-gap: 32px;
     }
 
+    .pc-rows:has(> .pc-time) {
+        grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+    }
+
+    .pc-rate,
     .pc-time {
+        grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: 72px minmax(0, 1fr) 56px 48px;
+        grid-template-columns: subgrid;
         align-items: center;
-        gap: 16px;
+    }
+
+    /* a rating row: the bar and the mean center on the statement, and the note under it takes a second row, so a row
+       with a note keeps its bar level with its statement like every other row */
+    .pc-rate > :first-child {
+        grid-area: 1 / 1;
+    }
+
+    .pc-rate > .pc-stack {
+        grid-area: 1 / 2;
+    }
+
+    .pc-rate > .pc-mean {
+        grid-area: 1 / 3;
+    }
+
+    .pc-rate > .pc-note {
+        grid-area: 2 / 1;
     }
 
     .pc-time-bar {
@@ -2443,79 +2689,6 @@
         line-height: 1;
         color: var(--value);
         text-align: right;
-    }
-
-    .pc-plot {
-        display: grid;
-        grid-template-columns: 76px minmax(0, 1fr);
-        row-gap: 6px;
-        background: var(--cell);
-        border-radius: 16px;
-        padding: 16px;
-    }
-
-    .pc-plot .lane {
-        position: relative;
-        height: 74px;
-        background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6));
-        background-size: calc(100% + 1px) 100%;
-    }
-
-    .pc-plot .row-label {
-        align-self: center;
-        font-family: var(--serif);
-        font-size: var(--t-label);
-        font-weight: 400;
-        color: var(--label);
-    }
-
-    .pc-plot .dot {
-        position: absolute;
-        top: calc(30px - var(--up, 0) * 15px);
-        left: calc((var(--x) - 65) / 30 * 100%);
-        width: 14px;
-        height: 14px;
-        margin-left: -7px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: inset 0 0 0 1.5px var(--edge);
-    }
-
-    .pc-plot .dot.picked {
-        background: var(--coral);
-        box-shadow: inset 0 0 0 1.5px var(--ink3);
-    }
-
-    .pc-plot .dot.top::after {
-        content: "";
-        position: absolute;
-        inset: -5px;
-        border-radius: 50%;
-        border: 1.5px solid var(--ring);
-    }
-
-    .pc-plot .tag {
-        position: absolute;
-        top: 52px;
-        left: calc((var(--x) - 65) / 30 * 100%);
-        transform: translateX(-50%);
-        font-size: var(--t-small);
-        font-weight: 600;
-        color: var(--ink1);
-        white-space: nowrap;
-    }
-
-    .pc-plot .axis {
-        position: relative;
-        height: 18px;
-    }
-
-    .pc-plot .axis span {
-        position: absolute;
-        left: calc(var(--i) / 6 * 100%);
-        transform: translateX(-50%);
-        font-size: var(--t-small);
-        color: var(--ink3);
     }
 
     .pc-swatches {
@@ -2562,7 +2735,6 @@
     }
 
     .pc-figs figcaption {
-        margin-top: 12px;
         overflow-wrap: break-word;
     }
 
@@ -2585,17 +2757,29 @@
         margin-inline: auto;
     }
 
-    .pc-stages .pc-eyebrow {
-        margin-bottom: 16px;
+    /* a group heading over phones (a design stage, a before and after pair): Palet's own serif, New York, upright and
+       semibold, in deep brand coral, the one warm color among the chart's browns. It leads the group and never reads as a
+       caption (DM Serif, teal), a chart title (DM Serif, brown) or a quote (New York italic, muted).
+       --group-gap above the phones it heads */
+    .pc-group {
+        margin-bottom: var(--group-gap);
+        font-family: var(--voice);
+        font-size: var(--t-cap);
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--group);
         text-align: center;
     }
 
-    /* every main screen at full length: four phones a row with 40px between them both ways, the most a 1440 laptop allows.
-       Where four do not fit (4 x 280 + 3 x 40 = 1240), two a row in a body-width panel, so every row stays full */
+    /* every main screen at full length: four phones a row, the most a 1440 laptop allows. The rows run to the panel
+       edges and the space is shared evenly, so the gap between phones equals the gap from each outer phone to the panel
+       edge. Where four do not fit (4 x 280 + 3 x 40 = 1240), two a row in a body-width panel, so every row stays full */
     .pc-screens.pc-four {
         grid-template-columns: repeat(4, var(--screen));
-        gap: 40px;
+        justify-content: space-evenly;
+        gap: var(--caption-media) 0;
         max-width: none;
+        margin-inline: calc(-1 * var(--pad-x));
     }
 
     @container (max-width: 1239px) {
@@ -2608,13 +2792,6 @@
         .pc:has(> .pc-screens.pc-four) {
             max-width: var(--measure);
             margin-inline: auto;
-        }
-    }
-
-    /* two full-length screens a row on tablets and phones sit closer, so the pair fits the panel */
-    @media (max-width: 900px) {
-        .pc-screens.pc-four {
-            gap: 40px 24px;
         }
     }
 
@@ -2638,7 +2815,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, var(--screen));
         justify-content: center;
-        gap: 48px var(--phone-gap);
+        gap: var(--caption-media) var(--phone-gap);
         max-width: calc(3 * var(--screen) + 2 * var(--phone-gap));
         margin-inline: auto;
         align-items: start;
@@ -2653,7 +2830,21 @@
     }
 
     .pc-screens figcaption {
-        margin-top: 12px;
+        text-align: center;
+    }
+
+    /* the category table: the category column hugs its pill and Liam's keyword, and each part sits centered on its row */
+    .pc-cat-table td {
+        vertical-align: middle;
+    }
+
+    .pc-cat-table .pc-note {
+        white-space: nowrap;
+    }
+
+    /* the table takes a little more of the row than the picture, so its longest part still ends well inside the cell */
+    .pc-map:has(> .pc-cat-table) {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     }
 
     .pc-map {
@@ -2690,30 +2881,54 @@
         border-left: 2px solid var(--coral);
     }
 
-    /* before and after pairs at the page's phone size, two pairs a row where they fit. In a narrow chart the phones
-       shrink just enough for one pair to fit (two cased screens are 146/70 of one screen) */
+    /* before and after pairs at the page's phone size, one pair a row, as wide as the body text with a phone at each
+       edge. In a narrow chart the phones shrink just enough for one pair to fit (two cased screens are 146/70 of one
+       screen, plus the smallest gap) */
     .pc-pairs {
         --screen: min(var(--page-screen), (100cqi - var(--pair-gap)) * 35 / 73);
         display: grid;
-        grid-template-columns: repeat(auto-fill, calc(2 * var(--framed) + var(--pair-gap)));
+        grid-template-columns: min(var(--measure), 100%);
         justify-content: center;
-        gap: 48px var(--phone-gap);
-        max-width: calc(4 * var(--framed) + 64px + var(--phone-gap));
-        margin-inline: auto;
+        row-gap: var(--caption-media);
     }
 
-    .pc-pair-title {
-        text-align: center;
-        margin-bottom: 12px;
+    /* a pair alone spans the whole panel, so the gap between the two phones and the space from each phone to the panel edge
+       are the same */
+    .pc-pairs[style*="--n:1"] {
+        grid-template-columns: 100%;
+        margin-inline: calc(-1 * var(--pad-x));
     }
 
+    .pc-pairs[style*="--n:1"] .pc-pair {
+        padding-inline: calc((100% - 2 * var(--framed)) / 3);
+    }
+
+    /* the two phones share one row and their captions the next, so a caption that runs to two lines never moves its phone.
+       The arrow centers on the phones, not on phone and caption */
     .pc-pair {
         display: grid;
-        grid-template-columns: var(--framed) var(--pair-gap) var(--framed);
-        justify-content: center;
-        align-items: center;
-        gap: 0;
+        grid-template-columns: var(--framed) 1fr var(--framed);
+        grid-template-rows: auto auto;
+        align-items: start;
         text-align: center;
+    }
+
+    .pc-pair figure {
+        grid-row: span 2;
+        display: grid;
+        grid-template-rows: subgrid;
+    }
+
+    .pc-pair .arrow {
+        grid-area: 1 / 2;
+        align-self: center;
+    }
+
+    /* on a phone the two screens fill the width and leave no room between them, so the arrow is left out */
+    @media (max-width: 768px) {
+        .pc-pair .arrow {
+            display: none;
+        }
     }
 
     /* a phone in its case: the clip or picture is the screen, and its border is the case */
@@ -2731,15 +2946,123 @@
         background: var(--case-color);
     }
 
-    .pc-pair .arrow {
-        font-family: var(--serif);
-        font-size: var(--t-head);
-        color: var(--ink3);
-        opacity: 0.55;
+    /* what changed on a screen is marked in code, not in the picture, so the line stays sharp at any zoom: a rounded
+       dashed box in brand coral around the part that changed. --x, --y, --w and --h are that part's own edges in the
+       screenshot's pixels (--iw by --ih), and --r its corner radius (0 for text). The box keeps one even gap from every
+       part (--mark-gap, from the part's edge to the dash), and its corners follow the part's own curve at that distance */
+    .pc-marked {
+        /* 7 on a 280 screen, and the same share of a smaller one, so on a phone the box still fits between two cards */
+        --mark-gap: calc(var(--screen) * 7 / 280);
+        --mark-line: 1.5px;
+        --mark-out: calc(var(--mark-gap) + var(--mark-line));
+        position: relative;
+        display: block;
+        width: var(--framed);
     }
 
-    .pc-pair figcaption {
-        margin-top: 12px;
+    .pc-mark {
+        --r: 0;
+        /* the screenshot inside the case. Used in left and width it is a share of the phone's width, in top and height
+           of its height */
+        --shot: calc(100% - 2 * var(--case));
+        position: absolute;
+        left: calc(var(--case) + var(--shot) * var(--x) / var(--iw) - var(--mark-out));
+        top: calc(var(--case) + var(--shot) * var(--y) / var(--ih) - var(--mark-out));
+        width: calc(var(--shot) * var(--w) / var(--iw) + 2 * var(--mark-out));
+        height: calc(var(--shot) * var(--h) / var(--ih) + 2 * var(--mark-out));
+        pointer-events: none;
+    }
+
+    /* an SVG line, so each dash is a short straight stroke with round ends. Round caps add half the line to each end,
+       so an 8px dash shows 9.5px and a 5px gap shows 3.5px */
+    .pc-mark svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .pc-mark rect {
+        x: calc(var(--mark-line) / 2);
+        y: calc(var(--mark-line) / 2);
+        width: calc(100% - var(--mark-line));
+        height: calc(100% - var(--mark-line));
+        /* the part's radius on screen, plus the gap, to the line's center */
+        rx: calc(var(--screen) * var(--r) / var(--iw) + var(--mark-gap) + var(--mark-line) / 2);
+    }
+
+    /* one dashed line style for every mark: a change on a phone screen, or the part of a picture shown enlarged */
+    :is(.pc-mark, .pc-area) rect {
+        fill: none;
+        stroke: var(--coral-d);
+        stroke-width: var(--mark-line);
+        stroke-dasharray: 8 5;
+        stroke-linecap: round;
+    }
+
+    /* a moving artwork: the clip, with the square shown enlarged beside it marked on the picture (--x, --y, --w, --h in %) */
+    .pc-clip {
+        position: relative;
+    }
+
+    /* the clip and its enlarged frames share the width equally */
+    .pc-map:has(> .pc-clip) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pc-clip video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        box-shadow: 0 0 0 0.75px var(--edge);
+    }
+
+    .pc-area {
+        --mark-line: 1.5px;
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+        height: var(--h);
+        pointer-events: none;
+    }
+
+    .pc-area svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .pc-area rect {
+        width: 100%;
+        height: 100%;
+        rx: 4px;
+    }
+
+    /* a fixed dashed line across an enlarged picture at --line, so a small movement reads against it */
+    .pc-figs figure.pc-guide {
+        position: relative;
+    }
+
+    .pc-figs figure.pc-guide::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        aspect-ratio: 1;
+        background: linear-gradient(to right, var(--head) 4px, transparent 0) 0 var(--line) / 8px 1px repeat-x;
+        pointer-events: none;
+    }
+
+    /* a drawn arrow, so its length and weight do not depend on a font glyph. It keeps at least 8px from each phone */
+    .pc-pair .arrow {
+        justify-self: center;
+        width: min(36px, 100% - 16px);
+        aspect-ratio: 36 / 16;
+        background: var(--ink3);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 16' preserveAspectRatio='none'%3E%3Cpath d='M2 8h31M26 2l7 6-7 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     }
 
     /* six tiles in one row need a wide chart. At the body text measure they wrap to three a row */
@@ -2776,17 +3099,31 @@
     }
 
     .pc-code-note,
-    .pc-table + .pc-note {
+    :is(.pc-table, .pc-figs) + .pc-note {
         margin-top: 16px;
     }
 
     /* a part, what it gets and what it never gets */
     .pc-split th:nth-child(1) {
-        width: 24%;
+        width: 21%;
     }
 
     .pc-split th:nth-child(2) {
         width: 38%;
+    }
+
+    /* the score table: the two people's keywords share the text width, the numbers hug their heads */
+    .pc-score-table th:nth-child(2) {
+        width: 29%;
+    }
+
+    /* what I saw on the iPhone, why it happened and what I did */
+    .pc-fix-table th:nth-child(1) {
+        width: 28%;
+    }
+
+    .pc-fix-table th:nth-child(2) {
+        width: 33%;
     }
 
     /* the job with its number of tries under it, its checks, then the fallback */
@@ -2813,6 +3150,34 @@
 
     .pc-match td > * + .pc-note {
         margin-top: 4px;
+    }
+
+    /* the themes table: how many testers, the theme and what it means, then a tester's own words */
+    .pc-theme-table th:nth-child(2) {
+        width: 42%;
+    }
+
+    /* the problems table at body width: the problem with its severity and how many testers it hit under it, what I saw,
+       then what changed */
+    .pc-problem-table th:nth-child(1) {
+        width: 36%;
+    }
+
+    .pc-problem-table th:nth-child(2) {
+        width: 33%;
+    }
+
+    /* the severity pill and the count keep the panel's own font, not the serif of the problem name above them */
+    .pc-problem-table .pc-sev {
+        font-family: var(--ui);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .pc-problem-table .pc-sev .pc-note {
+        margin-top: 0;
     }
 
     /* the research table: a narrow finding, the evidence, then what the design does about it */
@@ -2856,7 +3221,8 @@
 
     @media (max-width: 900px) {
         .pc {
-            padding: 28px 20px 24px;
+            --pad-x: 20px;
+            padding: 28px var(--pad-x) 24px;
             border-radius: 16px;
         }
 
@@ -2910,8 +3276,9 @@
         }
 
         /* a stacked step row: the step title runs full width, its content 12px below */
-        .pc-stage-table td:first-child {
+        .pc-stage-table td:is(:first-child, :last-child) {
             width: auto;
+            padding-inline: 0;
         }
 
         .pc-stage-table td + td {
@@ -2940,13 +3307,29 @@
             grid-column: 1 / -1;
         }
 
-        .pc-time > .pc-time-bar {
+        /* on a phone the statement and its note come first, then the bar and the mean */
+        .pc-rate {
+            row-gap: 0;
+        }
+
+        .pc-rate > .pc-note {
             grid-column: 1 / -1;
         }
 
-        .pc-plot {
-            grid-template-columns: 56px minmax(0, 1fr);
-            padding: 12px 12px 8px;
+        .pc-rate > .pc-stack {
+            grid-area: 3 / 1;
+        }
+
+        .pc-rate > .pc-mean {
+            grid-area: 3 / 2;
+        }
+
+        .pc-rate > :is(.pc-stack, .pc-mean) {
+            margin-top: 8px;
+        }
+
+        .pc-time > .pc-time-bar {
+            grid-column: 1 / -1;
         }
 
         .pc-swatches {
@@ -2962,7 +3345,8 @@
             --n: 2 !important;
         }
 
-        .pc-map {
+        .pc-map,
+        .pc-map:has(> .pc-clip, > .pc-cat-table) {
             grid-template-columns: 1fr;
             gap: 24px;
         }
@@ -2976,10 +3360,6 @@
             --page-screen: min(var(--screen-max), calc((100vw - 84px) * 35 / 73));
             --phone-gap: 32px;
             --pair-gap: 16px;
-        }
-
-        .pc-pairs {
-            grid-template-columns: calc(2 * var(--framed) + var(--pair-gap));
         }
 
         .pc-key .pc-key-note {
@@ -3003,6 +3383,65 @@
 }
 
 @layer utilities {
+    /* numbered text that wraps: the number keeps its own column, so every line of the text starts under the first letter
+       of the line above, never under the number. In centered text the block centers and its lines still start together */
+    .hang {
+        display: inline-grid;
+        grid-template-columns: max-content minmax(0, auto);
+        column-gap: 0.3em;
+        text-align: start;
+    }
+
+    /* a picture, clip, table or chart at one of the five media widths. It centers on its column, which centers on the
+       page, so it can run wider than the column it sits in */
+    .size-full {
+        --size: var(--size-full);
+    }
+
+    .size-title {
+        --size: var(--size-title);
+    }
+
+    .size-large {
+        --size: var(--size-large);
+    }
+
+    .size-medium {
+        --size: var(--size-medium);
+    }
+
+    .size-text {
+        --size: var(--size-text);
+    }
+
+    :is(.size-full, .size-title, .size-large, .size-medium, .size-text) {
+        width: var(--size);
+        max-width: none;
+        margin-inline: calc((100% - var(--size)) / 2);
+    }
+
+    /* a picture or clip keeps its own shape at any of the five widths (the height attribute only reserves the space) */
+    :is(img, video):is(.size-full, .size-title, .size-large, .size-medium, .size-text) {
+        display: block;
+        height: auto;
+    }
+
+    /* pictures side by side are sized as one group: the row takes the media width, and --tracks keeps each picture and
+       the space between them in the same proportion as on the 12 column grid. On a phone they stack as before */
+    @media (min-width: 769px) {
+        .cg-row[style*="--tracks"] {
+            grid-template-columns: var(--tracks);
+        }
+
+        .cg-row[style*="--tracks"] > .cg-col[class*="col-"] {
+            grid-column: auto;
+        }
+
+        .cg-row[style*="--tracks"] > .cg-col[class*="col-"]:last-child:not(:first-child) {
+            grid-column: -2;
+        }
+    }
+
     .cg-row > .cg-col[class*="col-"] {
         grid-column: var(--start) / span var(--cols);
     }
@@ -3341,6 +3780,7 @@
 
         .pc-screens.pc-four {
             grid-template-columns: min(var(--screen), 100%);
+            justify-content: center;
         }
 
         .phone-grid video,

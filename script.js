@@ -170,8 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const joinsOnly = '.intro-text';
     // Every line but the last is filled as far as the rules allow. Words are never pulled down from a line to make the last line
     // longer: a last line that comes out too short is fixed in the text (add a needed detail, or reword), not with a gap above it.
-    // The one use of this share: a single last word at least 35% of the width may stand alone
-    const LAST_LINE = { fill: 0.35 };
+    // A last line aims for 35% of the width, and 30% is still accepted (user, 2026-12-07). The one use of the share in code:
+    // a single last word at least 30% of the width may stand alone
+    const LAST_LINE = { fill: 0.30 };
     const isSpace = char => /[ \t\n\r\f]/.test(char || '');
     const unglue = () => {
         originals.forEach((kids, block) => {
@@ -196,6 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (node.tagName === 'BR' && getComputedStyle(node).display !== 'none') hard.add(text.length);
                 continue;
             }
+            // a step number, in its ring or in its own column, is not part of the sentence, so the space after it stays a plain space
+            if (node.parentElement.closest('.pc-badge, .hang-n')) continue;
             let parent = node.parentElement;
             while (parent !== block && getComputedStyle(parent).display === 'inline') parent = parent.parentElement;
             if (box && parent !== box) hard.add(text.length);
@@ -208,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // The sentence rules. The last three words of a sentence stay together, so the next sentence never follows one or two leftover words
-    // (the block's final sentence has nothing after it, so its last two words are enough, and a last word that fills 35% of the line or
+    // (the block's final sentence has nothing after it, so its last two words are enough, and a last word that fills 30% of the line or
     // more may stand alone, because a long word reads as a full line, not a stub), and a new sentence never leaves its first word
     // alone at the end of a line. Returns the spaces that should not break, and the hyphens inside the phrases they hold.
     // With `simple`, these spaces become hard joins, so each phrase is kept short enough to fit the column
@@ -244,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
             for (; i >= 0 && !enough(); i--) {
                 if (i < end && /[.?!:]/.test(text[i]) && /\s/.test(text[i + 1] || '')) break;
                 if (blank[map[i][0]]) break;
+                if (isSpace(text[i]) && !/\S/.test(text.slice(0, i))) break; // a space with no word before it joins nothing
                 if (isSpace(text[i]) && /[.?!:]["')\]]*$/.test(text.slice(Math.max(0, i - 3), i))) break;
                 if (isSpace(text[i])) spaces.push(i);
                 if (text[i] === '-') hyphens.push(i);
@@ -272,6 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (simple && !(m[0].length <= longest && fits(m[0]))) continue;
             for (let i = m.index; i < m.index + m[0].length; i++) if (isSpace(text[i])) glue.add(i);
         }
+        // a number and its unit (16 px, 5 s, 3 min) read as one value, so they never split across lines either
+        for (const m of text.matchAll(/\d(\s)(?:px|pt|ms|s|min|fps|MB|KB|GB)\b/g)) glue.add(m.index + 1);
         return { glue, keep };
     };
 
@@ -335,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const { nodes, map, hard, text } = info;
         const style = getComputedStyle(block);
         const box = block.getBoundingClientRect();
-        const width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+        let width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
         if (width <= 0) return null;
         const together = nodes.map(node => /^(nowrap|pre)$/.test(getComputedStyle(node.parentElement).whiteSpace));
         const breakable = i => isSpace(text[i]) && !together[map[i][0]];
@@ -364,6 +370,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = WEAK_COST;
             previous = rects[rects.length - 1];
         }
+        // where the words start: beside a step number (a ring in a flex row, or the number column of a hanging indent) every line
+        // gets only the room right of it. After a label drawn before the text (a stacked table cell's "What I saw:"), only the first line
+        const indent = rangeRects(info, tokens[0].start, tokens[0].end)[0].left - box.left - parseFloat(style.paddingLeft) - parseFloat(style.borderLeftWidth);
+        const hangs = /flex|grid/.test(style.display) || block.querySelector('.hang');
+        if (hangs) width -= indent;
+        const firstRoom = hangs || style.textAlign === 'center' ? width : width - indent;
+        if (width <= 0 || firstRoom <= 0) return null;
         // where each word would sit if the block were one long line, so a line's width is a subtraction
         const x = [0];
         tokens.forEach((token, k) => { if (k) x[k] = x[k - 1] + tokens[k - 1].width + token.gap; });
@@ -378,8 +391,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 cost[j - a] = Infinity;
                 for (let i = j - 1; i >= a; i--) {
                     const line = x[j - 1] + tokens[j - 1].width - x[i];
-                    if (line > width - 1 && i < j - 1) break;
-                    const fill = line / width;
+                    const room = i === 0 ? firstRoom : width;
+                    if (line > room - 1 && i < j - 1) break;
+                    const fill = line / room;
                     let c = cost[i - a] + LINE_COST + (i > a ? tokens[i].rule : 0);
                     if (j < b) c += 100 * Math.max(0, 1 - fill) ** 2;
                     if (c < cost[j - a]) {
@@ -426,11 +440,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // a chart's subtitle of exactly two sentences that does not fit on one line, while each sentence does, starts its second
+    // sentence on a new line, so it reads as two whole lines instead of the second sentence wrapping in the middle. The <br>
+    // goes when the block is reset (unglue puts the original nodes back), so a wider window can join the two again
+    const sentenceLines = '.pc-sub';
+    const splitSentences = block => {
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        if (new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size < 2) return;
+        const kids = [...block.childNodes];
+        if (kids.length !== 1 || kids[0].nodeType !== Node.TEXT_NODE) return;
+        const ends = [...kids[0].data.matchAll(/[.?!]["')\]]*\s+(?=\S)/g)];
+        if (ends.length !== 1) return;
+        const cut = ends[0].index + ends[0][0].length;
+        const style = getComputedStyle(block);
+        measure.font = style.font;
+        const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        if ([kids[0].data.slice(0, cut).trim(), kids[0].data.slice(cut).trim()].some(part => measure.measureText(part).width > room)) return;
+        const rest = kids[0].splitText(cut);
+        kids[0].data = kids[0].data.trimEnd();
+        block.insertBefore(document.createElement('br'), rest);
+    };
+
     // all blocks are read first and written after, so the page is laid out once, not once per block
     const glueAll = () => {
         const jobs = [...document.querySelectorAll(textBlocks)].flatMap(block => {
             if (block.closest('.pc-screens, .pc-pair') && block.getBoundingClientRect().width < 200) return []; // captions under small phones are too narrow for the line-break rules
+            // a cell or list that holds its own text blocks (a label and a note in a table cell) leaves the breaks to them, so two jobs never rewrite the same words
+            if (block.querySelector(textBlocks)) return [];
             if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
+            if (block.matches(sentenceLines)) splitSentences(block);
             const info = readText(block);
             const plan = !block.matches(joinsOnly) && composeLines(block, info, sentenceJoins(block, info, false).glue);
             return [{ block, info, plan, joins: plan ? null : sentenceJoins(block, info, true) }];
@@ -444,11 +483,25 @@ document.addEventListener('DOMContentLoaded', () => {
             writeJoins(info, sentenceJoins(block, info, true));
         });
     };
+    // the air between table columns grows with the length of their lines: 24px up to about 250px of text, then 4px a step (max 40),
+    // read from the text columns only (a number column or a short .fit column hugs its item). Set before the line breaks are chosen
+    const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
+        table.style.removeProperty('--cell-gap');
+        const head = table.querySelector('thead tr');
+        if (!head || getComputedStyle(table.tHead).display === 'none') return;
+        const gap = parseFloat(getComputedStyle(table).getPropertyValue('--cell-gap'));
+        const text = [...head.children].filter(th => !th.matches('.num, .fit')).map(th => th.getBoundingClientRect().width - gap);
+        if (!text.length) return;
+        const line = text.reduce((sum, w) => sum + w, 0) / text.length;
+        table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(24, Math.round((16 + line / 25) / 4) * 4))}px`);
+    });
     const reglue = () => {
         unglue();
+        spaceColumns();
         glueAll();
         window.dispatchEvent(new Event('reglue'));
     };
+    spaceColumns();
     glueAll();
     // web fonts change word widths, so the breaks are worked out again once they have loaded
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(reglue);
