@@ -925,12 +925,20 @@
     }
 
     /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
+    /* a link to the GitHub docs sits 28px under what it follows, the same as text to its chart, so it reads as part of
+       the section and not as a caption */
     .doc-link {
         max-width: var(--measure);
-        margin: 16px auto 0;
+        margin: 28px auto 0;
         font-family: var(--mono);
         font-size: 14px;
         line-height: 1.6;
+    }
+
+    /* under a centered chart, table, image or video the link is centered too, so it lines up with what it follows.
+       Under text it stays left aligned, like the text */
+    :is(.pc, figure, img, table, .video-wrapper) + .doc-link {
+        text-align: center;
     }
 
     .doc-link a {
@@ -1368,15 +1376,15 @@
         position: relative;
     }
 
-    /* each panel differs from the page by at least 8 delta E, so it reads as its own surface */
+    /* each panel differs from the page by at least 7 delta E, so it reads as its own surface */
     .pc-blue { --fill: #e8eeff; }
-    .pc-aqua { --fill: #dff1f5; }
-    .pc-coral { --fill: #ffe6de; }
+    .pc-aqua { --fill: #e6f4f7; }
+    .pc-coral { --fill: #ffefeb; }
     .pc-lilac { --fill: #f2edff; }
-    .pc-peri { --fill: #edecff; }
-    .pc-sea { --fill: #e0f4ea; }
-    .pc-peach { --fill: #fff0e4; }
-    .pc-rose { --fill: #fce9f1; }
+    .pc-peri { --fill: #f4f3ff; }
+    .pc-sea { --fill: #e7f7ef; }
+    .pc-peach { --fill: #fff2e7; }
+    .pc-rose { --fill: #fdedf4; }
 
     .pc-head {
         margin-bottom: 28px;
@@ -1941,7 +1949,7 @@
         }
 
         /* rules at every whole rating, drawn by each phase's plot across its column and half of each slot, so they meet
-           in one line. In the phase with no rating they start right of the ticks, clear of the lane name and the key */
+           in one line. They start right of the ticks, which sit just past the first column's divider, beside the first dot */
         .pc-feel-plot {
             position: absolute;
             inset: 36px 0 16px;
@@ -1956,7 +1964,11 @@
         }
 
         .pc-feel-axis::before {
-            left: calc(100% + 4px);
+            content: none;
+        }
+
+        .pc-phase:has(.pc-feel-axis) + .pc-phase .pc-feel-plot::before {
+            left: calc(var(--slot) / -2 + 20px);
         }
 
 
@@ -1964,15 +1976,10 @@
             display: block;
         }
 
-        /* the key to the scale sits left of its ticks, in the phase that has no rating */
-        .pc-feel-key {
-            padding-right: 24px;
-        }
-
         .pc-feel-tick {
             position: absolute;
             top: var(--y);
-            right: 0;
+            left: calc(100% + var(--slot) / 2 + 6px);
             font-size: var(--t-small);
             line-height: 1;
             color: var(--ink3);
@@ -2654,20 +2661,6 @@
         grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         gap: 40px;
         align-items: center;
-    }
-
-    .pc-map-rows {
-        display: grid;
-        grid-template-columns: max-content 1fr;
-        gap: 12px 16px;
-        align-items: center;
-    }
-
-    .pc-map-rows .part {
-        background: var(--cell);
-        border-radius: 12px;
-        padding: 12px 16px;
-        color: var(--ink1);
     }
 
     /* tiles with a big number or phrase: three a row, or --tiles where a figure needs another count */
