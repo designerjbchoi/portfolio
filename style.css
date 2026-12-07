@@ -55,7 +55,7 @@
     body.page-palet {
         background-color: #fffffc;
         /* every phone screen on the page shows at the same width. Bare screens use --screen. A phone in its case adds the
-           case on each side; the files hold only the screen and CSS draws the case, so every case matches */
+           case on each side. The files hold only the screen and CSS draws the case, so every case matches */
         --screen-max: 280px;
         --page-screen: var(--screen-max);
         --screen: var(--page-screen);
@@ -544,7 +544,10 @@
         margin-inline: auto;
     }
 
+    /* its caption keeps to the body text measure, so the two bold lines stay centered under the phone */
     .walk-video + .image-caption {
+        max-width: var(--measure);
+        margin-inline: auto;
         text-align: center;
     }
 
@@ -665,12 +668,13 @@
         margin-top: 60px;
     }
 
+    /* every caption: 14px on 24px lines */
     .cg-caption,
     .image-caption {
         font-family: var(--mono);
         font-size: 14px;
         font-weight: bold;
-        line-height: 1.6;
+        line-height: 24px;
         text-align: center;
     }
 
@@ -682,10 +686,10 @@
         margin-top: 16px;
     }
 
-    /* A credit or note under a picture or video: its own line, in parentheses, not bold, under the bold title if there is one.
-       It sits 32px below the media, measured to the top of the capitals, which start 5.9px into the line. */
-    .image-caption:has(.caption-note) {
-        margin-top: calc(32px - 5.9px);
+    /* every caption under a picture or video starts 36px below it. A credit or note sits on its own line, in parentheses,
+       not bold, under the bold title if there is one */
+    :is(img, video, picture, iframe, .video-wrapper, .walk-video) + .image-caption {
+        margin-top: 36px;
     }
 
     .caption-note {
@@ -726,8 +730,20 @@
         margin-top: 12px;
     }
 
+    /* a new sub-topic inside a text block (it opens with a bold sub-head) starts 48px below the text before it.
+       A large sub-head starts 120px below, the same as a sub-head that opens its own row, so sub-topics of one level
+       always sit the same distance apart */
     :where(.section-description + .section-description:has(> .desc-title)) {
-        margin-top: 32px;
+        margin-top: 48px;
+    }
+
+    :where(.section-description + .section-description:has(> .desc-title.large:first-child)) {
+        margin-top: 120px;
+    }
+
+    /* text in columns keeps its own 48px between boxes both ways (see .text-columns) */
+    :where(.text-columns .section-description + .section-description:has(> .desc-title.large:first-child)) {
+        margin-top: 48px;
     }
 
     ul.section-description {
@@ -820,29 +836,92 @@
         font-size: 18px;
     }
 
-    /* the prototype and code links: one per line, on the page's center line, after the facts and again at the end of the page */
+    /* the prototype and code links: pill buttons, one per line on the page's center line,
+       under "Try It Yourself" and again at the end of the page. Colors and type come from the Palet app's own
+       buttons (app/tokens.css): the prototype button in the brand lavender, the code button in the brand aqua */
     .project-links {
+        --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+        --app-brown: #13110b;
+        --app-lavender: #ccd8fe;
+        --app-aqua: #a2dbe8;
         display: flex;
         flex-direction: column;
         align-items: center;
-        /* 40px of air between the two links, measured from the first link's lowest letter (y, p)
-           to the capitals of the second. The 15px bold Courier lines add 14.4px of their own */
-        gap: calc(40px - 14.4px);
+        gap: 20px;
         text-align: center;
         font-family: var(--mono);
         font-size: 15px;
-        line-height: 1.8;
     }
 
-    /* 80px above the links, from the baseline of the facts' last line to the capitals of the first link.
-       The line boxes add 16px of their own */
-    .project-facts:has(+ .project-links) {
-        padding-bottom: calc(80px - 16px);
+    /* a solid 3px brown edge under each button: hover lifts it, a press pushes it down onto the edge.
+       The brown line around the pastel keeps its shape clear on the near-white page */
+    .project-links a {
+        --lift: 0px;
+        --press-depth: 3px;
+        display: block;
+        inline-size: min(100%, 20em);
+        padding: 14px 24px;
+        border: 1.5px solid var(--app-brown);
+        border-radius: 999px;
+        background: var(--app-lavender);
+        color: var(--app-brown);
+        font-family: var(--app-font);
+        font-weight: 600;
+        line-height: 1.4;
+        text-decoration: none;
+        transform: translateY(calc(0px - var(--lift)));
+        box-shadow: 0 calc(var(--press-depth) + var(--lift)) 0 var(--app-brown);
+        transition: background-color 0.2s,
+                    transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* the space under the links is set by the next row's margin (see the end of the utilities layer) */
-    .project-facts + .project-links {
-        padding-bottom: 0;
+    /* the aqua with a fifth of white, a softer pastel next to the lavender */
+    .project-links a.secondary {
+        background: color-mix(in srgb, var(--app-aqua) 80%, #fff);
+    }
+
+    @media (hover: hover) {
+        .project-links a:hover {
+            --lift: 2px;
+            background: #aebffd;
+        }
+
+        .project-links a.secondary:hover {
+            background: #7fcde0;
+        }
+    }
+
+    .project-links a:active {
+        --lift: calc(0px - var(--press-depth));
+        transition-duration: 0.2s, 0.06s, 0.06s;
+    }
+
+    .project-links a:focus-visible {
+        outline: 2px solid var(--app-brown);
+        outline-offset: 5px;
+    }
+
+    /* a plain note under the buttons (the thesis line at the end of the page) */
+    .project-links span {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* a button under body text (Overview, Try It Yourself) sits 56px below it */
+    .section-description + .project-links {
+        margin-top: 56px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .project-links a {
+            transition: background-color 0.2s;
+        }
+
+        .project-links a:hover,
+        .project-links a:active {
+            --lift: 0px;
+        }
     }
 
     /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
@@ -854,15 +933,10 @@
         line-height: 1.6;
     }
 
-    .doc-link a,
-    .project-links a {
+    .doc-link a {
         color: inherit;
         text-decoration: underline;
         text-underline-offset: 3px;
-    }
-
-    .project-links a {
-        font-weight: 700;
     }
 
     /* ten clips, two to a row across the body text measure. Rows sit far apart so each caption belongs to its own phone */
@@ -870,8 +944,8 @@
         display: grid;
         grid-template-columns: repeat(2, var(--framed));
         justify-content: space-between;
-        /* the caption's line box adds 7.4px under its letters, so each caption sits the text-to-media air above the next phone */
-        gap: calc(var(--text-media) - 7.4px) 32px;
+        /* the caption's line box adds 8.2px under its letters, so each caption sits the text-to-media air above the next phone */
+        gap: calc(var(--text-media) - 8.2px) 32px;
         max-width: var(--measure);
         margin-inline: auto;
     }
@@ -1173,10 +1247,6 @@
             padding-bottom: 48px;
         }
 
-        .project-facts + .project-links {
-            padding-bottom: 48px;
-        }
-
         .phone-grid {
             row-gap: 56px;
         }
@@ -1248,7 +1318,7 @@
         --ink1: #2d2619;
         --ink3: #6b6352;
         /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the near-black of the app,
-           and caps a lighter, still neutral brown, so the brown leads without turning red; numbers and values (big figures,
+           and caps a lighter, still neutral brown, so the brown leads without turning red. Numbers and values (big figures,
            means, totals, counts) are navy and names are teal, to balance it */
         --head: #3a2c1b;
         --label: #1b5e6e;
@@ -1256,6 +1326,12 @@
         --value: #2e3778;
         --line: rgba(68, 61, 43, 0.14);
         --edge: rgba(68, 61, 43, 0.32);
+        /* Palet's brand cream (the app's text color). Mixed a quarter into white, it reads as a warm near-white */
+        --cream: #fef9db;
+        --cream-white: color-mix(in srgb, var(--cream) 25%, #fff);
+        /* bars: nearly square corners and a hairline of warm white, so the color reads as a solid block */
+        --bar-r: 4px;
+        --bar-line: var(--cream-white);
         --ring: #e2825a;
         --coral: #fcb897;
         --aqua: #a2dbe8;
@@ -1264,6 +1340,9 @@
         --coral-d: #f9a27b;
         --aqua-d: #7fcde0;
         --lav-d: #aebffd;
+        /* purple for the testers' mood line: the dots a soft violet, the line deeper so it holds on the purple rating band */
+        --violet: #cbb3f5;
+        --violet-d: #a98be8;
         /* the near-white surface of cards, tables and code inside a panel */
         --cell: rgba(255, 255, 255, 0.95);
         --serif: "DM Serif Display", Georgia, serif;
@@ -1294,8 +1373,8 @@
     .pc-coral { --fill: #ffe2d8; }
     .pc-lilac { --fill: #f2edff; }
     .pc-peri { --fill: #edecff; }
-    .pc-sea { --fill: #d6f0e4; }
-    .pc-peach { --fill: #ffe9cc; }
+    .pc-sea { --fill: #e0f4ea; }
+    .pc-peach { --fill: #fff0e4; }
     .pc-rose { --fill: #fbe5ee; }
 
     .pc-head {
@@ -1554,7 +1633,7 @@
     }
 
     /* a swimlane flow: five phases read left to right, with a lane each for the user, the AI and my code. Color marks only
-       the lanes; the phases are parted by thin lines, and so are the steps inside a lane. Every step carries its number, so
+       the lanes. The phases are parted by thin lines, and so are the steps inside a lane. Every step carries its number, so
        the order reads across the lanes. Below a wide chart (the base rules) each phase stacks its steps as cards in number
        order, each in its lane's fill with a tag that says who does it */
     .pc-lanes {
@@ -1670,7 +1749,7 @@
     .lane-ai { --c: #a2dbe8; --lane-bg: #e8f5f8; }
     .lane-code { --c: #fcb897; --lane-bg: #fdf0ea; }
     /* every row takes its own hue, so no two rows look alike unless they belong together: the phase names and the notes,
-       the table's head and foot, share a pale rose; the rows of how testers felt take purple, butter and sage, the hues
+       the table's head and foot, share a pale rose. The rows of how testers felt take purple, butter and sage, the hues
        left between the lanes'. All at about the same lightness and strength (L* 95, C* 5 to 7). No grey: here grey
        would read as switched off */
     .lane-head,
@@ -1679,10 +1758,10 @@
     .lane-agreed { --lane-bg: #f7f1e4; }
     .lane-did { --lane-bg: #ecf4e8; }
 
-    /* on a near-white panel with an edge, because the lanes carry the color: white with a quarter of Palet's brand
-       cream (#fef9db, the app's text color), so it reads warm against the page without becoming a cream panel */
+    /* on a near-white panel with an edge, because the lanes carry the color: the cream white, so it reads warm
+       against the page without becoming a cream panel */
     .pc-white {
-        --fill: color-mix(in srgb, #fef9db 25%, #fff);
+        --fill: var(--cream-white);
         box-shadow: inset 0 0 0 1px var(--line);
     }
 
@@ -1910,7 +1989,7 @@
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: var(--coral);
+            background: var(--violet);
             box-shadow: inset 0 0 0 1px var(--edge);
             transform: translate(-50%, -50%);
         }
@@ -1926,7 +2005,7 @@
         }
 
         .pc-feel-seg line {
-            stroke: var(--coral-d);
+            stroke: var(--violet-d);
             stroke-width: 1.5;
             vector-effect: non-scaling-stroke;
         }
@@ -1939,14 +2018,39 @@
         }
     }
 
-    /* every chart sits in its own row: the same width, the same air above and below */
+    /* chart rhythm: a chart sits 28px under the text it belongs to and 44px under the chart before it, and text after
+       a chart starts 52px below it, so each text and its charts read as one unit. Section titles keep their own gap */
     .cg-row:has(> .cg-col > .pc) {
         margin-top: 48px;
     }
 
-    .cg-row:has(> .cg-col > .pc) + .cg-row:has(.section-description),
-    .cg-row:has(> .cg-col > .pc) + .cg-row:has(> .cg-col > .pc) {
-        margin-top: 48px;
+    .cg-row:has(> .cg-col > .pc) + .cg-row {
+        margin-top: 52px;
+    }
+
+    .cg-row:has(> .cg-col > :is(.section-description, .text-columns):last-child) + .cg-row:has(> .cg-col > .pc:first-child),
+    .section-description + .pc {
+        margin-top: 28px;
+    }
+
+    .cg-row:has(> .cg-col > .pc:last-child) + .cg-row:has(> .cg-col > .pc:first-child) {
+        margin-top: 44px;
+    }
+
+    /* text after a chart inside the same column follows the same 52px, and a new sub-topic the same 120px as a row */
+    .pc + .section-description {
+        margin-top: 52px;
+    }
+
+    .pc + .section-description:has(> .desc-title.large:first-child) {
+        margin-top: 120px;
+    }
+
+    /* a row that opens with a sub-head starts a new topic inside the section: 120px above it, between the 52px of the chart
+       rhythm and the 140px of a section title */
+    .cg-row:is(:has(> .cg-col > .section-description:first-child > .desc-title.large:first-child),
+               :has(> .cg-col > .text-columns:first-child > div:first-child > .section-description:first-child > .desc-title.large:first-child)) {
+        margin-top: 120px;
     }
 
     /* body-width charts share the body text measure and sit on the page's center line */
@@ -2138,9 +2242,29 @@
         color: var(--label);
     }
 
+    /* the keyword table: each category's five keywords as pills in the category color, the name lined up with them */
+    .pc-keyword-table td {
+        vertical-align: middle;
+    }
+
+    .pc-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .pc-table .num {
         text-align: right;
         font-variant-numeric: tabular-nums;
+    }
+
+    /* a table that sets two versions side by side: the two compared columns share the width equally */
+    .pc-compare {
+        table-layout: fixed;
+    }
+
+    .pc-compare th:first-child {
+        width: 26%;
     }
 
     .pc-table tfoot td {
@@ -2181,16 +2305,18 @@
         gap: 8px;
     }
 
+    /* a square key stands for a bar, so it is drawn like one. A round key stands for a dot and keeps the edge */
     .pc-key i {
         width: 14px;
         height: 14px;
-        border-radius: 4px;
+        border-radius: var(--bar-r);
         background: var(--c);
-        box-shadow: inset 0 0 0 1px var(--edge);
+        box-shadow: inset 0 0 0 1px var(--bar-line);
     }
 
     .pc-key i.round {
         border-radius: 50%;
+        box-shadow: inset 0 0 0 1px var(--edge);
     }
 
     .pc-key .pc-key-note {
@@ -2228,16 +2354,16 @@
         flex: none;
         height: 28px;
         width: calc(var(--v) * 0.8%);
-        border-radius: 8px;
+        border-radius: var(--bar-r);
         background: var(--c, var(--lav-d));
-        box-shadow: inset 0 0 0 1px var(--edge);
+        box-shadow: inset 0 0 0 1px var(--bar-line);
     }
 
     .pc-stack {
         position: relative;
         display: flex;
         height: 28px;
-        border-radius: 8px;
+        border-radius: var(--bar-r);
         overflow: hidden;
     }
 
@@ -2246,7 +2372,7 @@
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        box-shadow: inset 0 0 0 1px var(--edge);
+        box-shadow: inset 0 0 0 1px var(--bar-line);
         pointer-events: none;
     }
 
@@ -2265,7 +2391,7 @@
     }
 
     .pc-stack > span + span {
-        box-shadow: inset 1px 0 0 var(--edge);
+        box-shadow: inset 1px 0 0 var(--bar-line);
     }
 
     .pc-rows {
@@ -3055,6 +3181,10 @@
         margin-top: 72px;
     }
 
+    .mt-80 {
+        margin-top: 80px;
+    }
+
     .mt-100 {
         margin-top: 100px;
     }
@@ -3226,7 +3356,7 @@
        measured to the letters: from the hero (its media, or the letters of its caption) down to the
        statement's capitals, and from the statement's baseline down to the facts rule.
        At 46/54 px, the capitals start 11px into the line and the baseline sits 8.9px above its end.
-       A hero caption's letters end 5.7px above its box (Courier New 14/22.4). */
+       A hero caption's letters end 6.5px above its box (Courier New 14/24). */
     @media (min-width: 769px) {
         .project-section:has(> .project-facts) > .cg-statement {
             padding-top: calc(80px - 11px);
@@ -3234,12 +3364,7 @@
         }
 
         .project-detail:has(> .project-hero > .image-caption) + .project-detail > .project-section > .cg-statement {
-            padding-top: calc(80px - 11px - 5.7px);
-        }
-
-        /* 120px from the letters of the links to the capitals of the next section title, whose line box adds 15.2px */
-        .project-detail:has(.project-facts + .project-links) + .cg-row {
-            margin-top: calc(120px - 15.2px);
+            padding-top: calc(80px - 11px - 6.5px);
         }
     }
 }

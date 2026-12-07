@@ -140,6 +140,27 @@ document.addEventListener('DOMContentLoaded', () => {
         lazyVideos.forEach(loadVideo);
     }
 
+    // the step-by-step phone clips play only while the whole phone is on screen, pause once part of it scrolls away,
+    // and start again from the beginning after they have left the screen. A phone taller than the window counts as whole
+    // once it fills the window
+    const phoneClips = reduceMotion ? [] : document.querySelectorAll('.phone-grid video');
+    if ('IntersectionObserver' in window) {
+        const steps = Array.from({ length: 101 }, (_, i) => i / 100);
+        const watcher = new IntersectionObserver(entries => entries.forEach(({ target: clip, intersectionRatio, boundingClientRect, rootBounds }) => {
+            const whole = intersectionRatio >= Math.min(1, rootBounds.height / boundingClientRect.height) - 0.01;
+            if (whole) {
+                if (clip.dataset.src) loadVideo(clip);   // reached the clip before the lazy loader did
+                clip.play().catch(() => {});
+            } else {
+                clip.pause();
+                if (!intersectionRatio) clip.currentTime = 0;
+            }
+        }), { threshold: steps });
+        phoneClips.forEach(clip => watcher.observe(clip));
+    } else {
+        phoneClips.forEach(clip => clip.play().catch(() => {}));
+    }
+
     // Line breaks. Each block's original content is kept, so the breaks can be worked out again for a new column width
     const originals = new Map();
     const measure = document.createElement('canvas').getContext('2d');
@@ -185,7 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // The sentence rules. The last three words of a sentence stay together, so the next sentence never follows one or two leftover words
-    // (the block's final sentence has nothing after it, so its last two words are enough), and a new sentence never leaves its first word
+    // (the block's final sentence has nothing after it, so its last two words are enough, and a last word that fills 35% of the line or
+    // more may stand alone, because a long word reads as a full line, not a stub), and a new sentence never leaves its first word
     // alone at the end of a line. Returns the spaces that should not break, and the hyphens inside the phrases they hold.
     // With `simple`, these spaces become hard joins, so each phrase is kept short enough to fit the column
     const sentenceJoins = (block, { nodes, map, text }, simple) => {
@@ -216,7 +238,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ends.forEach(end => {
             const spaces = [];
             const hyphens = [];
-            const joins = end === last ? 1 : 2;
+            const alone = end === last && phraseWidth(text.slice(wordStart(end + 1), end + 1)) >= LAST_LINE.fill * width;
+            const joins = end === last ? (alone ? 0 : 1) : 2;
+            if (alone) for (let h = wordStart(end + 1); h < end; h++) if (text[h] === '-') hyphens.push(h);
             const fill = end === last && wide ? LAST_LINE.fill * width : 0;
             const enough = () => spaces.length >= joins && (!fill || phraseWidth(text.slice(wordStart(spaces[spaces.length - 1]), end + 1)) >= fill);
             let i = end;
@@ -246,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!/\s/.test(text[space + 1]) && (!simple || (phrase.length <= longest && fits(phrase)))) glue.add(space);
         });
         // a citation such as (Cela and Wood, 2026) reads as one unit, so it is not split across lines either.
-        // Chosen line breaks only avoid it; the simple joins skip citations too long to fit
+        // Chosen line breaks only avoid it. The simple joins skip citations too long to fit
         for (const m of text.matchAll(/\([^()]*\d{4}[a-z]?\)/g)) {
             if (simple && !(m[0].length <= longest && fits(m[0]))) continue;
             for (let i = m.index; i < m.index + m[0].length; i++) if (isSpace(text[i])) glue.add(i);
@@ -302,11 +326,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // - each line costs a little, so the block never grows a line it does not need,
     // - a line that ends early costs more the more room it leaves, so no line is left with a big gap,
     // - breaking inside a sentence rule (see sentenceJoins) costs a lot,
-    // - ending a line on a small joining word (and, the, of...) costs half as much, so the word starts the next line with its phrase,
+    // - ending a line on a small joining word (and, the, of...) costs very little (WEAK_COST). It only decides between breaks that leave
+    //   about the same room, so a word that fits never leaves a gap: "Screens and / saved progress", not "Screens / and saved progress",
     // - in a wide block, a last line under 35% of the width costs a lot.
     // A gap the rules would force on one line is spread over several lines instead.
     const LINE_COST = 15;
     const RULE_COST = 60;
+    const WEAK_COST = 1;
     const WEAK_END = /^(and|or|but|nor|a|an|the|to|of|in|on|at|by|for|from|with|as)$/i;
     const composeLines = (block, info, avoid) => {
         const { nodes, map, hard, text } = info;
@@ -338,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
             token.gap = previous && Math.abs(rects[0].top - previous.top) < 2 ? rects[0].left - previous.right : space;
             token.rule = 0;
             for (let i = k ? tokens[k - 1].end : 0; i < token.start; i++) if (avoid.has(i)) token.rule = RULE_COST;
-            if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = RULE_COST / 2;
+            if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = WEAK_COST;
             previous = rects[rects.length - 1];
         }
         const total = tokens.reduce((sum, token, k) => sum + token.width + (k ? token.gap : 0), 0);
@@ -601,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // a chart is copied and scaled up to the zoom width. A click anywhere on the chart opens it, unless the pointer
     // moved (a drag to select text) or the click lands on a link. The chart itself stays a figure, so its tables read as
-    // tables; a button in the corner opens it for the keyboard and screen readers.
+    // tables. A button in the corner opens it for the keyboard and screen readers.
     const EXPAND_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h3.5V6M13.5 2.5 9 7M6 13.5H2.5V10M2.5 13.5 7 9"/></svg>';
     document.querySelectorAll('figure.pc').forEach(chart => {
         const label = chart.getAttribute('aria-label') || 'Chart';
