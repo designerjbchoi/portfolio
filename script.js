@@ -487,6 +487,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // read from the text columns only (a number column or a short .fit column hugs its item). Set before the line breaks are chosen
     const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
         table.style.removeProperty('--cell-gap');
+        if (table.classList.contains('is-even')) {
+            table.classList.remove('is-even');
+            [...table.tHead.rows[0].cells].forEach(th => th.style.removeProperty('width'));
+        }
         const head = table.querySelector('thead tr');
         if (!head || getComputedStyle(table.tHead).display === 'none') return;
         const gap = parseFloat(getComputedStyle(table).getPropertyValue('--cell-gap'));
@@ -494,7 +498,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!text.length) return;
         const line = text.reduce((sum, w) => sum + w, 0) / text.length;
         table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(24, Math.round((16 + line / 25) / 4) * 4))}px`);
+        if (table.matches('.pc-even')) evenColumns(table);
     });
+    // a table of short items (.pc-even) keeps every item on one line, and the air after each column's widest item is the same
+    // for all columns: each column is its widest item plus an equal share of what is left. If the items do not fit with at
+    // least 20px between them, the table keeps the usual layout
+    const evenColumns = table => {
+        const heads = [...table.tHead.rows[0].cells];
+        const widest = heads.map(() => 0);
+        const probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;white-space:nowrap';
+        [...table.rows].filter(row => row.cells.length === heads.length).forEach(row => [...row.cells].forEach((cell, i) => {
+            probe.replaceChildren(...[...cell.childNodes].map(kid => kid.cloneNode(true)));
+            cell.append(probe);
+            widest[i] = Math.max(widest[i], probe.getBoundingClientRect().width);
+            probe.remove();
+        }));
+        const edges = 24; // 12px at each outer edge
+        const gap = (table.getBoundingClientRect().width - edges - widest.reduce((sum, w) => sum + w, 0)) / (heads.length - 1);
+        if (gap < 20) return;
+        table.style.setProperty('--cell-gap', `${gap}px`);
+        table.classList.add('is-even');
+        heads.forEach((th, i) => { th.style.width = `${widest[i] + (i === 0 || i === heads.length - 1 ? 12 + gap / 2 : gap)}px`; });
+    };
     const reglue = () => {
         unglue();
         spaceColumns();
@@ -636,9 +662,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 close.focus();
             }
         };
-        // a click inside a chart keeps the view open, so its text can be selected at the larger size
+        // a click anywhere closes the view, a chart included. Copying stays easy: a drag that selects text, a click that
+        // ends a selection and a link do not close it, and a click on a chart waits a moment, so a double or triple
+        // click can still select a word or a line
+        let start = null;
+        let wait = 0;
+        layer.addEventListener('pointerdown', event => {
+            start = [event.clientX, event.clientY];
+        });
         layer.addEventListener('click', event => {
-            if (event.target.closest('.pc') || selectingIn(layer)) return;
+            clearTimeout(wait);
+            const moved = start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 4;
+            if (moved || selectingIn(layer) || event.target.closest('a')) return;
+            if (event.target.closest('.pc')) {
+                if (event.detail === 1) wait = setTimeout(() => { if (!selectingIn(layer)) shut(false); }, 300);
+                return;
+            }
             // a click from Enter or Space on the close button has no click count
             shut(event.detail === 0);
         });
@@ -674,9 +713,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // a chart is copied and scaled up to the zoom width. A click anywhere on the chart opens it, unless the pointer
     // moved (a drag to select text) or the click lands on a link. The chart itself stays a figure, so its tables read as
-    // tables. A button in the corner opens it for the keyboard and screen readers.
+    // tables. A button in the corner opens it for the keyboard and screen readers. A chart with long screens that open in
+    // place (.pc-tall) does not zoom, so a click there has only one meaning
     const EXPAND_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h3.5V6M13.5 2.5 9 7M6 13.5H2.5V10M2.5 13.5 7 9"/></svg>';
-    document.querySelectorAll('figure.pc').forEach(chart => {
+    document.querySelectorAll('figure.pc:not(:has(.pc-tall))').forEach(chart => {
         const label = chart.getAttribute('aria-label') || 'Chart';
         const expand = document.createElement('button');
         expand.type = 'button';
@@ -712,8 +752,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         chart.addEventListener('click', event => {
             const moved = start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 4;
-            if (moved || selectingIn(chart) || event.target.closest('a')) return;
+            if (moved || selectingIn(chart) || event.target.closest('a, button')) return;
             open();
+        });
+    });
+
+    // a long app screen opens to its full length and closes again. When it closes after reading far down, the page
+    // goes back to the top of that screen, so the reader is not left below it
+    document.querySelectorAll('.pc-tall').forEach(tall => {
+        const name = tall.getAttribute('aria-label').replace(/^Show the full screen: /, '');
+        const hint = tall.querySelector('.pc-tall-hint');
+        tall.addEventListener('click', () => {
+            const open = tall.getAttribute('aria-expanded') !== 'true';
+            tall.setAttribute('aria-expanded', String(open));
+            tall.setAttribute('aria-label', `${open ? 'Show less of the screen' : 'Show the full screen'}: ${name}`);
+            hint.textContent = open ? 'Show less' : 'Show the whole screen';
+            const top = tall.getBoundingClientRect().top;
+            if (!open && top < 0) window.scrollBy({ top: top - 96, behavior: 'smooth' });
         });
     });
 
