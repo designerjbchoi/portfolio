@@ -307,6 +307,17 @@
         max-width: calc(100% - 72px);
     }
 
+    /* the home intro's lines, set by script.js at the Healthfirst thumbnail's width. Every line but the last runs edge to edge */
+    .intro-line {
+        display: block;
+        text-align: justify;
+        text-align-last: justify;
+    }
+
+    .intro-line:last-child {
+        text-align-last: center;
+    }
+
     .portfolio-grid {
         --cols: 3;
         --gap: 48px;

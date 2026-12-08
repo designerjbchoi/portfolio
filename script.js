@@ -573,10 +573,60 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             intro.style.width = `${best.size + 0.5}ch`;
         };
-        fitIntro();
-        document.fonts?.ready.then(fitIntro);
+        // On the home page the intro is exactly as wide as the Healthfirst thumbnail, and every line but the last fills that width
+        const match = grid?.querySelector('a[href$="healthfirst.html"] .thumb');
+        let introText = '';
+        const fillIntro = () => {
+            // half a pixel to spare, so a line never wraps on rounding
+            const width = match.getBoundingClientRect().width - 0.5;
+            if (width <= 0) return;
+            const style = getComputedStyle(intro);
+            measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            // the words, and for each space between two words, whether the sentence rules joined it with a no-break space.
+            // The text is read only after the joins are redone, because the lines written below have no spaces between them
+            if (!intro.querySelector('.intro-line')) introText = intro.textContent.trim();
+            const parts = introText.split(/([  ]+)/);
+            const words = parts.filter((_, i) => i % 2 === 0);
+            const joined = parts.filter((_, i) => i % 2 === 1).map(space => space.includes(' '));
+            const textWidth = text => measure.measureText(text).width;
+            // The breaks that leave the least empty room, worked out from the end. Room is squared, so one loose line costs more than
+            // two slightly loose ones. Breaking a sentence join costs as much as a line 14% short, so it only happens when it evens out
+            // the lines a lot. A join after a sentence's first word never breaks, so a sentence never starts with one word at a line end.
+            // The last line keeps at least 35% of the width, like every other text block
+            const JOIN_COST = 0.02;
+            const opensSentence = i => i === 0 || /[.?!:]["')\]]*$/.test(words[i - 1]);
+            const best = [];
+            best[words.length] = { cost: 0 };
+            for (let from = words.length - 1; from >= 0; from--) {
+                for (let to = from + 1; to <= words.length; to++) {
+                    const natural = textWidth(words.slice(from, to).join(' '));
+                    if (natural > width) break;
+                    const last = to === words.length;
+                    if (!best[to] || (last && natural < width * 0.35) || (!last && joined[to - 1] && opensSentence(to - 1))) continue;
+                    const room = last ? 0 : (width - natural) / width;
+                    const cost = room * room + (!last && joined[to - 1] ? JOIN_COST : 0) + best[to].cost;
+                    if (!best[from] || cost < best[from].cost) best[from] = { cost, next: to };
+                }
+            }
+            if (!best[0]) return;
+            const lines = [];
+            for (let from = 0; from < words.length; from = best[from].next) lines.push(words.slice(from, best[from].next).join(' '));
+            intro.style.width = `${width + 0.5}px`;
+            intro.style.maxWidth = 'none';
+            intro.replaceChildren(...lines.map((text, i) => {
+                const line = document.createElement('span');
+                line.className = 'intro-line';
+                line.textContent = text;
+                // half a line's spare room goes between its letters, at most 0.5px each, and justify spreads the rest over its spaces
+                if (i < lines.length - 1) line.style.letterSpacing = `${Math.min((width - textWidth(text)) / 2 / text.length, 0.5)}px`;
+                return line;
+            }));
+        };
+        const fit = match ? fillIntro : fitIntro;
+        fit();
+        document.fonts?.ready.then(fit);
         // a new width redoes the joins, which move the line breaks, so the intro is fitted once after that
-        window.addEventListener('reglue', fitIntro);
+        window.addEventListener('reglue', fit);
     }
 
     // YouTube videos return to their cover image when they end, instead of showing suggested videos
