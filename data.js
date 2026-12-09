@@ -1,6 +1,9 @@
 // size: the image in pixels. width: its share of the column. white: [above, below], the white rows (and any soft shadow)
-// above and below the art, in image pixels, so rows line up and space out on the art itself, not on white space
+// above and below the art, in image pixels, so rows line up and space out on the art itself, not on white space.
+// start: for a clip whose poster is a frame from its middle, the second it starts at, so it never jumps from the poster
+// to its first frame
 const portfolioData = [
+    { title: 'Palet', type: 'Product Design, AI Product Development, UX/UI', video: 'palet.mp4', poster: 'palet.jpg', start: 2, size: [1200, 676], width: 99.61 },
     { title: 'Healthfirst', type: 'UX/UI, Design System, Brand Campaigns', image: 'healthfirst.jpg', size: [900, 506], width: 99.81 },
     { title: 'Safey', type: 'Product Design, User Research', video: 'safey.mp4', poster: 'safey-poster.jpg', size: [1000, 562], width: 99.76, shift: '1.075%' },
     { title: 'Snow Joe', type: 'UX/UI, Email, Social Media', video: 'snow-joe.mp4', poster: 'snow-joe-poster.jpg', size: [1000, 588], width: 95.52 },

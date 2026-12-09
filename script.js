@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             Object.assign(thumb, { poster: imageBase + item.poster, autoplay: true, muted: true, loop: true, playsInline: true });
             thumb.dataset.src = imageBase + item.video;
             thumb.setAttribute('aria-hidden', 'true');
+            if (item.start) thumb.addEventListener('loadedmetadata', () => { thumb.currentTime = item.start; }, { once: true });
         } else {
             Object.assign(thumb, { src: imageBase + item.image, alt: '', loading: 'lazy' });
         }
@@ -150,16 +151,51 @@ document.addEventListener('DOMContentLoaded', () => {
             const whole = intersectionRatio >= Math.min(1, rootBounds.height / boundingClientRect.height) - 0.01;
             if (whole) {
                 if (clip.dataset.src) loadVideo(clip);   // reached the clip before the lazy loader did
-                clip.play().catch(() => {});
+                if (!clip.controls) clip.play().catch(() => {});   // a clip the reader stopped stays stopped
             } else {
                 clip.pause();
-                if (!intersectionRatio) clip.currentTime = 0;
+                if (!intersectionRatio) {
+                    clip.currentTime = 0;
+                    clip.controls = false;   // after it has left the screen, it starts fresh like the others
+                }
             }
         }), { threshold: steps });
         phoneClips.forEach(clip => watcher.observe(clip));
     } else {
         phoneClips.forEach(clip => clip.play().catch(() => {}));
     }
+
+    // A clip that loops on its own stops on a click (or Enter or Space) and plays again on the next one. While it is
+    // stopped, the browser's own controls show, so it reads as paused and its play button starts it again. With reduced
+    // motion, clips never start on their own: they show those controls from the start and load only when played.
+    // The home thumbnails are links, so a click there opens the project instead
+    document.querySelectorAll('main video[loop]:not(.thumb)').forEach(clip => {
+        if (reduceMotion) {
+            clip.removeAttribute('autoplay');
+            clip.preload = 'none';
+            clip.controls = true;
+            if (clip.dataset.src) loadVideo(clip);
+            return;
+        }
+        clip.tabIndex = 0;
+        const stop = () => {
+            clip.pause();
+            clip.controls = true;
+        };
+        // once stopped, a click lands on the browser's controls, which play the clip. Then the controls go away again
+        clip.addEventListener('play', () => { clip.controls = false; });
+        clip.addEventListener('click', event => {
+            if (clip.controls) return;
+            event.preventDefault();
+            stop();
+        });
+        clip.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            if (clip.paused) clip.play().catch(() => {});
+            else stop();
+        });
+    });
 
     // Line breaks. Each block's original content is kept, so the breaks can be worked out again for a new column width
     const originals = new Map();
@@ -168,9 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // the home intro is fitted to its own lines afterwards, so it keeps the simple joins instead of chosen line breaks.
     // (A table cell whose column moves once its breaks are written fails the check in glueAll and gets the simple joins too.)
     const joinsOnly = '.intro-text';
+    // sub-heads and chart titles are short, so even lines read best: "Evidence from more / than one source", not one word alone
+    const titles = '.desc-title, .pc-title';
     // Every line but the last is filled as far as the rules allow. Words are never pulled down from a line to make the last line
     // longer: a last line that comes out too short is fixed in the text (add a needed detail, or reword), not with a gap above it.
-    // A last line aims for 35% of the width, and 30% is still accepted (user, 2026-12-07). The one use of the share in code:
+    // A last line aims for 35% of the width, and 30% is still accepted. In code, the share is used once:
     // a single last word at least 30% of the width may stand alone
     const LAST_LINE = { fill: 0.30 };
     const isSpace = char => /[ \t\n\r\f]/.test(char || '');
@@ -197,8 +235,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (node.tagName === 'BR' && getComputedStyle(node).display !== 'none') hard.add(text.length);
                 continue;
             }
-            // a step number, in its ring or in its own column, is not part of the sentence, so the space after it stays a plain space
-            if (node.parentElement.closest('.pc-badge, .hang-n')) continue;
+            // a step number, in its ring or in its own column, is not part of the sentence, so the space after it stays a plain space.
+            // A sub-head is left to the browser, which splits it into even lines (text-wrap: balance)
+            if (node.parentElement.closest('.pc-badge, .hang-n, ' + titles)) continue;
             let parent = node.parentElement;
             while (parent !== block && getComputedStyle(parent).display === 'inline') parent = parent.parentElement;
             if (box && parent !== box) hard.add(text.length);
@@ -270,14 +309,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const phrase = text.slice(start, space + 1 + next);
             if (!/\s/.test(text[space + 1]) && (!simple || (phrase.length <= longest && fits(phrase)))) glue.add(space);
         });
-        // a citation such as (Cela and Wood, 2026) reads as one unit, so it is not split across lines either.
-        // Chosen line breaks only avoid it. The simple joins skip citations too long to fit
+        // a citation such as (Thomas, Binder and Matthes, 2026) reads as one unit, however long, so it is not split across lines
+        // either. The simple joins skip only a citation wider than the column
         for (const m of text.matchAll(/\([^()]*\d{4}[a-z]?\)/g)) {
-            if (simple && !(m[0].length <= longest && fits(m[0]))) continue;
+            if (simple && !fits(m[0])) continue;
             for (let i = m.index; i < m.index + m[0].length; i++) if (isSpace(text[i])) glue.add(i);
         }
-        // a number and its unit (16 px, 5 s, 3 min) read as one value, so they never split across lines either
-        for (const m of text.matchAll(/\d(\s)(?:px|pt|ms|s|min|fps|MB|KB|GB)\b/g)) glue.add(m.index + 1);
+        // a number and its unit (16 px, 5 s, 3 min, 10 words) read as one value, and so does a range (1 to 5, 1.07 to 1.19),
+        // so they never split across lines either
+        for (const m of text.matchAll(/\d(\s)(?:px|pt|ms|s|min|fps|MB|KB|GB|seconds?|minutes?|words?|personas?|people|tries)\b/g)) glue.add(m.index + 1);
+        for (const m of text.matchAll(/\d(\s)to(\s)\d/g)) glue.add(m.index + 1).add(m.index + 4);
         return { glue, keep };
     };
 
@@ -324,19 +365,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return rects;
     };
 
-    // Chosen line breaks, worked out for the whole block at once, like a typesetter does, instead of filling each line and joining words
-    // afterwards. Every possible set of breaks is scored, and the cheapest one wins:
-    // - each line costs a little, so the block never grows a line it does not need,
-    // - a line that ends early costs more the more room it leaves, so no line is left with a big gap,
-    // - breaking inside a sentence rule (see sentenceJoins) costs a lot,
-    // - ending a line on a small joining word (and, the, of...) costs very little (WEAK_COST). It only decides between breaks that leave
-    //   about the same room, so a word that fits never leaves a gap: "Screens and / saved progress", not "Screens / and saved progress",
-    // - the last line costs nothing, so no line above it is left short to make it longer.
-    // A gap the sentence rules would force on one line is spread over several lines instead.
-    const LINE_COST = 15;
-    const RULE_COST = 60;
-    const WEAK_COST = 1;
-    const WEAK_END = /^(and|or|but|nor|a|an|the|to|of|in|on|at|by|for|from|with|as)$/i;
+    // Chosen line breaks. Each line is filled as far as it goes, and ends early only where a break would split a sentence rule
+    // (see sentenceJoins): then it breaks at the last free space on that line instead. A line where no free space fits keeps the
+    // fullest break. A small joining word (and, the, of...) may end a line, so a word that fits never leaves a gap
     const composeLines = (block, info, avoid) => {
         const { nodes, map, hard, text } = info;
         const style = getComputedStyle(block);
@@ -365,9 +396,9 @@ document.addEventListener('DOMContentLoaded', () => {
             token.newLine = k > 0 && [...hard].some(h => h >= tokens[k - 1].end && h <= token.start);
             // the space before a word, read from the page where both words share a line
             token.gap = previous && Math.abs(rects[0].top - previous.top) < 2 ? rects[0].left - previous.right : space;
-            token.rule = 0;
-            for (let i = k ? tokens[k - 1].end : 0; i < token.start; i++) if (avoid.has(i)) token.rule = RULE_COST;
-            if (k && !token.rule && WEAK_END.test(text.slice(tokens[k - 1].start, tokens[k - 1].end))) token.rule = WEAK_COST;
+            // a break before this word would split a sentence rule
+            token.held = false;
+            for (let i = k ? tokens[k - 1].end : 0; i < token.start; i++) if (avoid.has(i)) token.held = true;
             previous = rects[rects.length - 1];
         }
         // where the words start: beside a step number (a ring in a flex row, or the number column of a hanging indent) every line
@@ -385,24 +416,17 @@ document.addEventListener('DOMContentLoaded', () => {
         tokens.forEach((token, k) => { if (!k || token.newLine) segments.push(k); });
         segments.forEach((a, s) => {
             const b = segments[s + 1] ?? tokens.length;
-            const cost = [0];
-            const from = [];
-            for (let j = a + 1; j <= b; j++) {
-                cost[j - a] = Infinity;
-                for (let i = j - 1; i >= a; i--) {
-                    const line = x[j - 1] + tokens[j - 1].width - x[i];
-                    const room = i === 0 ? firstRoom : width;
-                    if (line > room - 1 && i < j - 1) break;
-                    const fill = line / room;
-                    let c = cost[i - a] + LINE_COST + (i > a ? tokens[i].rule : 0);
-                    if (j < b) c += 100 * Math.max(0, 1 - fill) ** 2;
-                    if (c < cost[j - a]) {
-                        cost[j - a] = c;
-                        from[j - a] = i;
-                    }
-                }
+            for (let i = a; i < b;) {
+                const room = i === 0 ? firstRoom : width;
+                let j = i + 1; // the first word that no longer fits on the line that starts at word i
+                while (j < b && x[j] + tokens[j].width - x[i] <= room - 1) j++;
+                if (j === b) break;
+                let k = j;
+                while (k > i + 1 && tokens[k].held) k--;
+                if (tokens[k].held) k = j;
+                breaks.add(k);
+                i = k;
             }
-            for (let j = b; j > a; j = from[j - a]) if (from[j - a] > a) breaks.add(from[j - a]);
         });
         return { tokens, breaks, breakable, width: box.width };
     };
@@ -467,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const jobs = [...document.querySelectorAll(textBlocks)].flatMap(block => {
             if (block.closest('.pc-screens, .pc-pair') && block.getBoundingClientRect().width < 200) return []; // captions under small phones are too narrow for the line-break rules
             // a cell or list that holds its own text blocks (a label and a note in a table cell) leaves the breaks to them, so two jobs never rewrite the same words
-            if (block.querySelector(textBlocks)) return [];
+            if (block.querySelector(textBlocks) || block.matches(titles)) return [];
             if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
             if (block.matches(sentenceLines)) splitSentences(block);
             const info = readText(block);
@@ -487,8 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // read from the text columns only (a number column or a short .fit column hugs its item). Set before the line breaks are chosen
     const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
         table.style.removeProperty('--cell-gap');
-        if (table.classList.contains('is-even')) {
-            table.classList.remove('is-even');
+        if (table.matches('.is-even, .is-fit')) {
+            table.classList.remove('is-even', 'is-fit');
             [...table.tHead.rows[0].cells].forEach(th => th.style.removeProperty('width'));
         }
         const head = table.querySelector('thead tr');
@@ -499,6 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const line = text.reduce((sum, w) => sum + w, 0) / text.length;
         table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(24, Math.round((16 + line / 25) / 4) * 4))}px`);
         if (table.matches('.pc-even')) evenColumns(table);
+        else if (!table.matches('.pc-compare')) fitColumns(table);
     });
     // a table of short items (.pc-even) keeps every item on one line, and the air after each column's widest item is the same
     // for all columns: each column is its widest item plus an equal share of what is left. If the items do not fit with at
@@ -520,6 +545,42 @@ document.addEventListener('DOMContentLoaded', () => {
         table.style.setProperty('--cell-gap', `${gap}px`);
         table.classList.add('is-even');
         heads.forEach((th, i) => { th.style.width = `${widest[i] + (i === 0 || i === heads.length - 1 ? 12 + gap / 2 : gap)}px`; });
+    };
+    // a table of wrapping text sets its column widths by measure, not by the stylesheet's percentages (those stay as the
+    // layout without script): starting from them, 8px at a time moves from one text column to another, then 4px, while that
+    // makes the table shorter, so no column holds lines another could take and the rows come out as even as the text allows.
+    // A move that would push a word past its cell is not taken. A compare table keeps its two versions at equal widths
+    const fitColumns = table => {
+        const heads = [...table.tHead.rows[0].cells];
+        const text = heads.map((th, i) => (th.matches('.num, .fit') ? -1 : i)).filter(i => i >= 0);
+        if (text.length < 2) return;
+        const widths = heads.map(th => th.getBoundingClientRect().width);
+        const cells = [...table.rows].filter(row => row.cells.length === heads.length);
+        const apply = () => heads.forEach((th, i) => { th.style.width = `${widths[i]}px`; });
+        const fits = i => cells.every(row => row.cells[i].scrollWidth <= row.cells[i].clientWidth);
+        table.classList.add('is-fit');
+        apply();
+        let height = table.getBoundingClientRect().height;
+        for (const step of [8, 4]) {
+            for (let moved = true, tries = 0; moved && tries < 40; tries++) {
+                moved = false;
+                for (const from of text) for (const to of text) {
+                    if (from === to) continue;
+                    widths[from] -= step;
+                    widths[to] += step;
+                    apply();
+                    const next = table.getBoundingClientRect().height;
+                    if (next < height - 0.5 && fits(from)) {
+                        height = next;
+                        moved = true;
+                    } else {
+                        widths[from] += step;
+                        widths[to] -= step;
+                        apply();
+                    }
+                }
+            }
+        }
     };
     const reglue = () => {
         unglue();
@@ -573,15 +634,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             intro.style.width = `${best.size + 0.5}ch`;
         };
-        // On the home page the intro is exactly as wide as the Healthfirst thumbnail, and every line but the last fills that width
-        const match = grid?.querySelector('a[href$="healthfirst.html"] .thumb');
+        // On the home page the intro is one fixed block: 63.3 characters a line at its 13px size, which sets it in five full lines
+        // (as wide as the Healthfirst thumbnail on a 1725px laptop). Where the page gives it less room, as on a phone, the font size
+        // scales down with the room, so the block keeps the same lines and the same shape
+        const INTRO_CHARS = 63.3;
         let introText = '';
         const fillIntro = () => {
-            // half a pixel to spare, so a line never wraps on rounding
-            const width = match.getBoundingClientRect().width - 0.5;
-            if (width <= 0) return;
+            intro.style.fontSize = '';
             const style = getComputedStyle(intro);
             measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            const full = INTRO_CHARS * measure.measureText('0').width;
+            // the block's max-width decides the room it gets
+            intro.style.width = `${full}px`;
+            // (a box within half a pixel of the full measure counts as full, so a rounded width never shrinks the font)
+            const room = intro.getBoundingClientRect().width;
+            const scale = room > full - 0.5 ? 1 : room / full;
+            if (scale < 1) {
+                intro.style.fontSize = `${parseFloat(style.fontSize) * scale}px`;
+                measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            }
+            // half a pixel to spare, so a line never wraps on rounding
+            const width = full * scale - 0.5;
             // the words, and for each space between two words, whether the sentence rules joined it with a no-break space.
             // The text is read only after the joins are redone, because the lines written below have no spaces between them
             if (!intro.querySelector('.intro-line')) introText = intro.textContent.trim();
@@ -612,17 +685,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const lines = [];
             for (let from = 0; from < words.length; from = best[from].next) lines.push(words.slice(from, best[from].next).join(' '));
             intro.style.width = `${width + 0.5}px`;
-            intro.style.maxWidth = 'none';
             intro.replaceChildren(...lines.map((text, i) => {
                 const line = document.createElement('span');
                 line.className = 'intro-line';
                 line.textContent = text;
-                // half a line's spare room goes between its letters, at most 0.5px each, and justify spreads the rest over its spaces
-                if (i < lines.length - 1) line.style.letterSpacing = `${Math.min((width - textWidth(text)) / 2 / text.length, 0.5)}px`;
+                // Every line but the last is full, and so is a last line that comes within 5% of the width. Half a full line's spare room
+                // goes between its letters, at most 0.5px each, and justify spreads the rest over its spaces
+                const room = width - textWidth(text);
+                if (i < lines.length - 1 || room < width * 0.05) {
+                    line.classList.add('is-full');
+                    line.style.letterSpacing = `${Math.min(room / 2 / text.length, 0.5)}px`;
+                }
                 return line;
             }));
         };
-        const fit = match ? fillIntro : fitIntro;
+        const fit = grid ? fillIntro : fitIntro;
         fit();
         document.fonts?.ready.then(fit);
         // a new width redoes the joins, which move the line breaks, so the intro is fitted once after that
@@ -741,6 +818,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const ZOOM_GROW = Math.sqrt(1.3);
     const ZOOM_MAX = 1200;
     const ZOOM_FULL_FROM = 1100;
+    // in that view, a picture whose file is at least 1.3 times as wide as it shows can grow once more: a click shows it twice
+    // as wide, or at the file's own width if that is smaller, and a second click brings it back
+    const GROW_FROM = 1.3;
+    const GROW_STEP = 2;
+    const growsFrom = (picture, shown) => picture.naturalWidth >= shown * GROW_FROM;
+    // after a view grows, the point that was clicked stays under the pointer
+    const keepPoint = (layer, box, event) => {
+        const across = (event.clientX - box.left) / box.width;
+        const down = (event.clientY - box.top) / box.height;
+        return grown => {
+            layer.scrollLeft += grown.left + across * grown.width - event.clientX;
+            layer.scrollTop += grown.top + down * grown.height - event.clientY;
+        };
+    };
     const zoomWidth = el => {
         const room = window.innerWidth < 600 ? 24 : 48;
         const screen = document.documentElement.clientWidth - room;
@@ -788,7 +879,27 @@ document.addEventListener('DOMContentLoaded', () => {
             copy.style.width = `${width}px`;
             copy.style.transform = `scale(${scale})`;
             stage.append(copy);
-            openZoom(label, stage, expand);
+            const layer = openZoom(label, stage, expand);
+            // a big picture inside the chart (a board, a wall of art) grows the whole chart, so its words grow with it
+            copy.querySelectorAll('img').forEach(picture => {
+                const ready = () => {
+                    if (!growsFrom(picture, picture.getBoundingClientRect().width)) return;
+                    picture.classList.add('can-grow');
+                    picture.addEventListener('click', event => {
+                        event.stopPropagation();
+                        const box = stage.getBoundingClientRect();
+                        const grown = stage.classList.toggle('is-grown');
+                        const step = grown ? Math.min(GROW_STEP, picture.naturalWidth / picture.getBoundingClientRect().width) : 1;
+                        const now = scale * step;
+                        stage.style.width = `${width * now}px`;
+                        stage.style.height = `${height * now}px`;
+                        copy.style.transform = `scale(${now})`;
+                        keepPoint(layer, box, event)(stage.getBoundingClientRect());
+                    });
+                };
+                if (picture.complete) ready();
+                else picture.addEventListener('load', ready, { once: true });
+            });
         };
 
         expand.addEventListener('click', event => {
@@ -817,13 +928,12 @@ document.addEventListener('DOMContentLoaded', () => {
             tall.setAttribute('aria-expanded', String(open));
             tall.setAttribute('aria-label', `${open ? 'Show less of the screen' : 'Show the full screen'}: ${name}`);
             hint.textContent = open ? 'Show less' : 'Show the whole screen';
-            const top = tall.getBoundingClientRect().top;
-            if (!open && top < 0) window.scrollBy({ top: top - 96, behavior: 'smooth' });
+            if (!open && tall.getBoundingClientRect().top < 0) tall.scrollIntoView({ behavior: 'smooth' });
         });
     });
 
     // an image opens at the zoom width, or its own width if that is smaller, and a tall one scrolls.
-    // If the file is much bigger (a poster), a click on it shows it at full size to scroll around.
+    // If the file is much bigger (a poster, a long email), a click on it grows it once more (GROW_STEP) to scroll around.
     document.querySelectorAll('main img:not(figure.pc img, a img)').forEach(img => {
         const label = img.alt || 'Image';
         img.classList.add('zoomable');
@@ -836,18 +946,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const layer = openZoom(label, big, img);
             big.addEventListener('click', event => {
                 const fit = big.getBoundingClientRect();
-                if (!big.classList.contains('is-full') && big.naturalWidth < fit.width * 1.3) return;
+                if (!big.classList.contains('is-full') && !growsFrom(big, fit.width)) return;
                 event.stopPropagation();
-                const full = big.classList.toggle('is-full');
-                if (full) {
-                    const across = (event.clientX - fit.left) / fit.width;
-                    const down = (event.clientY - fit.top) / fit.height;
-                    layer.scrollLeft = across * layer.scrollWidth - event.clientX;
-                    layer.scrollTop = down * layer.scrollHeight - event.clientY;
-                }
+                if (big.classList.toggle('is-full')) big.style.setProperty('--grow', `${Math.min(GROW_STEP * fit.width, big.naturalWidth)}px`);
+                keepPoint(layer, fit, event)(big.getBoundingClientRect());
             });
             big.addEventListener('load', () => {
-                big.classList.toggle('can-grow', big.naturalWidth >= big.getBoundingClientRect().width * 1.3);
+                big.classList.toggle('can-grow', growsFrom(big, big.getBoundingClientRect().width));
             });
         });
     });

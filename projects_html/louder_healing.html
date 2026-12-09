@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://designerjbchoi.github.io/portfolio/projects_html/louder_healing.html">
+    <link rel="canonical" href="https://designerjbchoi.github.io/portfolio/projects_html/louder_healing.html">
     <meta property="og:title" content="Louder Healing | Junbae(JB) Choi">
     <meta property="og:description" content="Louder Healing, a real-time installation built in TouchDesigner where digital flowers move to your own music, tested with five people.">
     <meta property="og:image" content="https://designerjbchoi.github.io/portfolio/image/Louder_Healing/louder_healing_01_hero-poster.jpg">
@@ -18,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=acbd7aaa">
+    <link rel="stylesheet" href="../style.css?v=474753eb">
 </head>
 
 <body>
@@ -53,9 +54,9 @@
                     What if flowers grooved to your playlist instead of just listening?
                 </p>
                 <dl class="project-facts">
-                    <div><dt>Role</dt><dd>Concept, TouchDesigner build, installation and user testing</dd></div>
-                    <div><dt>Team</dt><dd>Solo project, tested with five people</dd></div>
-                    <div><dt>When</dt><dd>2026, MSc Creative Computing, University of the Arts London</dd></div>
+                    <div><dt>Role</dt><dd>Concept, plant research, the TouchDesigner build, the wall installation and user testing</dd></div>
+                    <div><dt>Team</dt><dd>Solo project. Five people tested it, and three changes fixed the problems they found.</dd></div>
+                    <div><dt>When</dt><dd>In 2026, for the MSc Creative Computing program at the University of the Arts London</dd></div>
                 </dl>
                 <nav class="page-toc" aria-label="On this page">
                     <p class="page-toc-title">On this page</p>
@@ -66,7 +67,7 @@
 
         <div class="cg-row">
             <div class="cg-col col-4 start-3">
-                <p class="section-description"><b class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></b><br>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner, a real-time visual programming tool where connected nodes handle sound (CHOPs), 3D shapes (POPs) and images (TOPs). It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In five informal tests, people watched closely and described the motion as <b>"hypnotic"</b>. The tests also found four motion problems, and <strong>three changes in the final build</strong> fixed them: smoother tempo changes, more variety, with softer motion when no music plays, and separate drum detection.</p>
+                <div class="section-description"><h3 class="desc-title">Louder Healing: Interactive <span class="nowrap">Audio-Visual&nbsp;Installation</span></h3>Louder Healing is a real-time interactive installation about the emotional connection between people and digital plants. Ecological studies show that sound affects plant health, so I asked the opposite question: can watching nature groove to your own music improve your mood? I built the whole installation from scratch in TouchDesigner, a real-time visual programming tool where connected nodes handle sound (CHOPs), 3D shapes (POPs) and images (TOPs). It turns the volume, rhythm, and speed of the music into procedural flower animations in real time. In five informal tests, people watched closely and described the motion as <b>"hypnotic"</b>. The tests also found four motion problems, and <strong>three changes in the final build</strong> fixed them: smoother tempo changes, more variety, with softer motion when no music plays, and separate drum detection.</div>
             </div>
         </div>
 
@@ -75,7 +76,7 @@
                 Background Research</h2>
         </div>
 
-        <div class="cg-row size-medium" style="--tracks: 1fr 1fr;">
+        <div class="cg-row cg-tracks size-medium" style="--tracks:1fr 1fr">
             <div class="cg-col col-4 start-3">
                 <img src="../image/Louder_Healing/louder_healing_02_research_1.webp?v=13205784" alt="Louder Healing: research paper 1 of 4: noise pollution harms plant development" width="1252" height="1790" loading="lazy" class="img-white-bg">
             </div>
@@ -84,7 +85,7 @@
             </div>
         </div>
 
-        <div class="cg-row size-medium mt-24" style="--tracks: 1fr 1fr;">
+        <div class="cg-row cg-tracks size-medium mt-24" style="--tracks:1fr 1fr">
             <div class="cg-col col-4 start-3">
                 <img src="../image/Louder_Healing/louder_healing_04_research_3.webp?v=31081b76" alt="Louder Healing: research paper 3 of 4: how music genres shape plant life" width="1188" height="1692" loading="lazy" class="img-white-bg">
             </div>
@@ -100,7 +101,7 @@
                     <li><b>Noise Stunts Plant Life:</b> Studies by Zaffaroni-Caorsi et al. (2026) and Phillips et al. (2021) show that constant man-made noise, such as traffic and industrial machines, delays seed germination, reduces photosynthetic efficiency, and disrupts plant ecosystems over the long term.</li>
                     <li><b>Music Helps Plants Thrive:</b> In contrast, Ye et al. (2023) and Kumari et al. (2025) found that harmonious sound waves and melodic music stimulate cell metabolism, activate key signal pathways (Ca²⁺ and glutamate), and increase plant growth and protein content.</li>
                 </ul>
-                <p class="section-description"><b class="desc-title">The Design Pivot: Turning the Question Around</b>Studies show that music benefits plants, but few have looked at the reverse. Can watching plants react to our favorite songs comfort us in return?</p>
+                <div class="section-description"><h3 class="desc-title">The Design Pivot: Turning the Question Around</h3>Studies show that music benefits plants, but few have looked at the reverse. Can watching plants react to our favorite songs comfort us in return?</div>
                 <p class="section-description">My hypothesis was that watching nature move to music we love would create a direct, positive emotional response. To test it, I built Louder Healing in TouchDesigner, where flowers react to music in real time.</p>
             </div>
         </div>
@@ -127,10 +128,10 @@
             <div class="cg-col text-wide wider col-8">
                 <h3 class="text-group-title">Software &amp; Generative Pipeline</h3>
                 <div class="text-columns">
-                    <p class="section-description"><b class="desc-title">Real-Time Audio Analysis (CHOP)</b>To make the motion responsive, the system captures room sound and music playback through the built-in microphone. The audio runs through Audio Device, Math, Analyze, and Lag CHOPs, which extract volume, tempo, and beat hits and smooth the data to avoid sudden spikes.</p>
-                    <p class="section-description"><b class="desc-title">Procedural Flora &amp; Botanical Modeling (POP)</b>Flower shapes and organic geometry are generated procedurally with TouchDesigner's POP network (Pattern, Skin, Twist, Circle, Copy, and Normal). Because they are procedural, the petals and stems bend organically with the incoming sound data.</p>
-                    <p class="section-description"><b class="desc-title">Grass Dynamics &amp; Field Distribution (CHOP + POP X)</b>Grass motion uses a hybrid system: CHOP channels (Speed, Noise) drive the animation rate and sway speed. To scatter grass across the whole canvas, the setup uses POP X (Instancer, Randomize, Texture Falloff, and Remap Falloff), which gives dense instancing with varied directions without dropping the frame rate.</p>
-                    <p class="section-description"><b class="desc-title">Post-Processing &amp; Final Look (TOP)</b>The final image runs through a real-time TOP pipeline (Render, Bloom, Luma Blur, and OpenColorIO color calibration). It adds depth, a soft glow and accurate color to the raw geometry.</p>
+                    <div class="section-description"><h3 class="desc-title">Real-Time Audio Analysis (CHOP)</h3>To make the motion responsive, the system captures room sound and music playback through the built-in microphone. The audio runs through Audio Device, Math, Analyze, and Lag CHOPs, which extract volume, tempo, and beat hits and smooth the data so the motion avoids sudden spikes.</div>
+                    <div class="section-description"><h3 class="desc-title">Procedural Flora &amp; Botanical Modeling (POP)</h3>Flower shapes and organic geometry are generated procedurally with TouchDesigner's POP network (Pattern, Skin, Twist, Circle, Copy, and Normal). Because they are procedural, the petals and stems bend organically with the incoming sound data rather than a fixed animation.</div>
+                    <div class="section-description"><h3 class="desc-title">Grass Dynamics &amp; Field Distribution (CHOP + POP X)</h3>Grass motion uses a hybrid system: CHOP channels (Speed, Noise) drive the animation rate and sway. To fill the whole canvas, POP X (Instancer, Randomize, Texture Falloff, and Remap Falloff) scatters dense grass in varied directions without dropping the frame rate.</div>
+                    <div class="section-description"><h3 class="desc-title">Post-Processing &amp; Final Look (TOP)</h3>A real-time TOP pipeline of Render, Bloom, Luma Blur and OpenColorIO color calibration finishes every frame before it reaches the projector. Luma Blur adds depth, Bloom a soft glow and OpenColorIO accurate color, turning the raw geometry into the look projected on the wall.</div>
                 </div>
                 <h3 class="text-group-title">Hardware &amp; Physical Setup</h3>
                 <p class="section-description">A 16-inch MacBook Pro (M5 Max) runs the rendering and the audio analysis, and its built-in microphones pick up the sound. A JBL SoundBar 2.0 MK2 plays the music, and a Samsung The Freestyle (2nd Gen) projects the plants onto the wall.</p>
@@ -234,7 +235,7 @@
                 <h3 class="text-group-title large mb-20">Objectives &amp; Methodology</h3>
                 <div class="text-columns text-inset">
                     <div>
-                        <p class="section-description desc-head"><b class="desc-title large">Evaluation Focus Areas</b></p>
+                        <div class="section-description desc-head"><h3 class="desc-title large">Evaluation Focus Areas</h3></div>
                         <ol class="section-description">
                             <li><b>Emotional Response and Positive Engagement</b><br>Whether participants feel positive emotions while using the installation. I observed facial expressions and tone of voice in real time, then followed up with targeted interview questions.</li>
                             <li><b>Key Drivers of Positive Experience</b><br>Which visual and sound elements participants enjoy most, and what triggers those positive reactions, based on feedback after the session.</li>
@@ -243,8 +244,8 @@
                         </ol>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Observation Methods &amp; Protocol</b>With each participant's explicit consent, I video-recorded their reactions and interactions during the session. Right after the session, I ran a short debrief interview and recorded the audio, also with consent. The recordings were used only for analysis, so they are not shown here.</p>
-                        <p class="section-description desc-head"><b class="desc-title">Interview Questions</b></p>
+                        <div class="section-description"><h3 class="desc-title large">Observation Methods &amp; Protocol</h3>With each participant's explicit consent, I video-recorded their reactions and interactions during the session. Right after the session, I ran a short debrief interview and recorded the audio, also with consent. The recordings were used only for analysis, so they are not shown here.</div>
+                        <div class="section-description desc-head"><h3 class="desc-title">Interview Questions</h3></div>
                         <ol class="section-description">
                             <li>Could you describe in detail what emotions you felt while experiencing this artwork?</li>
                             <li>What specific elements or aspects of the artwork did you like the most?</li>
@@ -262,11 +263,11 @@
                 <p class="session-label hero-width">User Session 01</p>
                 <div class="text-columns hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P1</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large">Observation</b>The participant responded with enthusiasm and an analytical eye. She kept an attentive but relaxed posture and a bright expression, and connected strongly with the organic visuals. She said the lifelike plant motion felt emotionally meaningful, especially for someone living in a dense city.</p>
+                        <div class="section-description"><h3 class="desc-title large">Participant: <span class="fw-400">P1</span></h3></div>
+                        <div class="section-description align-observation"><h3 class="desc-title large">Observation</h3>The participant responded with enthusiasm and an analytical eye. She kept an attentive but relaxed posture and a bright expression throughout the session, and connected strongly with the organic visuals. She said the lifelike plant motion felt emotionally meaningful, especially for anyone living in a dense, busy city.</div>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Key Insights &amp; Feedback</b>Her response supported the project's core emotional goal: nature-themed generative visuals can give city dwellers a comforting mental escape. She praised the color palette and gave a detailed sound-to-visual critique. Separating high-frequency percussion from melodic elements in the audio analysis would allow micro-choreographies that are more nuanced and distinct. This gave me a concrete direction for refining the audio analysis in the CHOP network.</p>
+                        <div class="section-description"><h3 class="desc-title large">Key Insights &amp; Feedback</h3>Her response supported the project's core emotional goal: nature-themed generative visuals can give city dwellers a comforting mental escape. She praised the color palette and gave a detailed sound-to-visual critique. If the audio analysis split high-frequency percussion from melodic elements, each could drive its own, more nuanced micro-choreography. This gave me a concrete next step for the audio analysis in the CHOP network.</div>
                     </div>
                 </div>
             </div>
@@ -277,11 +278,11 @@
                 <p class="session-label hero-width">User Session 02</p>
                 <div class="text-columns hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P2</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large">Observation</b>The participant reacted with energy and joy. When the heavy bassline kicked in, her eyes widened and she pointed at the screen, noticing right away that the flowers changed with it. Her focused attention and bright expression suggested that tight sync between beats and digital plants catches attention fast.</p>
+                        <div class="section-description"><h3 class="desc-title large">Participant: <span class="fw-400">P2</span></h3></div>
+                        <div class="section-description align-observation"><h3 class="desc-title large">Observation</h3>The participant reacted with energy and joy. When the heavy bassline kicked in, her eyes widened and she pointed at the screen, noticing right away that the flowers changed with it. Her focused attention and bright expression suggested that a tight sync between the beats and the digital plants catches people's attention fast.</div>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Key Insights &amp; Feedback</b>The session brought spontaneous laughter and close attention. She said she was completely lost in the visuals and could not take her eyes off the elements moving to the bass. This showed that the TouchDesigner network mapped audio to visuals precisely enough for people to link specific sounds to specific changes. Her response supported the core idea: watching plants move to music you enjoy can lift your mood right away.</p>
+                        <div class="section-description"><h3 class="desc-title large">Key Insights &amp; Feedback</h3>The session brought out spontaneous laughter and close attention. She said she was completely lost in the visuals and could not take her eyes off the elements moving to the bass. This showed that the TouchDesigner network mapped audio to visuals precisely enough for people to link specific sounds to specific changes. Her response supported the core idea: watching plants move to music you enjoy can lift your mood right away.</div>
                     </div>
                 </div>
             </div>
@@ -292,11 +293,11 @@
                 <p class="session-label hero-width">User Session 03</p>
                 <div class="text-columns hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P3</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large">Observation</b>The participant said right away that she loved the project. She especially liked the depth-of-field rendering and the balance between sharp foreground elements and soft backgrounds. Her open, engaged body language showed that the visual quality kept her interested and made the experience uplifting.</p>
+                        <div class="section-description"><h3 class="desc-title large">Participant: <span class="fw-400">P3</span></h3></div>
+                        <div class="section-description align-observation"><h3 class="desc-title large">Observation</h3>Right away, the participant said she loved the project. She especially liked the depth-of-field rendering and the balance between sharp foreground elements and soft backgrounds. Her open, engaged body language showed that the visual quality kept her interested and made the experience feel uplifting.</div>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Key Insights &amp; Feedback</b>Her feedback supported the depth-of-field effect: cinematic camera rendering added real depth to the experience. She also gave a sharp critique of the animation flow. The procedural movement felt slightly <b>"jerky"</b> during sudden tempo shifts. Her suggestion to smooth these moments gave me a clear next step: refining the CHOP interpolation and damping filters between beat changes for smoother, more organic transitions.</p>
+                        <div class="section-description"><h3 class="desc-title large">Key Insights &amp; Feedback</h3>Her feedback supported the depth-of-field effect: the cinematic camera rendering added real depth to the experience. She also gave a sharp critique of the animation flow. The procedural movement felt slightly <b>"jerky"</b> during sudden tempo shifts. Her suggestion to smooth these moments gave me a clear next step: refining the CHOP interpolation and damping between beat changes so the transitions feel smooth and organic.</div>
                     </div>
                 </div>
             </div>
@@ -307,11 +308,11 @@
                 <p class="session-label hero-width">User Session 04</p>
                 <div class="text-columns hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P4</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large">Observation</b>The participant was fascinated by the visual style. She chose a Pink Floyd track and connected its psychedelic mood with the movement of the digital flowers. She kept nodding along and asked technical questions about the rendering pipeline, showing both aesthetic engagement and curiosity about the technology behind it.</p>
+                        <div class="section-description"><h3 class="desc-title large">Participant: <span class="fw-400">P4</span></h3></div>
+                        <div class="section-description align-observation"><h3 class="desc-title large">Observation</h3>The participant was fascinated by the visual style. She chose a Pink Floyd track and linked its psychedelic mood to the flowers' movement. She kept nodding along and asked technical questions about the rendering pipeline, curious about the technology as well as the look.</div>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Key Insights &amp; Feedback</b>The session suggested that when the visual textures match a participant's favorite music genre, the emotional effect gets stronger. She also gave useful feedback on the idle state. With no audio, the motion felt slightly too rigid and <b>"harsh."</b> This pointed to a key refinement: softening the default parameters during silence so the scene keeps a calm, organic breathing quality.</p>
+                        <div class="section-description"><h3 class="desc-title large">Key Insights &amp; Feedback</h3>The session suggested that when the visual textures match a participant's favorite music genre, the emotional effect gets stronger. She also gave useful feedback on the idle state. With no audio, the motion felt slightly too rigid and <b>"harsh."</b> This pointed to a key refinement: softening the default parameters during silence so the scene still keeps a calm, organic breathing quality.</div>
                     </div>
                 </div>
             </div>
@@ -322,11 +323,11 @@
                 <p class="session-label hero-width">User Session 05</p>
                 <div class="text-columns hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">Participant: <span class="fw-400">P5</span></b></p>
-                        <p class="section-description align-observation"><b class="desc-title large">Observation</b>The participant sat still with a steady gaze, watching the visuals respond to his chosen music. His relaxed posture showed that even on a small screen, without the projector, the experience made him calm, positive and fully absorbed.</p>
+                        <div class="section-description"><h3 class="desc-title large">Participant: <span class="fw-400">P5</span></h3></div>
+                        <div class="section-description align-observation"><h3 class="desc-title large">Observation</h3>The participant sat still with a steady gaze, quietly watching the visuals respond to the music he had chosen. His relaxed posture showed that even on a laptop screen, without the projector, the experience made him feel calm, positive and fully absorbed in the moment.</div>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Key Insights &amp; Feedback</b>He described the experience as <b>"quite hypnotic"</b> and said it made him want to keep watching. It suggested the effect does not depend on a large projection. He also gave an important critique. Despite the high visual quality, the patterns started to feel repetitive and slightly too fast over time. Longer sessions need more rhythmic variety and more varied layouts.</p>
+                        <div class="section-description"><h3 class="desc-title large">Key Insights &amp; Feedback</h3>He described the experience as <b>"quite hypnotic"</b> and said it made him want to keep watching. It suggested the effect does not depend on a large projection. He also gave an important critique. Despite the high visual quality, the patterns started to feel repetitive and slightly too fast over time. Longer viewing sessions need more rhythmic variety and more varied flower layouts.</div>
                     </div>
                 </div>
             </div>
@@ -337,8 +338,8 @@
                 <h3 class="text-group-title large mb-32">Post-Testing Reflections &amp; Final Refinements</h3>
                 <div class="text-columns align-ends hero-width">
                     <div>
-                        <p class="section-description"><b class="desc-title large">What Worked Well</b>The real-time audio-reactive visuals worked well at creating positive emotional responses. Participants described the organic flower motion as "hypnotic" and responded strongly to the rendering quality, especially the contrast created by the variable depth of field. Their reactions suggest that a music-driven digital garden can offer an engaging, comforting escape for people living in dense cities.</p>
-                        <p class="section-description"><b class="desc-title large">Areas for Refinement</b>Testing showed several motion and visual areas that needed more careful tuning:</p>
+                        <div class="section-description"><h3 class="desc-title large">What Worked Well</h3>The real-time audio-reactive visuals worked well at creating positive emotional responses. Participants described the organic flower motion as "hypnotic" and responded strongly to the rendering quality, especially the contrast created by the variable depth of field. Their reactions suggest that a music-driven digital garden can offer an engaging, comforting escape for people living in dense cities.</div>
+                        <div class="section-description"><h3 class="desc-title large">Areas for Refinement</h3>Testing showed several motion and visual areas that needed more careful tuning:</div>
                         <ul class="section-description">
                             <li><b>Motion Continuity:</b> Sudden tempo shifts made the animation transitions feel slightly jerky instead of smooth and continuous.</li>
                             <li><b>Ambient Behavior:</b> During silent moments, the default idle motion felt too rigid and harsh.</li>
@@ -347,13 +348,13 @@
                         </ul>
                     </div>
                     <div>
-                        <p class="section-description"><b class="desc-title large">Iterations Implemented in the Final Build</b>To fix these issues and finish the installation, I made three core technical changes in TouchDesigner:</p>
+                        <div class="section-description"><h3 class="desc-title large">Iterations Implemented in the Final Build</h3>To fix these issues and finish the installation, I made three core technical changes in TouchDesigner:</div>
                         <ol class="section-description">
                             <li><b>Interpolation Smoothing:</b> Recalibrated the Lag and Math CHOP parameters across tempo shifts, which removed sudden jumps and made the motion continuous and fluid.</li>
                             <li><b>Procedural Variety &amp; Softened Idle State:</b> Expanded the procedural layout logic to create more plant variety over time, and added gentler easing curves for a calm, subtle breathing motion during silence.</li>
                             <li><b>Multi-Band Audio Separation:</b> Rebuilt the audio analysis pipeline to separate high-frequency percussion from melodic channels, so drum hits now drive their own micro-interactions.</li>
                         </ol>
-                        <p class="section-description"><b class="desc-title large">Core Takeaways on the Research Question</b>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience. So the final build added smooth beat interpolation and better audio separation to keep sudden changes from breaking the calm mood.</p>
+                        <div class="section-description"><h3 class="desc-title large">Core Takeaways on the Research Question</h3>Five informal sessions suggest the idea works: music-reactive flowers quickly lifted people's mood and held their attention. The feedback also showed that emotional immersion depends heavily on interaction quality. Sudden movements, rigid idle states, and visual repetition all broke the experience. So the final build added smooth beat interpolation and better audio separation to keep sudden changes from breaking the calm mood.</div>
                     </div>
                 </div>
             </div>
@@ -367,8 +368,8 @@
         </section>
     </aside>
 
-    <script src="../data.js?v=296ae8d0"></script>
-    <script src="../script.js?v=fcee68f8"></script>
+    <script src="../data.js?v=3dbf2ed4"></script>
+    <script src="../script.js?v=4d7d5aae"></script>
 </body>
 
 </html>
