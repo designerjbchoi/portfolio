@@ -80,9 +80,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nav = document.querySelector('.main-nav');
     if (nav) {
+        // any CSS color (rgb, color(srgb ...), oklch ...) read back as 0-255 RGB by painting one pixel.
+        // A color-mix background comes back as color(srgb 0-1 ...), which a plain number match would misread as dark
+        const swatch = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
         const dark = color => {
-            const [r, g, b, a = 1] = (color.match(/[\d.]+/g) || []).map(Number);
-            return a > 0.5 && 0.2126 * r + 0.7152 * g + 0.0722 * b < 180;
+            swatch.clearRect(0, 0, 1, 1);
+            swatch.fillStyle = '#0000'; // a color the canvas cannot read then stays clear, not the last color painted
+            swatch.fillStyle = color;
+            swatch.fillRect(0, 0, 1, 1);
+            const [r, g, b, a] = swatch.getImageData(0, 0, 1, 1).data;
+            return a > 127 && 0.2126 * r + 0.7152 * g + 0.0722 * b < 180;
         };
         const busy = () => {
             const box = nav.getBoundingClientRect();
@@ -141,15 +148,16 @@ document.addEventListener('DOMContentLoaded', () => {
         lazyVideos.forEach(loadVideo);
     }
 
-    // the step-by-step phone clips play only while the whole phone is on screen, pause once part of it scrolls away,
-    // and start again from the beginning after they have left the screen. A phone taller than the window counts as whole
+    // the step-by-step phone clips play while at least SHOWN of the phone is on screen, pause once less is,
+    // and start again from the beginning after they have left the screen. A phone taller than the window counts as shown
     // once it fills the window
+    const SHOWN = 0.7;
     const phoneClips = reduceMotion ? [] : document.querySelectorAll('.phone-grid video');
     if ('IntersectionObserver' in window) {
         const steps = Array.from({ length: 101 }, (_, i) => i / 100);
         const watcher = new IntersectionObserver(entries => entries.forEach(({ target: clip, intersectionRatio, boundingClientRect, rootBounds }) => {
-            const whole = intersectionRatio >= Math.min(1, rootBounds.height / boundingClientRect.height) - 0.01;
-            if (whole) {
+            const shown = intersectionRatio >= Math.min(SHOWN, rootBounds.height / boundingClientRect.height) - 0.01;
+            if (shown) {
                 if (clip.dataset.src) loadVideo(clip);   // reached the clip before the lazy loader did
                 if (!clip.controls) clip.play().catch(() => {});   // a clip the reader stopped stays stopped
             } else {
@@ -200,17 +208,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Line breaks. Each block's original content is kept, so the breaks can be worked out again for a new column width
     const originals = new Map();
     const measure = document.createElement('canvas').getContext('2d');
-    const textBlocks = '.intro-text, .how-might-we-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption, .pc td';
+    const textBlocks = '.intro-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption, .pc td';
     // the home intro is fitted to its own lines afterwards, so it keeps the simple joins instead of chosen line breaks.
     // (A table cell whose column moves once its breaks are written fails the check in glueAll and gets the simple joins too.)
     const joinsOnly = '.intro-text';
-    // sub-heads and chart titles are short, so even lines read best: "Evidence from more / than one source", not one word alone
-    const titles = '.desc-title, .pc-title';
-    // Every line but the last is filled as far as the rules allow. Words are never pulled down from a line to make the last line
-    // longer: a last line that comes out too short is fixed in the text (add a needed detail, or reword), not with a gap above it.
-    // A last line aims for 35% of the width, and 30% is still accepted. In code, the share is used once:
-    // a single last word at least 30% of the width may stand alone
+    // sub-heads, chart titles and labels, the research question and the big statements are short, so even lines read best:
+    // "Evidence from more / than one source", not one word alone (style.css balances them)
+    const titles = '.desc-title, .pc-title, .pc-label, .ia-name, .pc-question, .how-might-we-text';
+    // Every line is filled first: a word that fits stays on its line. A sentence rule may move a word down only when the line it
+    // leaves still reads as full: the empty space at its end stays within DROP of the line. When keeping the rule would leave a
+    // bigger gap, the line stays full and the rule gives way. A last line that comes out too short is fixed in the text (add a needed
+    // detail, or reword), never with a gap above it. A last line aims for 35% of the width, and 30% is still accepted.
+    // In code, that share is used once: a single last word at least 30% of the width may stand alone
     const LAST_LINE = { fill: 0.30 };
+    const DROP = 0.08;
     const isSpace = char => /[ \t\n\r\f]/.test(char || '');
     const unglue = () => {
         originals.forEach((kids, block) => {
@@ -253,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // (the block's final sentence has nothing after it, so its last two words are enough, and a last word that fills 30% of the line or
     // more may stand alone, because a long word reads as a full line, not a stub), and a new sentence never leaves its first word
     // alone at the end of a line. Returns the spaces that should not break, and the hyphens inside the phrases they hold.
-    // With `simple`, these spaces become hard joins, so each phrase is kept short enough to fit the column
+    // With `simple`, these spaces become hard joins, so each phrase is kept short (see fits)
     const sentenceJoins = (block, { nodes, map, text }, simple) => {
         const ends = [...text.matchAll(/[.?!:]["')\]]*(?=\s|$)/g)].map(m => m.index);
         const last = text.search(/\S\s*$/);
@@ -261,7 +272,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const blank = nodes.map(node => !/\S/.test(node.data));
         const glue = new Set();
         const keep = new Set();
-        // a joined phrase stays under 34 characters and narrower than this block, so it never runs past a narrow column
+        // a joined phrase stays under 34 characters. In the simple joins, the words it would carry down to the next line (all but
+        // its last word) also stay within DROP of the line, so a hard join never leaves a big gap either
         const longest = 34;
         const width = block.getBoundingClientRect().width;
         const style = getComputedStyle(block);
@@ -269,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         measure.font = style.font || `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const upper = style.textTransform === 'uppercase';
         const phraseWidth = phrase => measure.measureText(upper ? phrase.toUpperCase() : phrase).width + spacing * phrase.length;
-        const fits = phrase => !simple || phraseWidth(phrase) <= width - 2;
+        const fits = phrase => !simple || phraseWidth(phrase.replace(/\s*\S+\s*$/, '')) <= DROP * width;
         const wordStart = space => {
             let j = space - 1;
             while (j >= 0 && !/\s/.test(text[j])) j--;
@@ -309,8 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const phrase = text.slice(start, space + 1 + next);
             if (!/\s/.test(text[space + 1]) && (!simple || (phrase.length <= longest && fits(phrase)))) glue.add(space);
         });
-        // a citation such as (Thomas, Binder and Matthes, 2026) reads as one unit, however long, so it is not split across lines
-        // either. The simple joins skip only a citation wider than the column
+        // a citation such as (Thomas, Binder and Matthes, 2026) is kept on one line too, when moving it down leaves only a small gap
         for (const m of text.matchAll(/\([^()]*\d{4}[a-z]?\)/g)) {
             if (simple && !fits(m[0])) continue;
             for (let i = m.index; i < m.index + m[0].length; i++) if (isSpace(text[i])) glue.add(i);
@@ -327,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const chars = nodes.map(node => node.data.split(''));
         glue.forEach(i => {
             const [n, k] = map[i];
-            chars[n][k] = ' ';
+            chars[n][k] = '\u00a0';
         });
         nodes.forEach((node, n) => {
             const data = chars[n].join('');
@@ -366,8 +377,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Chosen line breaks. Each line is filled as far as it goes, and ends early only where a break would split a sentence rule
-    // (see sentenceJoins): then it breaks at the last free space on that line instead. A line where no free space fits keeps the
-    // fullest break. A small joining word (and, the, of...) may end a line, so a word that fits never leaves a gap
+    // (see sentenceJoins) and the line still reads as full without the words that move down (DROP): then it breaks at the last
+    // free space on that line instead. Otherwise the line keeps the fullest break
     const composeLines = (block, info, avoid) => {
         const { nodes, map, hard, text } = info;
         const style = getComputedStyle(block);
@@ -419,11 +430,12 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let i = a; i < b;) {
                 const room = i === 0 ? firstRoom : width;
                 let j = i + 1; // the first word that no longer fits on the line that starts at word i
-                while (j < b && x[j] + tokens[j].width - x[i] <= room - 1) j++;
+                while (j < b && x[j] + tokens[j].width - x[i] <= room + 0.01) j++;
                 if (j === b) break;
+                // the latest free break that leaves no more than DROP of the line empty, or else the full line
                 let k = j;
                 while (k > i + 1 && tokens[k].held) k--;
-                if (tokens[k].held) k = j;
+                if (tokens[k].held || room - (x[k - 1] + tokens[k - 1].width - x[i]) > DROP * room) k = j;
                 breaks.add(k);
                 i = k;
             }
@@ -464,28 +476,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // a chart's subtitle of exactly two sentences that does not fit on one line, while each sentence does, starts its second
-    // sentence on a new line, so it reads as two whole lines instead of the second sentence wrapping in the middle. The <br>
-    // goes when the block is reset (unglue puts the original nodes back), so a wider window can join the two again
-    const sentenceLines = '.pc-sub';
-    const splitSentences = block => {
-        const range = document.createRange();
-        range.selectNodeContents(block);
-        if (new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size < 2) return;
-        const kids = [...block.childNodes];
-        if (kids.length !== 1 || kids[0].nodeType !== Node.TEXT_NODE) return;
-        const ends = [...kids[0].data.matchAll(/[.?!]["')\]]*\s+(?=\S)/g)];
-        if (ends.length !== 1) return;
-        const cut = ends[0].index + ends[0][0].length;
-        const style = getComputedStyle(block);
-        measure.font = style.font;
-        const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-        if ([kids[0].data.slice(0, cut).trim(), kids[0].data.slice(cut).trim()].some(part => measure.measureText(part).width > room)) return;
-        const rest = kids[0].splitText(cut);
-        kids[0].data = kids[0].data.trimEnd();
-        block.insertBefore(document.createElement('br'), rest);
-    };
-
     // all blocks are read first and written after, so the page is laid out once, not once per block
     const glueAll = () => {
         const jobs = [...document.querySelectorAll(textBlocks)].flatMap(block => {
@@ -493,7 +483,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // a cell or list that holds its own text blocks (a label and a note in a table cell) leaves the breaks to them, so two jobs never rewrite the same words
             if (block.querySelector(textBlocks) || block.matches(titles)) return [];
             if (!originals.has(block)) originals.set(block, [...block.childNodes].map(kid => kid.cloneNode(true)));
-            if (block.matches(sentenceLines)) splitSentences(block);
             const info = readText(block);
             const plan = !block.matches(joinsOnly) && composeLines(block, info, sentenceJoins(block, info, false).glue);
             return [{ block, info, plan, joins: plan ? null : sentenceJoins(block, info, true) }];
@@ -507,6 +496,16 @@ document.addEventListener('DOMContentLoaded', () => {
             writeJoins(info, sentenceJoins(block, info, true));
         });
     };
+    // the written line breaks are for the screen only, so text copied from inside one block gets its spaces back
+    document.addEventListener('copy', event => {
+        const selection = document.getSelection();
+        if (!selection.rangeCount || selection.isCollapsed) return;
+        const shared = selection.getRangeAt(0).commonAncestorContainer;
+        const block = (shared.nodeType === Node.ELEMENT_NODE ? shared : shared.parentElement).closest('.composed, .intro-text');
+        if (!block) return;
+        event.clipboardData.setData('text/plain', selection.toString().replace(/\s*\n\s*/g, ' '));
+        event.preventDefault();
+    });
     // the air between table columns grows with the length of their lines: 24px up to about 250px of text, then 4px a step (max 40),
     // read from the text columns only (a number column or a short .fit column hugs its item). Set before the line breaks are chosen
     const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
@@ -658,14 +657,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // the words, and for each space between two words, whether the sentence rules joined it with a no-break space.
             // The text is read only after the joins are redone, because the lines written below have no spaces between them
             if (!intro.querySelector('.intro-line')) introText = intro.textContent.trim();
-            const parts = introText.split(/([  ]+)/);
+            const parts = introText.split(/([ \u00a0]+)/);
             const words = parts.filter((_, i) => i % 2 === 0);
-            const joined = parts.filter((_, i) => i % 2 === 1).map(space => space.includes(' '));
+            const joined = parts.filter((_, i) => i % 2 === 1).map(space => space.includes('\u00a0'));
             const textWidth = text => measure.measureText(text).width;
             // The breaks that leave the least empty room, worked out from the end. Room is squared, so one loose line costs more than
             // two slightly loose ones. Breaking a sentence join costs as much as a line 14% short, so it only happens when it evens out
             // the lines a lot. A join after a sentence's first word never breaks, so a sentence never starts with one word at a line end.
-            // The last line keeps at least 35% of the width, like every other text block
+            // The last line keeps at least 35% of the width, the share every other text block aims for
             const JOIN_COST = 0.02;
             const opensSentence = i => i === 0 || /[.?!:]["')\]]*$/.test(words[i - 1]);
             const best = [];

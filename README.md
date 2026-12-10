@@ -8,7 +8,7 @@ The portfolio site of Junbae(JB) Choi, a designer in London who shapes digital p
 
 ## What is here
 
-- Case studies in product design, UX/UI, brand and visual design. Healthfirst, Safey and Snow Joe are a good place to start.
+- Case studies in product design, UX/UI, brand and visual design. [Palet](https://designerjbchoi.github.io/portfolio/projects_html/palet.html), [Healthfirst](https://designerjbchoi.github.io/portfolio/projects_html/healthfirst.html), [Safey](https://designerjbchoi.github.io/portfolio/projects_html/safey.html) and [Snow Joe](https://designerjbchoi.github.io/portfolio/projects_html/snow_joe.html) are a good place to start.
 - Plain HTML, CSS and JavaScript with no framework, hosted on GitHub Pages.
 
 ## Rights

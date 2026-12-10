@@ -47,7 +47,6 @@
            titles' left edge mirrored, two even steps, and the body text. The two steps split the space between the title
            width and the text width in thirds, on a 4px grid. On a 1440 laptop: 1440, 1304, 1108, 916 and 720 */
         --view: 100vw;
-        --size-full: 100vw;
         /* the full screen view of a chart or picture: a warm near-white over the page, and the ink of its close button */
         --zoom-wash: rgba(255, 252, 247, 0.97);
         --zoom-ink: #3b3222;
@@ -116,8 +115,7 @@
 
     /* near-white Palet washes, held in place so they stay even while scrolling (works on iPhone too) */
     body.page-palet {
-        /* Palet's brand cream (the app's text color). Lifted halfway to white, then 30% of it warms the page's
-           near-white: a little more cream than before, and lighter */
+        /* Palet's brand cream (the app's text color). Lifted halfway to white, then 30% of it warms the page's near-white */
         --cream: #fef9db;
         /* the teal of names in charts (--label), also the page's focus ring */
         --teal: #1b5e6e;
@@ -656,6 +654,7 @@
         margin: 0;
         padding: 0;
         list-style: none;
+        counter-reset: entry;
     }
 
     .page-toc li {
@@ -670,10 +669,6 @@
        The number keeps its own column, so a long name wraps under its first letter */
     main:has(.page-toc) {
         counter-reset: part;
-    }
-
-    .page-toc ol {
-        counter-reset: entry;
     }
 
     .page-toc li::before {
@@ -951,9 +946,15 @@
 
     /* a sub-head inside a text block is an h3, so screen readers can move between sub-topics. It keeps the text's own
        size, one weight step up like a bold word */
-    /* sub-heads and chart titles break into even lines (script.js leaves them out of its own line breaks) */
+    /* headings, sub-heads, chart titles and labels, the research question and the big statements are short, so they break
+       into lines of about the same length (script.js leaves them out of its own line breaks) */
+    .section-title,
     .desc-title,
-    .pc-title {
+    .pc-title,
+    .pc-label,
+    .ia-name,
+    .pc-question,
+    .how-might-we-text {
         text-wrap: balance;
     }
 
@@ -1012,8 +1013,9 @@
         padding-left: 24px;
     }
 
+    /* one-line items sit 42px apart, bullet to bullet: the 27px line plus 15px */
     :is(ul, ol).section-description li + li {
-        margin-top: 12px;
+        margin-top: 15px;
     }
 
     .text-group-title {
@@ -1661,6 +1663,8 @@
         /* the line of small caps (eyebrows and table heads), on a whole pixel */
         --t-small-line: 16px;
         --t-body: 13px;
+        /* the line of all 13px chart text: body, notes under pictures, quotes, samples, lists and code */
+        --body-line: 1.6;
         --t-label: 16px;
         --label-line: 22px;
         --t-cap: 18px;
@@ -1668,7 +1672,7 @@
         --t-title: 26px;
         --t-big: 32px;
         font-size: var(--t-body);
-        line-height: 1.5;
+        line-height: var(--body-line);
         color: var(--ink1);
         background: var(--fill, #f6f5ff);
         border-radius: 24px;
@@ -1749,7 +1753,7 @@
         font-size: var(--t-title);
         /* the sentence reads as a statement, not a title, so its lines and letters get a little more air */
         line-height: 36px;
-        letter-spacing: 0.5px;
+        letter-spacing: var(--serif-track);
         color: var(--head);
     }
 
@@ -1795,12 +1799,14 @@
 
     :is(.pc-figs, .pc-screens, .pc-pair) :is(figcaption.pc-note, figcaption > .pc-note) {
         font-size: var(--t-body);
+        line-height: var(--body-line);
     }
 
-    /* the first line of a card, or of a numbered row in a table, is its title */
+    /* the first line of a card, or of a numbered row in a table, is its title. The number is one title line tall, so it
+       sits beside the first line, also when the title wraps */
     :is(.pc-card, .pc-table td) > .pc-label:first-child {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: var(--badge-gap);
     }
 
@@ -1811,6 +1817,13 @@
     /* the line under a numbered title starts where the title's words start, past the number and its gap, not under the number */
     .pc-label:has(> .pc-badge:first-child) ~ .pc-note {
         padding-left: calc(var(--badge) + var(--badge-gap));
+    }
+
+    /* a list under a card's short description is set apart from it by the same thin rule */
+    .pc-card > .pc-note + .pc-list {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
     }
 
     /* a footnote closes a card under a thin rule */
@@ -1840,7 +1853,7 @@
     .pc-sample > p:not(.pc-eyebrow) {
         font-family: var(--ui);
         font-size: var(--t-body);
-        line-height: 1.5;
+        line-height: var(--body-line);
         color: var(--ink1);
     }
 
@@ -1886,7 +1899,7 @@
         font-family: var(--voice);
         font-style: italic;
         font-size: var(--t-body);
-        line-height: 1.45;
+        line-height: var(--body-line);
         color: var(--ink3);
     }
 
@@ -1964,6 +1977,15 @@
         --badge-fill: color-mix(in srgb, oklch(from var(--c, var(--lav-d)) l calc(c * 0.8) h) 30%, #fff);
         background: var(--badge-fill);
         box-shadow: inset 0 0 0 1.5px var(--badge-ring);
+    }
+
+    /* numbered steps in a table take the three step colors in turn: coral, aqua, then the badge's own lavender */
+    :is(.pc-stage-table, .pc-match) tbody tr:nth-child(3n + 1) .pc-badge {
+        --c: var(--coral-d);
+    }
+
+    :is(.pc-stage-table, .pc-match) tbody tr:nth-child(3n + 2) .pc-badge {
+        --c: var(--aqua-d);
     }
 
     /* chart grids: --n is how many items a row holds, set in the page. A narrow layout sets --per-row instead, so a query
@@ -2064,6 +2086,7 @@
     /* an AI or code step names the user step it serves, in place of a number of its own */
     .pc-for {
         font-size: var(--t-small);
+        line-height: var(--t-small-line);
         font-weight: 600;
         color: var(--ink3);
     }
@@ -2463,6 +2486,14 @@
         margin-top: var(--topic-gap);
     }
 
+    /* right under a section title with no intro, the sub-head opens the section's first topic, so it keeps the title's
+       own 40px, like a picture there does */
+    /* (the same :is() list as above, so this rule always outranks it) */
+    div:has(> .section-title) + .cg-row:is(:has(> .cg-col > .section-description:first-child > .desc-title.large:first-child),
+               :has(> .cg-col > .text-columns:first-child > div:first-child > .section-description:first-child > .desc-title.large:first-child)) {
+        margin-top: 40px;
+    }
+
     /* body-width charts share the body text measure and sit on the page's center line */
     .cg-col.col-8 > figure.pc,
     .cg-col.col-8 > .project-links {
@@ -2616,7 +2647,7 @@
     .pc-list {
         display: grid;
         gap: 8px;
-        line-height: 1.5;
+        line-height: var(--body-line);
     }
 
     .pc-list > p {
@@ -2636,17 +2667,14 @@
     }
 
     .pc-table {
+        /* --cell-gap is the air between two columns, set by script.js from each table's text columns: 24px for short lines,
+           4px more for each step of longer lines, so long sentences side by side stay apart */
+        --cell-gap: 24px;
         width: 100%;
         border-collapse: collapse;
         background: var(--cell);
         border-radius: 16px;
         overflow: hidden;
-    }
-
-    /* --cell-gap is the air between two columns, set by script.js from each table's text columns: 24px for short lines,
-       4px more for each step of longer lines, so long sentences side by side stay apart */
-    .pc-table {
-        --cell-gap: 24px;
     }
 
     .pc-table th {
@@ -3156,6 +3184,7 @@
 
     .ia-tab-num {
         font-size: var(--t-small);
+        line-height: var(--t-small-line);
         font-weight: 600;
         color: var(--ink1);
     }
@@ -3172,6 +3201,9 @@
     }
 
     .ia-card {
+        /* a column, so the prototype line can sit at the foot of its card and the lines of a row share one height */
+        display: flex;
+        flex-direction: column;
         padding: 12px 14px 14px;
         border: 1.5px solid var(--ia-edge);
         border-radius: 14px;
@@ -3192,12 +3224,6 @@
         font-weight: 600;
         line-height: 1.35;
         color: var(--head);
-    }
-
-    /* the prototype line sits at the foot of its card, so the lines of a row share one height */
-    .ia-card {
-        display: flex;
-        flex-direction: column;
     }
 
     .ia-card > .ia-name + .pc-note {
@@ -3263,7 +3289,7 @@
         color: var(--caps);
     }
 
-    /* below a wide chart the five areas wrap two to a row and the tree lines go; on a phone they stack */
+    /* below a wide chart the five areas wrap two to a row and the tree lines go. On a phone they stack */
     @container (max-width: 759px) {
         .ia-tabs {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3316,6 +3342,12 @@
        The brand board keeps the light brand coral it was made on */
     .pc-brand-coral {
         --fill: #feede4;
+    }
+
+    /* the components board sits a step deeper and richer than a lilac chart (the same color is in its picture), so the
+       white parts on it stand out */
+    .pc-board.pc-lilac {
+        --fill: #ede9f6;
     }
 
     /* a group heading over phones (a before and after pair): Palet's own serif, New York, upright and
@@ -3415,6 +3447,7 @@
         text-align: center;
         vertical-align: top;
         cursor: pointer;
+        scroll-margin-top: 96px; /* a long screen that closes after reading far down brings the page back to just above its top */
     }
 
     .pc-tall-clip {
@@ -3483,11 +3516,6 @@
 
     .pc-tall:focus-visible {
         outline: none;
-    }
-
-    /* a long screen that closes after reading far down brings the page back to just above its top */
-    .pc-tall {
-        scroll-margin-top: 96px;
     }
 
     /* the clip hides an outline, so the long screen draws the same ring as a shadow */
@@ -3738,7 +3766,7 @@
         overflow-x: auto;
         font-family: ui-monospace, "SF Mono", Menlo, monospace;
         font-size: var(--t-body);
-        line-height: 1.6;
+        line-height: var(--body-line);
         color: var(--ink1);
         white-space: pre;
     }
@@ -3795,7 +3823,7 @@
 
     /* the matching table: the numbered step, its rule, then what it did on one persona's day, the count first in navy */
     .pc-match th:nth-child(1) {
-        width: 31%;
+        width: 28%;
     }
 
     .pc-match th:nth-child(2) {
@@ -3818,11 +3846,11 @@
     /* the problems table at body width: the problem with its severity and how many testers it hit under it, what I saw,
        then what changed */
     .pc-problem-table th:nth-child(1) {
-        width: 36%;
+        width: 29.3%;
     }
 
     .pc-problem-table th:nth-child(2) {
-        width: 33%;
+        width: 35.5%;
     }
 
     /* the severity pill and the count keep the panel's own font, not the serif of the problem name above them */
@@ -4115,7 +4143,7 @@
     }
 
     /* pictures side by side are sized as one group: the row takes the media width, and --tracks keeps each picture and
-       the space between them in the same proportion as on the 12 column grid. On a phone they stack as before */
+       the space between them in the same proportion as on the 12 column grid. On a phone they stack */
     @media (min-width: 769px) {
         .cg-row.cg-tracks {
             grid-template-columns: var(--tracks);
@@ -4155,10 +4183,6 @@
     .col-6 {
         --cols: 6;
         --start: 4;
-    }
-
-    .col-7 {
-        --cols: 7;
     }
 
     .col-8 {
