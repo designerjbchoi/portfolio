@@ -604,35 +604,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const intro = document.querySelector('.intro-text');
     if (intro) {
-        const lineWidths = () => {
-            const range = document.createRange();
-            range.selectNodeContents(intro);
-            const lines = new Map();
-            [...range.getClientRects()].forEach(rect => {
-                const key = Math.round(rect.top);
-                const line = lines.get(key) || [Infinity, -Infinity];
-                lines.set(key, [Math.min(line[0], rect.left), Math.max(line[1], rect.right)]);
-            });
-            return [...lines.values()].map(([left, right]) => right - left);
-        };
-        const fitIntro = () => {
-            intro.style.width = '';
-            const ch = parseFloat(getComputedStyle(intro).fontSize) * 0.6;
-            const most = Math.floor(intro.getBoundingClientRect().width / ch);
-            let best = { score: Infinity, size: most };
-            for (let size = most; size >= Math.floor(most * 0.75); size--) {
-                intro.style.width = `${size + 0.5}ch`;
-                const widths = lineWidths();
-                const widest = Math.max(...widths);
-                const gaps = widths.slice(0, -1).map(w => (widest - w) / ch);
-                const worst = Math.max(0, ...gaps);
-                const average = gaps.reduce((sum, gap) => sum + gap, 0) / Math.max(gaps.length, 1);
-                const tail = (widest - widths[widths.length - 1]) / ch;
-                const score = worst + average + tail / 2 + (most - size) / 2;
-                if (score < best.score) best = { score, size };
-            }
-            intro.style.width = `${best.size + 0.5}ch`;
-        };
         // On the home page the intro is one fixed block: 63.3 characters a line at its 13px size, which sets it in five full lines
         // (as wide as the Healthfirst thumbnail on a 1725px laptop). Where the page gives it less room, as on a phone, the font size
         // scales down with the room, so the block keeps the same lines and the same shape
@@ -698,11 +669,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return line;
             }));
         };
-        const fit = grid ? fillIntro : fitIntro;
-        fit();
-        document.fonts?.ready.then(fit);
+        fillIntro();
+        document.fonts?.ready.then(fillIntro);
         // a new width redoes the joins, which move the line breaks, so the intro is fitted once after that
-        window.addEventListener('reglue', fit);
+        window.addEventListener('reglue', fillIntro);
     }
 
     // YouTube videos return to their cover image when they end, instead of showing suggested videos
