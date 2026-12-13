@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const intro = document.querySelector('.intro-text');
     if (intro) {
-        // On the home page the intro is one fixed block: 63.3 characters a line at its 13px size, which sets it in five full lines
+        // On the home page the intro is one fixed block: 63.3 characters a line at its 13px size, which sets it in six full lines
         // (as wide as the Healthfirst thumbnail on a 1725px laptop). Where the page gives it less room, as on a phone, the font size
         // scales down with the room, so the block keeps the same lines and the same shape
         const INTRO_CHARS = 63.3;
