@@ -1201,7 +1201,12 @@
     /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
     /* a link to the GitHub docs sits its own --link-gap under the chart or text it follows, wider than the chart rhythm, so it
        reads as the close of the section and not as a caption. Its 14px line box keeps 6.5px of air above its capitals (measured in Chrome) */
+    /* the label and the links sit in two columns, so a wrapped line starts under the first link, never under the label */
     .doc-link {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        column-gap: 1ch;
         max-width: var(--measure);
         margin: calc(var(--link-gap) - 6.5px) auto 0;
         font-family: var(--mono);
@@ -1217,7 +1222,7 @@
     /* under a centered chart, table, image or video the link is centered too, so it lines up with what it follows.
        Under text it stays left aligned, like the text */
     :is(.pc, figure, img, table, .video-wrapper) + .doc-link {
-        text-align: center;
+        justify-content: center;
     }
 
     .doc-link a {
@@ -3779,6 +3784,14 @@
         color: var(--ink3);
     }
 
+    /* one line of code (script.js sets --indent from its leading spaces). A wrapped line goes on 4 characters further in */
+    .code-line {
+        display: block;
+        padding-left: calc((var(--indent, 0) + 4) * 1ch);
+        text-indent: -4ch;
+        text-wrap: pretty;
+    }
+
     /* on a phone the code wraps instead of scrolling sideways inside the chart */
     @container (max-width: 520px) {
         .pc-code {
@@ -4464,6 +4477,11 @@
     /* on a phone, a screen that stands alone shows one a row at full phone size, so the text inside it stays readable.
        Only before and after pairs stay side by side, because the two are meant to be compared */
     @media (max-width: 600px) {
+        /* on a phone the label takes its own line, so the links keep the full width */
+        .doc-link {
+            grid-template-columns: auto;
+        }
+
         body.page-palet {
             --page-screen: var(--screen-max);
         }

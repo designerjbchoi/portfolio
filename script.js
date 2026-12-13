@@ -602,6 +602,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 150);
     });
 
+    // Each line of a code card becomes its own block, with its leading spaces turned into --indent, so a line that wraps on a
+    // phone goes on four characters further in than where it started, as in a code editor, and never back at the left edge
+    document.querySelectorAll('.pc-code code').forEach(code => {
+        const lines = [[]];
+        for (const node of [...code.childNodes]) {
+            if (node.nodeType !== Node.TEXT_NODE) { lines.at(-1).push(node); continue; }
+            node.textContent.split('\n').forEach((part, i) => {
+                if (i) lines.push([]);
+                if (part) lines.at(-1).push(document.createTextNode(part));
+            });
+        }
+        code.replaceChildren(...lines.map(nodes => {
+            const line = document.createElement('span');
+            line.className = 'code-line';
+            line.append(...nodes);
+            const first = line.firstChild;
+            const spaces = first?.nodeType === Node.TEXT_NODE ? first.textContent.match(/^ */)[0].length : 0;
+            if (spaces) first.textContent = first.textContent.slice(spaces);
+            line.style.setProperty('--indent', spaces);
+            return line;
+        }));
+    });
+
     const intro = document.querySelector('.intro-text');
     if (intro) {
         // On the home page the intro is one fixed block: 63.3 characters a line at its 13px size, which sets it in six full lines
