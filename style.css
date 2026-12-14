@@ -494,6 +494,21 @@
         letter-spacing: 1px;
     }
 
+    /* the rights line at the foot of every page: small and quiet, one column wide */
+    .site-footer {
+        max-width: var(--measure);
+        margin: var(--link-gap) auto 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .site-footer p {
+        margin: 0;
+    }
+
     .more-projects-section {
         margin-top: 152px;
         margin-bottom: 100px;
