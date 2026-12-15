@@ -39,6 +39,8 @@
         --width-change: var(--topic-seen);
         /* the space the eye sees from a chart or text to the GitHub link under it */
         --link-gap: 84px;
+        --page-end: 40px; /* under the rights line, the last thing on every page */
+        --footer-gap: 180px; /* over it: the line sits low, near the foot of the page */
         /* the longest comfortable line: 80 characters of 15px body text. Body text and body-width charts share it */
         --measure: 720px;
         /* text set side by side in two or three columns: the 10-column width of a 1440 laptop, at most */
@@ -105,7 +107,7 @@
         background-color: #ffffff;
         color: #000000;
         font-family: var(--system);
-        padding: var(--page-top) var(--page-edge) 136px;
+        padding: var(--page-top) var(--page-edge) var(--page-end);
     }
 
     body:has(.header-left) {
@@ -494,12 +496,13 @@
         letter-spacing: 1px;
     }
 
-    /* the rights line at the foot of every page: small and quiet, one column wide */
+    /* the rights line at the foot of every page: small, light and quiet, one column wide */
     .site-footer {
         max-width: var(--measure);
-        margin: var(--link-gap) auto 0;
+        margin: var(--footer-gap) auto 0;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11px;
+        font-weight: 300;
         line-height: 1.5;
         text-align: center;
         text-wrap: balance;
@@ -1484,7 +1487,8 @@
         }
 
         body {
-            padding: var(--page-top) 12px 92px;
+            padding: var(--page-top) 12px var(--page-end);
+            --footer-gap: 136px;
         }
 
         .header {
