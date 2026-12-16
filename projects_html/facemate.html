@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceMate | Junbae(JB) Choi</title>
+    <meta name="description" content="FaceMate, a web app that compares two faces part by part and gives a playful similarity score, tested for fairness across seven groups and with no photo uploaded. Product design, UX/UI, brand and front-end by Junbae(JB) Choi.">
+    <meta name="author" content="Junbae(JB) Choi">
+    <link rel="icon" href="../favicon.png?v=c2f74653" type="image/png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=5d0d4ea3">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://designerjbchoi.github.io/portfolio/projects_html/facemate.html">
+    <link rel="canonical" href="https://designerjbchoi.github.io/portfolio/projects_html/facemate.html">
+    <meta property="og:title" content="FaceMate | Junbae(JB) Choi">
+    <meta property="og:description" content="FaceMate, a web app that compares two faces part by part and gives a playful similarity score, tested for fairness across seven groups and with no photo uploaded. Product design, UX/UI, brand and front-end by Junbae(JB) Choi.">
+    <meta property="og:image" content="https://designerjbchoi.github.io/portfolio/image/FaceMate/facemate-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FaceMate on a phone: two faces, a 79% score and the share card">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=8df65ce2">
+</head>
+
+<body class="page-facemate">
+    <header class="header">
+        <div class="header-left">
+            <h1 class="project-meta">
+                <span class="project-title-label">FaceMate</span>
+                <span class="project-sub-label">Product Design, UX/UI, Brand, Front-End</span>
+            </h1>
+        </div>
+        <div class="header-right">
+            <nav class="main-nav">
+                <a href="../index.html" class="nav-item">Home</a>
+                <a href="../resume/JB_Choi_Resume.pdf?v=7c040316" target="_blank" class="nav-item">Resume</a>
+                <a href="https://www.linkedin.com/in/jb-choi/" target="_blank" class="nav-item">LinkedIn</a>
+                <a href="mailto:designerjbchoi@gmail.com" class="nav-item">Email</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="project-detail">
+            <section class="project-hero size-large">
+                <div class="video-wrapper">
+                    <video class="video-iframe cg-embed" src="../image/FaceMate/facemate-film.mp4?v=e42290d5" poster="../image/FaceMate/facemate-film-poster.webp?v=17e52c6a" width="1920" height="1080" controls playsinline preload="none" aria-label="FaceMate product film"></video>
+                </div>
+                <p class="image-caption">Product film<span class="caption-note">(Real app screens with stock footage from Pexels and AI sample faces. Music: "Cute Lofi" by Kulakovka, from Pixabay)</span></p>
+            </section>
+        </div>
+
+        <div class="project-detail">
+            <section class="project-section">
+                <p class="how-might-we-text cg-statement">
+                    How alike are two faces? A playful answer that never uploads a photo.
+                </p>
+                <dl class="project-facts">
+                    <div><dt>Role</dt><dd>Solo project covering the concept, UX/UI design, UX writing, brand, motion design, the share card, the scoring method, fairness and camera tests, and the front-end code</dd></div>
+                    <div><dt>Context</dt><dd>One of the projects in MSc Creative Computing 2025/26, University of the Arts London, Mar 2026. I then rebuilt it into Final Product v1.0, a live web app for phones and laptops.</dd></div>
+                    <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript, p5.js prototypes, ml5.js face landmarks (MediaPipe Face Mesh), Canvas for the share card, Python for the tests, Vercel for hosting, AI coding assistance</dd></div>
+                    <div><dt>Result</dt><dd>A live app that runs fully on the device. A fairness fix brought the score's gap between seven face groups down from 7.7 points to 2.7, in a test on 1,206 faces from a balanced face set.</dd></div>
+                </dl>
+                <nav class="page-toc" aria-label="On this page">
+                    <p class="page-toc-title">On this page</p>
+                    <ol><li><a href="#overview">Overview</a></li><li><a href="#background">Background &amp; Research</a></li><li><a href="#full-walkthrough">Full Walkthrough</a></li><li><a href="#try-it-yourself">Try It Yourself</a></li><li><a href="#how-the-score-works">How the Score Works</a></li><li><a href="#making-the-score-fair">Making the Score Fair</a></li><li><a href="#limits-found-by-measuring">Limits Found by Measuring</a></li>
+                    <li><a href="#privacy-and-ethics">Privacy &amp; Ethics by Design</a></li>
+                    <li><a href="#designing-the-flow">Designing the Flow</a></li>
+                    <li><a href="#two-screens">One Product, Two Screens</a></li>
+                    <li><a href="#brand-and-design-system">Brand &amp; Design System</a></li>
+                    <li><a href="#the-share-card">The Share Card</a></li>
+                    <li><a href="#prototype-to-final">From Prototype to Final Product</a></li>
+                    <li><a href="#key-decisions">Key Decisions</a></li>
+                    <li><a href="#takeaways">Takeaways &amp; Next Steps</a></li></ol>
+                </nav>
+            </section>
+        </div>
+
+        <div class="cg-row mt-80">
+            <div class="cg-col col-2 start-1">
+                <h2 id="overview" class="section-title mb-16">Overview</h2>
+            </div>
+            <div class="cg-col col-8">
+                <p class="section-description"><strong>FaceMate</strong> compares two faces part by part and gives <strong>a playful similarity score</strong>. It is made for couples, friends and family who wonder how alike they look. People take a selfie, choose a photo, or take one selfie with both faces in it. The app reads six parts of each face, scores how alike they are, explains what the score means and makes a card to share.</p>
+                <p class="section-description">The whole comparison runs in the browser, so <strong>no photo is ever uploaded</strong> and there is no account. I designed and built every part myself, from the first prototype to Final Product v1.0, which is live for phones and laptops.</p>
+                <p class="project-links">
+                    <a href="https://facemate-jb.vercel.app" target="_blank" rel="noopener">Try FaceMate</a>
+                    <a class="secondary" href="https://github.com/designerjbchoi/selected-builds/tree/main/facemate" target="_blank" rel="noopener">Code and docs on GitHub</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime" role="group" aria-label="FaceMate in four numbers"><div class="pc-head"><p class="pc-title">FaceMate in four numbers</p><p class="pc-sub">What the final product does, and the tests behind it.</p></div><div class="pc-themes" style="--tiles:2"><div class="pc-theme pc-tint-sea"><p class="pc-big">0</p><p class="pc-label">Photos uploaded</p><p>The face model runs in the browser, so photos never leave the phone.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">7.7 to 2.7</p><p class="pc-label">Points between face groups</p><p>The score's gap between seven groups, before and after the fairness fix, on 1,206 faces.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">27,966</p><p class="pc-label">Stranger pairs</p><p>Their scores set the twelve result ranges and how rare each one is.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">177</p><p class="pc-label">Couple selfies measured</p><p>They set the size and spacing of the camera guide for two people.</p></div></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="Three design principles"><div class="pc-head"><p class="pc-title">Three principles behind every decision</p><p class="pc-sub">I checked each screen and each line of text against them.</p></div><div class="pc-themes"><div class="pc-theme pc-tint-sea"><p class="pc-label">Fair to every face</p><p>A score must mean the same for every face. I tested it by group, not only on average.</p></div>
+                <div class="pc-theme pc-tint-aqua"><p class="pc-label">Nothing leaves the phone</p><p>Faces are personal data. The app reads them on the device and never sends a photo anywhere.</p></div>
+                <div class="pc-theme pc-tint-rose"><p class="pc-label">Playful, never a verdict</p><p>A score can start a laugh, but it never judges a relationship. Every claim about people matches a study.</p></div></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="background" class="section-title mb-16">Background &amp; Research</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">What research says about look-alike pairs</h3>People like to ask whether a couple, two friends or a parent and child look alike. Research gives a fairly modest answer. Couples tend to look <strong>a little alike from the start</strong>, and they do not grow more alike over the years (Tea-makorn and Kosinski, 2020). Friends share interests and values more than faces do, and face shape runs in families.</div>
+                <div class="section-description"><h3 class="desc-title large">Only claims a study supports</h3>The prototype's intro said "Psychological research shows we are instinctively more attracted to those with facial features similar to ours." The studies are mixed on that, so <strong>I rewrote every line about people</strong> to say only what a study supports. Each line now has a source, checked in the full paper.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint" role="group" aria-label="What the research supports, and how FaceMate says it"><div class="pc-head"><p class="pc-title">What the research supports</p><p class="pc-sub">Four common beliefs, what studies found, and how the app's own lines put it.</p></div><table class="pc-table"><thead><tr><th>Belief</th><th>What studies found</th><th>How FaceMate puts it</th></tr></thead><tbody>
+                <tr><td>Couples look alike</td><td data-label="What studies found">True, but the effect is modest. In 517 couples, faces were more alike than chance from the start (Tea-makorn and Kosinski,&nbsp;2020).</td><td data-label="How FaceMate puts it">"Married couples in one study looked a bit more alike than strangers from day one"</td></tr>
+                <tr><td>Couples grow alike</td><td data-label="What studies found">Not found. The same study saw no change over the years of marriage.</td><td data-label="How FaceMate puts it">"in 517 couples, faces didn't get more alike over decades of marriage"</td></tr>
+                <tr><td>Friends look alike</td><td data-label="What studies found">Not shown for faces. In 1,523 pairs, mostly friends, the two were alike on 86% of measures such as values and habits (Bahns et al.,&nbsp;2017).</td><td data-label="How FaceMate puts it">"Friends tend to share values from the start"</td></tr>
+                <tr><td>Family looks alike</td><td data-label="What studies found">Supported. In 952 twins, the nose tip and the inner eye area were among the most inherited parts (Tsagkrasoulis et al.,&nbsp;2017).</td><td data-label="How FaceMate puts it">"Face shape runs in families, but every face mixes it up its own way"</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">How face apps handle photos</h3>Popular face apps send photos to their servers and delete them later. That asks people for a lot of trust: in a survey of 4,272 US adults, <strong>only 36% trusted tech companies</strong> to use facial recognition responsibly (Pew Research Center, 2019). FaceMate takes the other route.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime" role="group" aria-label="How long face apps keep a photo"><div class="pc-head"><p class="pc-title">How long a photo stays on a server</p><p class="pc-sub">From each app's own privacy policy.</p></div><div class="pc-themes"><div class="pc-theme pc-tint-rose"><p class="pc-big">1 to 2 h</p><p class="pc-label">FaceApp</p><p>Photos are edited in the cloud and deleted within hours.</p><p class="pc-note">Privacy policy, 2026</p></div>
+                <div class="pc-theme pc-tint-rose"><p class="pc-big">24 to 48 h</p><p class="pc-label">Gradient</p><p>Photos are processed on servers and deleted within two days.</p><p class="pc-note">Privacy policy, 2024</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">Never sent</p><p class="pc-label">FaceMate</p><p>The face model runs in the browser, so photos stay on the phone.</p><p class="pc-note">No server, no account</p></div></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Tested on real pairs</h3>I also checked what the score says about real relationships. I scored couples and families from freely licensed Wikimedia Commons portraits, some of them paintings, and compared them with strangers from that collection. <strong>Both scored only a little higher than strangers</strong>, and for couples the gap could be chance. So the app never treats a score as a sign of a good match or of family.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint pc-quiet" role="group" aria-label="Middle scores of couples and families against strangers"><div class="pc-head"><p class="pc-title">Couples and families, against strangers</p><p class="pc-sub">The middle score of each group, out of 100. Wikimedia Commons portraits, scored with the app's face model before the fairness fix.</p></div><div class="pc-bars" style="--n:2"><div><p class="pc-label">27 couples</p><div class="pc-bar-row"><span>Couples</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:48;--c:var(--fm-brand)"></span><span class="pc-label">48</span></span></div>
+                <div class="pc-bar-row"><span>Strangers</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:42;--c:var(--fm-rose)"></span><span class="pc-label">42</span></span></div></div>
+                <div><p class="pc-label">72 family pairs</p><div class="pc-bar-row"><span>Family</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:49;--c:var(--fm-brand)"></span><span class="pc-label">49</span></span></div>
+                <div class="pc-bar-row"><span>Strangers</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:43;--c:var(--fm-rose)"></span><span class="pc-label">43</span></span></div></div></div><p class="pc-note">A score alone told a couple from two strangers 57% of the time, with a likely range of 45 to 66%, so a coin toss (50%) is possible. Family reached 59%, a weak signal. Only 27 couples had usable photos, and some family photos were years apart.</p></figure>
+            </div>
+        </div>
+
+        <div>
+            <h2 id="full-walkthrough" class="section-title mt-140 mb-16">Full Walkthrough</h2>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="phone-grid">
+                    <figure>
+                        <video data-src="../image/FaceMate/facemate-solo.mp4?v=4876ea2b" poster="../image/FaceMate/facemate-solo-poster.webp?v=70a509c6" width="894" height="1812" muted playsinline aria-label="FaceMate on a phone: one face by selfie with the camera guide, the other the same way, then the score"></video>
+                        <figcaption class="image-caption">Two faces, one at a time. The camera guide says when each pose is ready.</figcaption>
+                    </figure>
+                    <figure>
+                        <video data-src="../image/FaceMate/facemate-together.mp4?v=4b0d8f13" poster="../image/FaceMate/facemate-together-poster.webp?v=b5c57e09" width="894" height="1812" muted playsinline aria-label="FaceMate on a phone: an older couple takes one selfie together, each face gets its own tag, then the score"></video>
+                        <figcaption class="image-caption">One selfie together. Each face gets its own tag under its oval.</figcaption>
+                    </figure>
+                </div>
+                <p class="image-caption"><span class="caption-note">(Stock footage from Pexels, played into the real app's camera)</span></p>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col">
+                <div class="video-wrapper size-title">
+                    <video class="video-iframe cg-embed" src="../image/FaceMate/facemate-results.mp4?v=28c8754a" poster="../image/FaceMate/facemate-results-poster.webp?v=0ac3f18e" width="1920" height="1080" controls playsinline preload="none" aria-label="What it means, for a couple, two friends and a father and son, side by side"></video>
+                </div>
+                <p class="image-caption">What it means, for a couple, friends and family. Each relationship gets its own lines.<span class="caption-note">(AI sample faces)</span></p>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="try-it-yourself" class="section-title mb-16">Try It Yourself</h2>
+            </div>
+            <div class="cg-col col-8">
+                <ul class="section-description">
+                    <li>Open FaceMate on a phone to use the live camera guide. On a laptop, it works with the webcam or with photos.</li>
+                    <li>For the fairest score, face the camera at eye level, mouth closed.</li>
+                    <li>Nothing is uploaded, so the photos you use stay on your device.</li>
+                </ul>
+                <figure class="qr-code"><img src="../image/FaceMate/facemate-qr.png?v=b94a3636" alt="QR code that opens FaceMate on a phone" width="600" height="600" loading="lazy"><figcaption class="image-caption">Scan to open it on a phone</figcaption></figure>
+                <p class="project-links">
+                    <a href="https://facemate-jb.vercel.app" target="_blank" rel="noopener">Try FaceMate</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="how-the-score-works" class="section-title mb-16">How the Score Works</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Five parts, all on the device</h3>The app has five parts, and <strong>each part does one job</strong>. A part hands on only what the next one needs: the camera a photo, the face model 468 points, the score six numbers and their average.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="How FaceMate works, from photo to share card"><div class="pc-head"><p class="pc-title">From two photos to one card</p><p class="pc-sub">What each part does, in order, and the code file it lives in.</p></div><table class="pc-table pc-stage-table"><tbody>
+                <tr><td><p class="pc-label"><span class="pc-badge">1</span>Camera and photos</p><p class="pc-note">camera.js</p></td><td>A selfie or a photo of each person, or one photo of both. The live guide checks the pose every 0.4 seconds.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">2</span>Face model</p><p class="pc-note">face.js</p></td><td>ml5.js finds 468 points on each face, in the browser.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">3</span>Photo checks</p><p class="pc-note">face.js</p></td><td>It checks that each face is whole, big enough and facing the camera, with its own message for each problem.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">4</span>Score</p><p class="pc-note">score.js</p></td><td>Six part scores from 0 to 100, and their average. Pure math with no screen code, so it can be tested on its own.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">5</span>Result and card</p><p class="pc-note">app.js, copy.js, share.js</p></td><td>The closest part, the biggest difference and how rare the score is among strangers, then a card to share.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Four steps make the score fair</h3>A similarity score only works if it means the same for every photo and every face. The prototype only scaled faces to one size, so a head tilted by 12 degrees dropped the same person from 100 to 50. <strong>The final score runs four steps</strong>, each one closing a gap I measured.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime" role="group" aria-label="The four steps of the score"><div class="pc-head"><p class="pc-title">Four steps from points to a score</p><p class="pc-sub">Each step and the problem it removes.</p></div><table class="pc-table pc-stage-table"><tbody>
+                <tr><td><p class="pc-label"><span class="pc-badge">1</span>Straighten</p></td><td>Each face is turned to face front, using the depth of its own points, then centered and scaled to one size. Head turns matter much less, and photo size and position stop mattering.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">2</span>Compare by part</p></td><td>For each of the six parts, how different the two shapes are, plus half of how far the part has moved. Eyes, nose, forehead and face edges line the faces up, since they barely move in a smile.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">3</span>A fair yardstick</p></td><td>Each face is measured against its four nearest average faces in a balanced crowd of 22. Strangers land near the middle of the scale, and the same face scores 100.</td></tr>
+                <tr><td><p class="pc-label"><span class="pc-badge">4</span>Honest ranges</p></td><td>27,966 pairs of strangers show how rare each total is, so the result can say "Top 10%" and mean it.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">The whole score in one function</h3>The score is made of <strong>small pure functions with no screen code</strong>, so I could test it on thousands of photos outside the app. compareFaces runs steps 1 to 3 in ten lines. Step 4 then turns its total into a range.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint" role="group" aria-label="The compareFaces function from FaceMate's code"><div class="pc-head"><p class="pc-title">The code that scores two faces</p><p class="pc-sub">From score.js. It returns six part scores and their average.</p></div><pre class="pc-code"><code><span class="c">// 100 for the same face, 50 at the typical distance, close to 0 far beyond it.</span>
+const toScore = (distance, typical) => 100 * 2 ** -((distance / typical) ** 2);
+
+export function compareFaces(pointsA, pointsB) {
+  const [a, b] = [shapeOf(pointsA), shapeOf(pointsB)];
+  const [yardA, yardB] = [yardstick(a), yardstick(b)];
+  const parts = {};
+  for (const [name, distance] of Object.entries(partGaps(a, b))) {
+    parts[name] = Math.round(toScore(distance, (yardA[name] + yardB[name]) / 2));
+  }
+  const total = Math.round(<wbr>mean(<wbr>Object.values(parts)));
+  return { parts, total };
+}</code></pre><p class="pc-note pc-code-note">shapeOf straightens and scales a face (step 1). partGaps compares the six parts (step 2). yardstick gives each face its own typical distance to compare with (step 3).</p></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">What a score means</h3>A bare "71%" says little, so the result shows <strong>how rare the score is among strangers</strong>. The twelve result ranges come from the stranger pairs. Up to 66, each range holds about a tenth of them, and the top tenth splits in three, so a "Top 3%" result really is in the top 3%.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="How 27,966 stranger pairs score"><div class="pc-head"><p class="pc-title">Where strangers land</p><p class="pc-sub">27,966 pairs of strangers, from 237 FairFace portraits across seven groups.</p></div><div class="pc-themes" style="--tiles:2"><div class="pc-theme pc-tint-sea"><p class="pc-big">47</p><p class="pc-label">The middle</p><p>Half of the stranger pairs score under 47.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">1 in 35</p><p class="pc-label">Reach 75</p><p>From 75, a result says "Top 3%".</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">1 in 400</p><p class="pc-label">Reach 85</p><p>Close to where two photos of one person land.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">86</p><p class="pc-label">The same person</p><p>The middle score of two photos of one person, in the fairness test.</p></div></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">How I built it</h3>I decided what the app does, how the score works and every word on screen. <strong>AI coding assistance helped me write the code faster</strong>, and every rule in the score came from a test I ran, measured and fixed. Python scripts ran the tests on public face sets with the app's own face model and scoring rules, so every test result matches what the app would show.</div>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="making-the-score-fair" class="section-title mb-16">Making the Score Fair</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">The error face tech fears most</h3>Face systems often fail some groups more than others. A US government test of 189 algorithms found that the rate of mistaking two strangers for one person <strong>varied 10 to more than 100 times between groups</strong> (Grother, Ngan and Hanaoka, 2019). A study that found error rates of 34.7% for darker-skinned women and 0.8% for lighter-skinned men asks for results by group, not only on average (Buolamwini and Gebru, 2018).</div>
+                <div class="section-description"><h3 class="desc-title large">The same error, found in FaceMate</h3>I tested FaceMate the same way, on 1,206 faces from FairFace, a face set balanced across seven groups. Early versions used one fixed yardstick for every face. <strong>Strangers in some groups scored as more alike</strong> than strangers in others, so a "Top 10%" meant less for them.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime pc-quiet" role="group" aria-label="The middle stranger score in each face group, before and after the fix"><div class="pc-head"><p class="pc-title">Before and after the fix</p><p class="pc-sub">The middle score of two strangers from one group. Closer bars mean a fairer score.</p></div><div class="pc-bars" style="--n:2"><div><p class="pc-label">One fixed yardstick</p><div class="pc-bar-row"><span>Black</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:31.0;--c:var(--fm-rose)"></span><span class="pc-label">31</span></span></div>
+                <div class="pc-bar-row"><span>East Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:37.8;--c:var(--fm-rose)"></span><span class="pc-label">38</span></span></div>
+                <div class="pc-bar-row"><span>South Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:38.7;--c:var(--fm-rose)"></span><span class="pc-label">39</span></span></div>
+                <div class="pc-bar-row"><span>Latino</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:34.0;--c:var(--fm-rose)"></span><span class="pc-label">34</span></span></div>
+                <div class="pc-bar-row"><span>Middle Eastern</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:34.7;--c:var(--fm-rose)"></span><span class="pc-label">35</span></span></div>
+                <div class="pc-bar-row"><span>Southeast Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:37.5;--c:var(--fm-rose)"></span><span class="pc-label">38</span></span></div>
+                <div class="pc-bar-row"><span>White</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:33.3;--c:var(--fm-rose)"></span><span class="pc-label">33</span></span></div></div>
+                <div><p class="pc-label">Each face's own yardstick</p><div class="pc-bar-row"><span>Black</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:41.2;--c:var(--fm-brand)"></span><span class="pc-label">41</span></span></div>
+                <div class="pc-bar-row"><span>East Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:43.5;--c:var(--fm-brand)"></span><span class="pc-label">44</span></span></div>
+                <div class="pc-bar-row"><span>South Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:42.3;--c:var(--fm-brand)"></span><span class="pc-label">42</span></span></div>
+                <div class="pc-bar-row"><span>Latino</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:40.8;--c:var(--fm-brand)"></span><span class="pc-label">41</span></span></div>
+                <div class="pc-bar-row"><span>Middle Eastern</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:43.2;--c:var(--fm-brand)"></span><span class="pc-label">43</span></span></div>
+                <div class="pc-bar-row"><span>Southeast Asian</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:42.2;--c:var(--fm-brand)"></span><span class="pc-label">42</span></span></div>
+                <div class="pc-bar-row"><span>White</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:42.0;--c:var(--fm-brand)"></span><span class="pc-label">42</span></span></div></div></div><p class="pc-note">The gap between the highest and lowest group fell from 7.7 points to 2.7. The groups are FairFace's own labels, given by people who looked at each photo. South Asian is FairFace's "Indian" group. 152 to 202 faces a group.</p></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">A crowd of average faces</h3>A fixed yardstick fails because some faces sit in a crowded part of face space, where strangers' shapes vary less. So <strong>each face now gets its own yardstick</strong>: per part, its distance to the four nearest of 22 average faces. Each average is built from 8 or more FairFace portraits, never one real person, and the score never looks at anyone's group.</div>
+                <ul class="section-description">
+                    <li><strong>Fairer:</strong> the gap between groups fell from 7.7 points to 2.7.</li>
+                    <li><strong>Just as accurate:</strong> the same person still scored about 86, and the app told the same person from strangers as well as before (AUC 0.93, where 1 is perfect).</li>
+                    <li><strong>Honest about limits:</strong> the gap is smaller but not zero, the labels come from one face set, and faces of mixed heritage were not tested on their own.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="limits-found-by-measuring" class="section-title mb-16">Limits Found by Measuring</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">When the camera height broke the score</h3>Two photos of the same person should score high. In my tests they did, <strong>until the camera heights differed</strong>. A phone held higher or lower changes how big the nose and chin look in the photo, and no math can undo that. Most selfies have this problem: in 2,000 Instagram selfies, 61% were not taken at eye level (Soranzo and Bruno, 2020).</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint pc-quiet" role="group" aria-label="Same-person score by the difference in chin tilt between two photos"><div class="pc-head"><p class="pc-title">The same person, from different heights</p><p class="pc-sub">The middle score of two photos of one person, by how far apart their chin tilts are.</p></div><div class="pc-bars" style="--n:1"><div><div class="pc-bar-row"><span>0 to 5&deg;</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:91;--c:var(--fm-brand)"></span><span class="pc-label">91</span></span></div>
+                <div class="pc-bar-row"><span>5 to 10&deg;</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:74;--c:var(--fm-rose)"></span><span class="pc-label">74</span></span></div>
+                <div class="pc-bar-row"><span>10&deg; or more</span><span class="pc-bar-wrap"><span class="pc-bar" style="--v:62;--c:var(--fm-rose)"></span><span class="pc-label">62</span></span></div></div></div><p class="pc-note">Within 3 degrees of each other, the same person scored 95.</p></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Fixed with design, not more math</h3>I first tried to level the faces in 3D. It made the score <strong>less accurate, not more</strong>, so I dropped it and fixed the problem where it starts, at the camera.</div>
+                <ul class="section-description">
+                    <li><strong>A live tip:</strong> while the camera runs, the guide says "Bring the camera to eye level" when the chin tilts more than 5 degrees away from eye level.</li>
+                    <li><strong>A note after the fact:</strong> when two photos differ by more than 5 degrees, the app says "A photo from eye level gives a fairer score."</li>
+                </ul>
+                <div class="section-description"><h3 class="desc-title large">Ovals sized from 177 real selfies</h3>The camera for two people shows two dotted ovals to place faces in. I sized them from data, not by eye. I measured <strong>177 real arm's-length couple selfies</strong> with the app's own face model.</div>
+                <ul class="section-description">
+                    <li><strong>Face size:</strong> a face takes about 36% of the frame's width in a portrait selfie and 23% in a landscape one, so each oval matches that share.</li>
+                    <li><strong>Distance:</strong> couples' faces sit about 1.0 to 1.1 face widths apart, cheek to cheek, so on a phone the ovals sit just as close.</li>
+                    <li><strong>Why it matters:</strong> a close camera makes the nose bigger and the face longer (Burgos-Artizzu, Ronchi and Perona, 2014). Ovals at the usual selfie distance keep both faces at the same distance.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="privacy-and-ethics" class="section-title mb-16">Privacy &amp; Ethics by Design</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Protected by the build, not by a promise</h3>Most apps protect photos with a policy. <strong>FaceMate protects them with how it is built</strong>: with no server, there is nothing to store, leak or reuse. This follows data protection by design in the GDPR (Article 25). The UK's ICO asks that biometric recognition systems be tested for bias. FaceMate recognizes no one, but I ran the same kind of test.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="Privacy and ethics decisions in FaceMate"><div class="pc-head"><p class="pc-title">Five decisions about trust</p><p class="pc-sub">Each risk of a face app, and what FaceMate does about it.</p></div><table class="pc-table"><thead><tr><th>Risk</th><th>What FaceMate does</th></tr></thead><tbody>
+                <tr><td>Photos on a server</td><td data-label="What FaceMate does">The face model runs in the browser. There is no upload and no account, and nothing is kept after the tab closes.</td></tr>
+                <tr><td>A score that favors some groups</td><td data-label="What FaceMate does">Tested by group on 1,206 faces. The score never looks at anyone's group.</td></tr>
+                <tr><td>Judging people by their face</td><td data-label="What FaceMate does">Says nothing about character or compatibility. In two studies of 8,213 people in all, most rejected AI that judges character from faces (Engelmann et al., 2022, Ullstein et al.,&nbsp;2024).</td></tr>
+                <tr><td>A score read as a verdict</td><td data-label="What FaceMate does">Every result says "Just for fun". No line links looks to getting along.</td></tr>
+                <tr><td>Real people in the demos</td><td data-label="What FaceMate does">App screens use my own photo and AI sample faces. The stock footage is licensed for this kind of use.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="designing-the-flow" class="section-title mb-16">Designing the Flow</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Three layouts for a phone</h3>The prototype was built for a laptop and broke on a phone. Before any color, I drew three grayscale options for the phone and compared them on the screens that matter most. <strong>I chose B, one face per step</strong>: one clear task a screen and a large camera area, at the cost of one extra tap. The selfie for two from C stayed, as a link on the first step.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-12">
+                <figure class="pc pc-white size-large pc-picture" role="group" aria-label="Three grayscale phone layouts"><div class="pc-head"><p class="pc-title">Three options for the phone</p><p class="pc-sub">Grayscale wireframes at 390 by 844, two screens for each option.</p></div>
+                <div class="pc-sheets"><img src="../image/FaceMate/facemate-wireframes.webp?v=12ae8aeb" alt="Three grayscale phone layouts. A, both faces on one screen. B, one face per step. C, choose the way first." width="2692" height="1009" loading="lazy" style="--w:1740"></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">A camera that coaches</h3>A bad photo gives a misleading score. So the camera checks the pose every 0.4 seconds and <strong>gives one short tip at a time</strong>, the most important first. With two people, each face gets its own tag under its oval.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime" role="group" aria-label="What the camera checks and what it says"><div class="pc-head"><p class="pc-title">One problem, one plain message</p><p class="pc-sub">What the app checks, the live tip, the tag under a face and the message for a photo.</p></div><table class="pc-table"><thead><tr><th>Check</th><th>Live tip</th><th>Tag</th><th>Photo message</th></tr></thead><tbody>
+                <tr><td>Whole face</td><td data-label="Live tip">"Step back a little so your whole face fits."</td><td data-label="Tag"><span class="pc-pill">Step back</span></td><td data-label="Photo message">"Part of the face is cut off. Try one that shows the whole face."</td></tr>
+                <tr><td>Big enough</td><td data-label="Live tip">"Come a little closer."</td><td data-label="Tag"><span class="pc-pill">Come closer</span></td><td data-label="Photo message">"The face is a bit small. Try a closer photo."</td></tr>
+                <tr><td>Facing front</td><td data-label="Live tip">"Face the camera straight on."</td><td data-label="Tag"><span class="pc-pill">Face front</span></td><td data-label="Photo message">"The head is turned. Try one looking straight at the camera."</td></tr>
+                <tr><td>Eye level</td><td data-label="Live tip">"Bring the camera to eye level."</td><td data-label="Tag"><span class="pc-pill">Chin level</span></td><td data-label="Photo message">"Got it! A photo from eye level gives a fairer score."</td></tr>
+                <tr><td>Mouth closed</td><td data-label="Live tip">"Relax your face and close your mouth."</td><td data-label="Tag"><span class="pc-pill">Close mouth</span></td><td data-label="Photo message">"Got it! A closed mouth gives a fairer score."</td></tr>
+                <tr><td>All good</td><td data-label="Live tip">"Perfect! Snap it."</td><td data-label="Tag"><span class="pc-pill">Ready!</span></td><td data-label="Photo message">"Got it! Looking good."</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Words that keep it light</h3>The app talks like a friend, not like a lab report. What it means has a card on how rare the score is and a card on what studies say, <strong>written for each relationship and each of the twelve ranges</strong>: 48 lines on rarity and 36 on research. A low score is never bad news. For a couple it reads: "Opposites on the face chart. Good news: there's no face test for love."</div>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="two-screens" class="section-title mb-16">One Product, Two Screens</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Designed for the phone, then the laptop</h3>Selfies and Stories both live on the phone, so <strong>every screen was designed at 390 pixels first</strong>. The laptop keeps the same flow and the same parts, with sizes and a camera shape of its own.</div>
+            </div>
+        </div>
+
+        <div class="cg-row mt-text-media">
+            <div class="cg-col">
+                <div class="video-wrapper size-large">
+                    <video class="video-iframe cg-embed" src="../image/FaceMate/facemate-resize.mp4?v=f51f2791" poster="../image/FaceMate/facemate-resize-poster.webp?v=f4c96881" width="1920" height="1080" controls playsinline preload="none" aria-label="The FaceMate result screen as the browser narrows from a laptop to a phone width"></video>
+                </div>
+                <p class="image-caption">The result screen as the window narrows from a laptop to a phone.<span class="caption-note">(AI sample faces)</span></p>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint" role="group" aria-label="Decisions made for each screen"><div class="pc-head"><p class="pc-title">What changes between the two</p><p class="pc-sub">Same flow and parts. Size, camera shape and sharing follow the device.</p></div><table class="pc-table"><thead><tr><th>Part</th><th>Phone</th><th>Laptop</th></tr></thead><tbody>
+                <tr><td>Type</td><td data-label="Phone">Larger body text for reading in the hand.</td><td data-label="Laptop">Tighter text, larger title and score.</td></tr>
+                <tr><td>Buttons</td><td data-label="Phone">50 pixels tall, for thumbs.</td><td data-label="Laptop">44 pixels tall, with a hover state.</td></tr>
+                <tr><td>Camera for two</td><td data-label="Phone">A tall 3:4 frame, like a selfie.</td><td data-label="Laptop">A wide 16:9 frame, like a webcam.</td></tr>
+                <tr><td>Sharing</td><td data-label="Phone">The phone's share sheet, so Stories and TikTok appear.</td><td data-label="Laptop">Save Image, since most laptop browsers can't share files.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="brand-and-design-system" class="section-title mb-16">Brand &amp; Design System</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Green, not pink</h3>In a study of 4,598 people in 30 countries, pink was one of the color words most linked to love (Jonauskaite et al., 2020). FaceMate is also for friends and family, so <strong>I moved the brand to a deep green</strong>. In the same study, people linked green most with contentment and joy. Lime is a riskier hue on its own, so it stays a small, bright accent, with a dusty rose as the soft second color.</div>
+                <div class="section-description"><h3 class="desc-title large">You in lime, them in rose</h3>The two colors also carry meaning. <strong>Lime is "you" and rose is "them"</strong>, from the logo (Face in lime, Mate in rose) to the step markers and the two photos on the result. The type is the rounded Fredoka, with outlined lettering for the logo and the big score on the result.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-white" role="group" aria-label="FaceMate's colors, their roles and contrast"><div class="pc-head"><p class="pc-title">Every color has a role</p><p class="pc-sub">Contrast checked against WCAG 2.2: 4.5:1 for text, 3:1 for large text and controls.</p></div><table class="pc-table"><thead><tr><th>Color</th><th>Role</th><th>Contrast</th></tr></thead><tbody>
+                <tr><td><span class="pc-key"><span><i style="--c:#073c33"></i>Deep green</span></span></td><td data-label="Role">Buttons, bars and the logo outline</td><td data-label="Contrast">Lime text on it: 10.7:1</td></tr>
+                <tr><td><span class="pc-key"><span><i style="--c:#c6ff95"></i>Lime</span></span></td><td data-label="Role">You. The score, button text, the first step</td><td data-label="Contrast">Only 1.08:1 on the background, so it always sits inside a green edge</td></tr>
+                <tr><td><span class="pc-key"><span><i style="--c:#f6dde2"></i>Dusty rose</span></span></td><td data-label="Role">Them. Second buttons, hearts, the second step</td><td data-label="Contrast">Green text on it: 9.6:1</td></tr>
+                <tr><td><span class="pc-key"><span><i style="--c:#eefaf4"></i>Mint white</span></span></td><td data-label="Role">The background</td><td data-label="Contrast">Body text on it: 11.2:1</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">A system in code</h3>The design system lives in one stylesheet. Colors, type sizes and spacing are named tokens, and <strong>spacing sits on a 4-pixel grid</strong>. The circles in the background follow rules too: off the screen's edge or tiny, and never behind text or buttons, where they could pass for something to tap.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="Accessibility checks"><div class="pc-head"><p class="pc-title">Accessible by default</p><p class="pc-sub">WCAG 2.2 AA as the floor for every screen.</p></div><div class="pc-themes" style="--tiles:2"><div class="pc-theme pc-tint-sea"><p class="pc-big">AA</p><p class="pc-label">Contrast</p><p>For all text and every control.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">44 px</p><p class="pc-label">Touch targets</p><p>The smallest button or link, on every screen.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">Calm</p><p class="pc-label">Less motion</p><p>Animation stops for people who set their device to reduce motion.</p></div>
+                <div class="pc-theme pc-tint-sea"><p class="pc-big">Spoken</p><p class="pc-label">Screen readers</p><p>Photo checks, camera tips and research notes are read aloud as they change.</p></div></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="the-share-card" class="section-title mb-16">The Share Card</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Made for Stories</h3>A score is more fun with friends, so the result makes <strong>a 1080 by 1920 card for Instagram Stories and TikTok</strong>, the 9:16 size both apps use. The phone draws it and hands it to its own share sheet, so the photos still never touch a server.</div>
+                <ul class="section-description">
+                    <li><strong>A preview first:</strong> the card shows on screen before it goes anywhere, with Cancel and Share buttons under it.</li>
+                    <li><strong>A line for every result:</strong> 41 short lines, matched to the relationship and the score, so two cards rarely say the same thing twice.</li>
+                    <li><strong>The app's own look:</strong> the same lime, rose and green circles as the app, placed clear of the words and faces.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cg-row mt-text-media">
+            <div class="cg-col col-8">
+                <div class="phone-grid" style="--framed: calc(var(--clip) * 1080 / 894)">
+                    <figure>
+                        <video data-src="../image/FaceMate/facemate-share.mp4?v=ac2702e6" poster="../image/FaceMate/facemate-share-poster.webp?v=cb0be94f" width="1080" height="1920" muted playsinline aria-label="From the result, the share button opens a preview of the card"></video>
+                        <figcaption class="image-caption">From the result to the card.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../image/FaceMate/facemate-card.webp?v=e9aeaec6" alt="The FaceMate share card: two faces, 79%, Strikingly alike, and the line Top 3%. Couple goals, face edition." width="1080" height="1920" loading="lazy">
+                        <figcaption class="image-caption">The card at full size.</figcaption>
+                    </figure>
+                </div>
+                <p class="image-caption"><span class="caption-note">(AI sample faces)</span></p>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="prototype-to-final" class="section-title mb-16">From Prototype to Final Product</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Five prototypes, then a rebuild</h3>FaceMate started as a laptop prototype in p5.js. Each prototype fixed what the one before got wrong, and <strong>the final product rebuilt it for phones</strong>, with a new score, camera, brand and share card.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-12">
+                <figure class="pc pc-fm-lime pc-quiet size-large" role="group" aria-label="Five prototypes and the final product"><div class="pc-head"><p class="pc-title">How FaceMate grew</p><p class="pc-sub">The original prototype code, run again with my photo and an AI sample face.</p></div><div class="pc-figs" style="--n:3;--narrow:2;--fig-ratio:4/3"><figure><img src="../image/FaceMate/facemate-proto-1.webp?v=406baaba" alt="Prototype 1: two file inputs and a red Analyze Similarity button" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Prototype 1</p><p class="pc-note">Two photos in and one button, to test the face model.</p></figcaption></figure>
+                <figure><img src="../image/FaceMate/facemate-proto-2.webp?v=61f14caf" alt="Prototype 2: two larger photos, My photo and Partner's photo" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Prototype 2</p><p class="pc-note">Bigger photos side by side, and one overall score.</p></figcaption></figure>
+                <figure><img src="../image/FaceMate/facemate-proto-3.webp?v=e80d59f1" alt="Prototype 3: six red bars, most stuck at 30%, and a total of 34%" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Prototype 3</p><p class="pc-note">Six parts, but most hit a floor of 30%.</p></figcaption></figure>
+                <figure><img src="../image/FaceMate/facemate-proto-4.webp?v=eb935c10" alt="Prototype 4: six working part scores and a total of 55%" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Prototype 4</p><p class="pc-note">Six working part scores and a total.</p></figcaption></figure>
+                <figure><img src="../image/FaceMate/facemate-proto-5.webp?v=5ae04f3e" alt="Prototype 5: the first brand, a blue page with purple bars and a View Insights button" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Prototype 5</p><p class="pc-note">The first brand, in blue and purple.</p></figcaption></figure>
+                <figure><img src="../image/FaceMate/facemate-final.webp?v=aac459dd" alt="The final product on a laptop: two faces, 87%, Almost like twins, and six green part bars" width="800" height="600" loading="lazy"><figcaption><p class="pc-label">Final Product v1.0</p><p class="pc-note">Phone first, a fair score, camera guide, share card.</p></figcaption></figure></div></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint" role="group" aria-label="What the last prototype got wrong and how the final product fixed it"><div class="pc-head"><p class="pc-title">What the prototype got wrong</p><p class="pc-sub">Problems I found by testing the last prototype, and the fix in the final product.</p></div><table class="pc-table"><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
+                <tr><td>A tilted head</td><td data-label="Fix">A 12-degree tilt dropped the same person from 100 to 50. Faces are now turned to face front first.</td></tr>
+                <tr><td>Scores stuck in the middle</td><td data-label="Fix">Fixed floors kept results between about 45 and 75. Now there is no floor, and stranger pairs set the result ranges.</td></tr>
+                <tr><td>Laptop only</td><td data-label="Fix">An 800 by 600 canvas ran off a phone screen. Every screen is now designed at 390 pixels first.</td></tr>
+                <tr><td>Silent failures</td><td data-label="Fix">A photo with no face showed the same browser alert as a missing photo. Each problem now has its own message.</td></tr>
+                <tr><td>Overstated claims</td><td data-label="Fix">An intro claimed people are instinctively drawn to faces like their own. It became lines a study supports.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="key-decisions" class="section-title mb-16">Key Decisions</h2>
+            </div>
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-rose" role="group" aria-label="Key decisions and the options left out"><div class="pc-head"><p class="pc-title">Six decisions, and the roads not taken</p><p class="pc-sub">The option I chose, the one I dropped, and why.</p></div><table class="pc-table"><thead><tr><th>Decision</th><th>Chosen</th><th>Not taken, and why</th></tr></thead><tbody>
+                <tr><td>Where faces are read</td><td data-label="Chosen">On the device</td><td data-label="Not taken, and why">A server would allow a bigger model, but every photo would leave the phone.</td></tr>
+                <tr><td>Fairness</td><td data-label="Chosen">A yardstick from a crowd of average faces</td><td data-label="Not taken, and why">One fixed yardstick was simpler, but it made some groups' strangers look alike.</td></tr>
+                <tr><td>Camera height</td><td data-label="Chosen">A live tip and a note</td><td data-label="Not taken, and why">Leveling faces in 3D made the score less accurate in tests.</td></tr>
+                <tr><td>Phone layout</td><td data-label="Chosen">B, one face per step</td><td data-label="Not taken, and why">A crowded the screen with small buttons. C made photo users take an extra step.</td></tr>
+                <tr><td>Brand color</td><td data-label="Chosen">Deep green, lime and rose</td><td data-label="Not taken, and why">Pink reads as romance, and FaceMate is also for friends and family.</td></tr>
+                <tr><td>What a score means</td><td data-label="Chosen">How rare it is among strangers</td><td data-label="Not taken, and why">Saying what a score means for a couple would go past what any study shows.</td></tr></tbody></table></figure>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="takeaways" class="section-title mb-16">Takeaways &amp; Next Steps</h2>
+            </div>
+            <div class="cg-col col-8 short-topics">
+                <div class="section-description desc-head"><h3 class="desc-title large">Lessons I now design by</h3></div><ul class="section-description"><li><strong>Averages hide unfair results:</strong> the score looked fine on average and still treated groups differently. I now check results by group.</li><li><strong>Some limits are design problems:</strong> no formula fixed the camera height, but a short tip at the right moment did.</li><li><strong>Honest copy can still be fun:</strong> every line had to match a study, and the jokes got better once they did.</li></ul>
+                <div class="section-description"><h3 class="desc-title large">Built with people around me</h3>Friends and acquaintances used FaceMate on their own phones while I built it. Their use <strong>caught bugs and showed where the flow needed work</strong>.</div>
+                <div class="section-description"><h3 class="desc-title large">Next steps</h3>A formal usability test with new users, a fairness test on faces of mixed heritage, and the same checks on more face sets.</div>
+                <div class="section-description"><h3 class="desc-title large">Credits</h3>Face landmarks by ml5.js with the MediaPipe Face Mesh model. Average faces built from FairFace (Kärkkäinen and Joo, 2021), CC BY 4.0. Fredoka by Milena Brandão, SIL Open Font License. iPhone HEIC photos opened with heic-to.</div>
+            </div>
+        </div>
+
+        <div class="cg-row mt-80">
+            <div class="cg-col col-8">
+                <p class="project-links">
+                    <a href="https://facemate-jb.vercel.app" target="_blank" rel="noopener">Try FaceMate</a>
+                    <a class="secondary" href="https://github.com/designerjbchoi/selected-builds/tree/main/facemate" target="_blank" rel="noopener">Code and docs on GitHub</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <aside class="project-detail">
+        <section class="more-projects-section">
+            <h2 class="section-label text-center mb-60">MORE PROJECTS</h2>
+            <div class="portfolio-grid" id="portfolio-grid"></div>
+        </section>
+    </aside>
+
+    <footer class="site-footer">
+        <p>© 2026 Junbae(JB) Choi. All rights reserved. The code, designs, text and images of the projects on this site may not be copied or used without written permission.</p>
+    </footer>
+
+    <script src="../data.js?v=a6636cbf"></script>
+    <script src="../script.js?v=33e0576d"></script>
+</body>
+
+</html>

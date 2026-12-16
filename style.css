@@ -10,55 +10,55 @@
         --page-edge: 72px;
         /* the small overshoot on cards and links when they lift or move */
         --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-        /* space above the page: the home page uses all of it, project pages start their title at half */
+        /* space above the page. The home page uses all of it, and project pages start their title at half */
         --page-top: clamp(16px, calc(10vw - 20px), 80px);
         --title-top: calc(var(--page-top) / 2);
         /* the widest a project page's content and hero images get */
         --wide: 1120px;
         /* the gap between the 12 columns of a content row */
         --gutter: 24px;
-        /* the air between text and the picture, clip or chart next to it above or below, measured from the letters */
+        /* the space between text and a picture, clip or chart above or below it, measured from the letters */
         --text-media: 128px;
-        /* from a phone's caption to the next phone, pair or row of screens below: the text-to-media air, less the 8.2px the
-           caption's line box adds under its letters. Every captioned phone grid uses it, on the page and in charts */
+        /* from a phone's caption down to the next phone, pair or row of screens. It is the text-to-media space less
+           8.2px, the room the caption's line box adds under its letters. Every captioned phone grid uses it, on the page
+           and in charts */
         --caption-media: calc(var(--text-media) - 8.2px);
         /* the space the eye sees between a chart and anything next to it: text, a GitHub link or another chart */
         --chart-gap: 44px;
-        /* a chart and its text or GitHub link, above or below: the line box of body text keeps 8px of air over and under its
-           letters, so the box sits 8px closer and the letters land --chart-gap away */
+        /* a chart and the text or GitHub link above or below it. Body text keeps 8px of space over and under its letters,
+           so its box sits 8px closer and the letters land --chart-gap away */
         --chart-text: calc(var(--chart-gap) - 8px);
         /* one chart under another: nothing to subtract */
         --chart-chart: var(--chart-gap);
-        /* a new sub-topic inside a section (a large bold sub-head): the same distance above it whatever comes before,
-           a chart, text or a row of phones. It sits between the chart rhythm and the 140px of a section title */
+        /* the space above a new sub-topic in a section (a large bold sub-head). It stays the same whether a chart, text
+           or a row of phones comes before. It sits between the chart rhythm and the 140px above a section title */
         --topic-gap: 132px;
         /* the same gap as the eye sees it: a large bold sub-head's capitals start 10.1px into its line */
         --topic-seen: calc(var(--topic-gap) + 10.1px);
-        /* a chart under a chart of another width. At 820 and below every chart fills the column, so the two are the
-           same width again and keep the ordinary gap between charts */
+        /* a chart under a chart of another width. At 820 and below every chart fills the column, so both are the same
+           width again and keep the normal gap between charts */
         --width-change: var(--topic-seen);
         /* the space the eye sees from a chart or text to the GitHub link under it */
         --link-gap: 84px;
-        --page-end: 40px; /* under the rights line, the last thing on every page */
-        --footer-gap: 180px; /* over it: the line sits low, near the foot of the page */
+        --page-end: 28px; /* under the rights line, the last thing on every page */
+        --footer-gap: 240px; /* over it: the line sits low, near the foot of the page */
         /* the longest comfortable line: 80 characters of 15px body text. Body text and body-width charts share it */
         --measure: 720px;
-        /* text set side by side in two or three columns: the 10-column width of a 1440 laptop, at most */
+        /* the most room text in two or three columns may take: the 10-column width of a 1440 laptop */
         --columns: 1084px;
-        /* a facts block with a contents list under it, and that list: four columns, 1200px in all, so the longest
-           contents entry ("13. Interface and Design System" at 14px) fits on one line */
+        /* a facts block with a contents list under it, and the list itself. Four columns, 1200px in all, so the longest
+           entry ("13. Interface and Design System" at 14px) fits on one line */
         --facts: 1200px;
         --facts-gap: 28px;
-        /* the five widths for every picture, clip, table and chart on the site, largest first: the whole window, the big
-           titles' left edge mirrored, two even steps, and the body text. The two steps split the space between the title
-           width and the text width in thirds, on a 4px grid. On a 1440 laptop: 1440, 1304, 1108, 916 and 720 */
+        /* the five widths for every picture, clip, table and chart on the site, largest first. The whole window, the big
+           titles' width (their left edge mirrored), two even steps, then the body text. The two steps split the space
+           between title width and text width in thirds, on a 4px grid. On a 1440 laptop: 1440, 1304, 1108, 916 and 720 */
         --view: 100vw;
         /* the full screen view of a chart or picture: a warm near-white over the page, and the ink of its close button */
         --zoom-wash: rgba(255, 252, 247, 0.97);
         --zoom-ink: #3b3222;
         /* the keyboard focus ring: the text color, and on the Palet page its teal */
         --focus: currentColor;
-        /* secondary text and hairline rules */
         --muted: #555;
         --rule: #eaeaea;
     }
@@ -79,14 +79,14 @@
         --size-full: var(--view);
     }
 
-    /* a chart stops growing past a 1440 laptop: its words were set to break well at that width, and a wider chart would
-       leave short last lines. Wider windows show it at the 1440 size, centered */
+    /* charts stop growing past a 1440 laptop. Their line breaks were set at that width, and a wider chart would leave
+       short last lines. Wider windows show it at the 1440 size, centered */
     .pc {
         --view: min(100vw, 1440px);
     }
 
-    /* a picture-led chart (a map, sheets of phones, the app's parts) takes its media width exactly like a picture does, at
-       any window: at the big titles' width it keeps their left margin on both sides, as the research poster does */
+    /* a picture-led chart (a map, sheets of phones, the app's parts) takes its media width just like a picture, at any
+       window. At the big titles' width it keeps their left margin on both sides, like the research poster */
     .pc.pc-picture {
         --view: 100vw;
     }
@@ -141,7 +141,28 @@
         --fig-cap-gap: 20px;
     }
 
-    /* what follows from the screen width. A before and after pair works it out again from its own screen width */
+    /* FaceMate: the app's mint lifted to a near-white, as with Palet's cream, plus the app's own green inks. The phone
+       clips draw their own phone (830 wide in an 894 clip, on white), so they show with no case around them */
+    body.page-facemate {
+        --mint: #eefaf4;
+        --fm-brand: #073c33;
+        --fm-ink: #09251a;
+        --fm-lime: #c6ff95;
+        --fm-rose: #f6dde2;
+        --focus: var(--fm-brand);
+        --page-wash: color-mix(in srgb, color-mix(in oklch, var(--mint) 50%, #fff) 30%, #fffffc);
+        background-color: var(--page-wash);
+        /* a phone clip's width on the page. The share clip is wider (1080) around the same phone. It and its card (also
+           1080) fit side by side in the body width at 1080/894 of this */
+        --clip: 284px;
+        --framed: var(--clip);
+        --case: 0px;
+        --case-color: transparent;
+        --screen-radius: 0px;
+        --fig-cap-gap: 20px;
+    }
+
+    /* sizes that follow from the screen width. A before and after pair works them out again from its own screen width */
     body.page-palet,
     .pc-pairs {
         --case: calc(var(--screen) * 3 / 140);
@@ -358,8 +379,8 @@
         padding-top: calc(var(--col) * 0.0944);
     }
 
-    /* every row after the first: the grid gap plus this margin is the row space. A margin, not padding,
-       so the space is not part of the card's link */
+    /* every row after the first: the grid gap plus this margin makes the row space. A margin, not padding, so the space
+       is not part of the card's link */
     .portfolio-item:nth-child(n + 4) {
         margin-top: calc(var(--row-space) - var(--title-gap));
     }
@@ -519,14 +540,14 @@
         border-top: 1px solid var(--rule);
     }
 
-    /* one facts block on every page: a single row of equal columns, one per fact, at the width of text in columns.
-       A column needs 220px (about 24 characters), so on narrower screens four facts go two by two and three stack */
+    /* one facts block on every page: a row of equal columns, one per fact, as wide as text in columns. A column needs
+       220px (about 24 characters). On narrower screens four facts go two by two and three stack */
     :is(.cg-col, .project-section):has(> .project-facts) {
         container-type: inline-size;
     }
 
-    /* the rule over the facts and the contents list keeps 32px of air to the letters on both sides. In Courier New
-       15/24 the capitals start 6.6px into the line and the baseline sits 8.5px above its end */
+    /* the rule over the facts and the contents list keeps 32px of space to the letters on both sides. In Courier New
+       15/24 the capitals start 6.6px into the line, and the baseline sits 8.5px above its end */
     .project-facts,
     .page-toc {
         --cap-in: 6.6px;
@@ -547,8 +568,8 @@
         line-height: 1.6;
     }
 
-    /* a label sits 32px above its text, baseline to baseline, so it reads as a title: one 24px line plus 8px, less the
-       half pixel the 14px text sits lower in its line */
+    /* a label sits 32px above its text, baseline to baseline, so it reads as a title. That is one 24px line plus 8px,
+       less the half pixel the 14px text sits lower in its line */
     .project-facts dt {
         font-weight: 700;
         margin-bottom: 7.5px;
@@ -570,8 +591,8 @@
         margin-top: 32px;
     }
 
-    /* a facts block in a column beside a picture stops growing past a 1440 laptop, as charts do: its lines were set
-       to fill each box at that width, so a wider window keeps that width (the column's at 1440) and its left edge */
+    /* a facts block beside a picture stops growing past a 1440 laptop, like the charts. Its lines were set to fill each
+       box at that width. A wider window keeps that width (the column's at 1440) and its left edge */
     @media (min-width: 1441px) {
         .cg-col:not(.col-8) > .project-facts.in-column {
             width: calc((1440px - 2 * var(--page-pad) - 11 * var(--gutter)) / 12 * var(--cols) + (var(--cols) - 1) * var(--gutter));
@@ -602,18 +623,18 @@
         }
     }
 
-    /* a contents list under the facts on long pages (20 or more screens on a 1440 laptop, with 5 or more sections). It
-       lists every section title that is not a subtitle. The same width, rule and columns as the facts block, with the
-       section links in up to four columns that run top to bottom. The links are one step smaller (14px) and the title
-       keeps the facts' 15px. A column needs 264px, the longest link at 14px, so narrow screens get fewer and no link wraps */
+    /* a contents list under the facts on long pages (20 or more screens on a 1440 laptop, and 5 or more sections). It
+       lists every section title except subtitles. It shares the facts block's width, rule and columns, with up to four
+       columns of links that run top to bottom. Links are one step smaller (14px), and the title keeps the facts' 15px.
+       A column needs 264px for the longest link, so narrow screens get fewer columns and no link wraps */
     .project-facts:has(+ .page-toc) {
         gap: var(--facts-gap);
         padding-bottom: calc(32px - var(--base-in));
     }
 
-    /* the two are wider than the content column (--wide) and stay centered on it, never wider than the titles. A facts
-       block inside a centered body column does the same, so it looks like the facts at the top of every page whatever
-       the window: four facts take the 1200px row of the contents list, three take the 1084px row of the other pages */
+    /* both are wider than the content column (--wide) and stay centered on it, never wider than the titles. A facts block
+       in a centered body column does the same, so it matches the facts at the top of every page. Four facts take the
+       1200px row of the contents list, three take the 1084px row of the other pages */
     .project-facts:is(:has(+ .page-toc), .col-8 > *),
     .page-toc {
         --facts-width: min(var(--facts-max, var(--facts)), var(--size-title));
@@ -629,8 +650,8 @@
         gap: var(--facts-gap);
     }
 
-    /* these wider blocks are wider than the column they sit in, so they take the same steps as above by the window
-       instead: at the block's width of 1023, 755 and 487px */
+    /* these blocks are wider than their column, so they step down by the window instead. The steps fall where the block
+       itself is 1023, 755 and 487px wide, as above */
     @media (max-width: 1159px) {
         .project-facts:has(> :nth-child(4)):is(:has(+ .page-toc), .col-8 > *) {
             grid-auto-flow: row;
@@ -661,8 +682,8 @@
         line-height: 1.6;
     }
 
-    /* 32px from its baseline to the first link's, like a facts label: the facts' 8px, less the 3px above each link and
-       the half pixel a 14px letter sits lower in its 24px line */
+    /* 32px from its baseline to the first link's, like a facts label. That is the facts' 8px, less the 3px above each
+       link and the half pixel a 14px letter sits lower in its 24px line */
     .page-toc-title {
         font-weight: 700;
         margin: 0 0 4.5px;
@@ -864,7 +885,7 @@
         font-weight: 300;
         text-align: center;
         line-height: 1.4;
-        /* the padding narrows the line and leaves room below, the negative margin takes back the space above */
+        /* the padding narrows the line and leaves room below. The negative margin takes back the space above */
         padding: 156px;
         margin-top: -160px;
     }
@@ -889,7 +910,7 @@
         margin-top: 24px;
     }
 
-    /* a one-line note under a title keeps the same 24px above the media that follows it, also when that media sits in a project-detail block */
+    /* a one-line note under a title keeps the same 24px above the media after it, also inside a project-detail block */
     .cg-row:has(> .cg-col > .image-caption:only-child) + .project-detail {
         margin-top: 24px;
     }
@@ -918,7 +939,6 @@
         margin-top: 60px;
     }
 
-    /* every caption: 14px on 24px lines */
     .cg-caption,
     .image-caption {
         font-family: var(--mono);
@@ -936,8 +956,8 @@
         margin-top: 16px;
     }
 
-    /* every caption under a picture or video starts 36px below it. A credit or note sits on its own line, in parentheses,
-       not bold, under the bold title if there is one */
+    /* every caption starts 36px below its picture or video. A credit or note sits on its own line, in parentheses and not
+       bold, under the bold title if there is one */
     :is(img, video, picture, iframe, .video-wrapper, .walk-video) + .image-caption {
         margin-top: 36px;
     }
@@ -961,15 +981,15 @@
         line-height: 33px;
     }
 
-    /* key words in running text sit one weight step above the body: Courier New's bold, its only heavier weight */
+    /* key words in running text sit one weight step above the body. Bold is Courier New's only heavier weight */
     strong {
         font-weight: 700;
     }
 
-    /* a sub-head inside a text block is an h3, so screen readers can move between sub-topics. It keeps the text's own
+    /* a sub-head inside a text block is an h3, so screen readers can jump between sub-topics. It keeps the text's own
        size, one weight step up like a bold word */
-    /* headings, sub-heads, chart titles and labels, the research question and the big statements are short, so they break
-       into lines of about the same length (script.js leaves them out of its own line breaks) */
+    /* headings, sub-heads, chart titles, labels, the research question and the big statements are short. They break into
+       lines of about the same length (script.js leaves them out of its own line breaks) */
     .section-title,
     .desc-title,
     .pc-title,
@@ -991,23 +1011,23 @@
         margin-top: 12px;
     }
 
-    /* exact spoken words in body text (the one instruction testers heard), set apart by a thin rule at the left and
-       italic, so they read as said aloud and not as my own description */
+    /* exact spoken words in body text (the one instruction testers heard). A thin rule at the left and italic set them
+       apart, so they read as said aloud and not as my own description */
     .section-quote {
         padding-left: 20px;
         border-left: 2px solid #d9d3c7;
         font-style: italic;
     }
 
-    /* a sub-head on its own line (desc-head) leads straight into the text or list under it, so the first line sits as close
+    /* a sub-head on its own line (desc-head) leads straight into the text or list under it. Its first line sits as close
        to the sub-head as text that runs on in the same paragraph */
     :where(.desc-head + .section-description) {
         margin-top: 0;
     }
 
-    /* a new sub-topic inside a text block (it opens with a bold sub-head) starts 48px below the text before it.
-       A large sub-head starts --topic-gap below, the same as a sub-head that opens its own row, so sub-topics of one
-       level always sit the same distance apart */
+    /* a new sub-topic inside a text block (it opens with a bold sub-head) starts 48px below the text before it. A large
+       sub-head starts --topic-gap below, like a sub-head that opens its own row, so sub-topics of one level always sit
+       the same distance apart */
     :where(.section-description + .section-description:has(> .desc-title)) {
         margin-top: 48px;
     }
@@ -1017,7 +1037,7 @@
     }
 
     /* the exception: short text-only sub-topics that close a page (.short-topics, the takeaways) read as one closing
-       block, so they sit 80px apart instead of --topic-gap */
+       block. They sit 80px apart instead of --topic-gap */
     :where(.short-topics > .section-description + .section-description:has(> .desc-title.large:first-child)) {
         margin-top: 80px;
     }
@@ -1057,9 +1077,9 @@
         margin-top: 56px;
     }
 
-    /* one system for text in columns on every page: one width, centered, 48px between boxes both ways.
-       Two columns only sit side by side while each stays readable at 405px (45 characters).
-       Narrower, they stack into one column at the body text measure */
+    /* one system for text in columns on every page: one width, centered, 48px between boxes both ways. Two columns sit
+       side by side only while each stays readable at 405px (45 characters). Narrower, they stack into one column at the
+       body text measure */
     .cg-col:has(> .text-columns),
     .cg-row.side-by-side {
         container-type: inline-size;
@@ -1120,9 +1140,9 @@
         margin-bottom: 8px;
     }
 
-    /* the prototype and code links: pill buttons, one per line on the page's center line,
-       under "Try It Yourself" and again at the end of the page. Colors and type come from the Palet app's own
-       buttons (palet/tokens.css in the selected-builds repo): the prototype button in the brand lavender, the code button in the brand aqua */
+    /* the prototype and code links: pill buttons, one per line on the page's center line. They sit under "Try It
+       Yourself" and again at the end of the page. Colors and type come from the Palet app's own buttons (palet/tokens.css
+       in the selected-builds repo). The prototype button is the brand lavender, the code button the brand aqua */
     .project-links {
         --app-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
         --app-brown: #13110b;
@@ -1131,7 +1151,7 @@
         /* on hover, the deep lavender and aqua of the charts (--lav-d and --aqua-d) */
         --app-lavender-deep: #aebffd;
         --app-aqua-deep: #7fcde0;
-        /* the 3px brown edge under each button, and the space the eye sees between two buttons and from the last button
+        /* the 3px brown edge under each button. Then the space the eye sees between two buttons, and from the last button
            to the note under it */
         --press-depth: 3px;
         --button-gap: 40px;
@@ -1145,46 +1165,48 @@
         font-size: 15px;
     }
 
-    /* a solid 3px brown edge under each button: hover lifts it, a press pushes it down onto the edge.
-       The brown line around the pastel keeps its shape clear on the near-white page */
+    /* a solid 3px brown edge under each button. Hover lifts the button, and a press pushes it down onto the edge. The
+       brown line around the pastel keeps its shape clear on the near-white page */
     .project-links a {
         --lift: 0px;
+        --button-bg: var(--app-lavender);
+        --button-ink: var(--app-brown);
+        --button-hover-bg: var(--app-lavender-deep);
+        --button-hover-ink: var(--button-ink);
         display: block;
         inline-size: min(100%, 20em);
         padding: 14px 24px;
         border: 1.5px solid var(--app-brown);
         border-radius: 999px;
-        background: var(--app-lavender);
-        color: var(--app-brown);
+        background: var(--button-bg);
+        color: var(--button-ink);
         font-family: var(--app-font);
         font-weight: 600;
         line-height: 1.4;
         text-decoration: none;
         transform: translateY(calc(0px - var(--lift)));
         box-shadow: 0 calc(var(--press-depth) + var(--lift)) 0 var(--app-brown);
-        transition: background-color 0.2s,
+        transition: background-color 0.2s, color 0.2s,
                     transform 0.38s var(--spring), box-shadow 0.38s var(--spring);
     }
 
     /* the aqua with a fifth of white, a softer pastel next to the lavender */
     .project-links a.secondary {
-        background: color-mix(in srgb, var(--app-aqua) 80%, #fff);
+        --button-bg: color-mix(in srgb, var(--app-aqua) 80%, #fff);
+        --button-hover-bg: var(--app-aqua-deep);
     }
 
     @media (hover: hover) {
         .project-links a:hover {
             --lift: 2px;
-            background: var(--app-lavender-deep);
-        }
-
-        .project-links a.secondary:hover {
-            background: var(--app-aqua-deep);
+            background: var(--button-hover-bg);
+            color: var(--button-hover-ink);
         }
     }
 
     .project-links a:active {
         --lift: calc(0px - var(--press-depth));
-        transition-duration: 0.2s, 0.06s, 0.06s;
+        transition-duration: 0.2s, 0.2s, 0.06s, 0.06s;
     }
 
     .project-links a:focus-visible {
@@ -1192,8 +1214,8 @@
         outline-offset: 5px;
     }
 
-    /* a plain note under the buttons at the end of the page. Its 14px line keeps 6.3px of air above
-       its letters (measured in Chrome), so it moves up by that much and the letters sit --links-gap under the edge */
+    /* a plain note under the buttons at the end of the page. Its 14px line keeps 6.3px of space above its letters
+       (measured in Chrome). It moves up by that much, so the letters sit --links-gap under the edge */
     .project-links span {
         margin-top: calc(var(--links-gap) - var(--button-gap) - 6.3px);
         font-size: 14px;
@@ -1207,7 +1229,7 @@
 
     @media (prefers-reduced-motion: reduce) {
         .project-links a {
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .project-links a:hover,
@@ -1216,9 +1238,11 @@
         }
     }
 
-    /* a line under a section that leads to the longer write-up on GitHub, at caption size so it never competes with the body */
-    /* a link to the GitHub docs sits its own --link-gap under the chart or text it follows, wider than the chart rhythm, so it
-       reads as the close of the section and not as a caption. Its 14px line box keeps 6.5px of air above its capitals (measured in Chrome) */
+    /* a line under a section that leads to the longer write-up on GitHub. Caption size, so it never competes with the
+           body */
+    /* a GitHub docs link sits its own --link-gap under the chart or text above. The gap is wider than the chart rhythm,
+       so the link reads as the close of the section, not as a caption. Its 14px line box keeps 6.5px of space above its
+       capitals (measured in Chrome) */
     /* the label and the links sit in two columns, so a wrapped line starts under the first link, never under the label */
     .doc-link {
         display: grid;
@@ -1232,13 +1256,13 @@
         line-height: 1.6;
     }
 
-    /* under text the body line also keeps 9.5px of air below its last baseline, so the link moves up by that much */
+    /* under text the body line also keeps 9.5px of space below its last baseline, so the link moves up by that much */
     :is(.section-description, .text-columns) + .doc-link {
         margin-top: calc(var(--link-gap) - 6.5px - 9.5px);
     }
 
-    /* under a centered chart, table, image or video the link is centered too, so it lines up with what it follows.
-       Under text it stays left aligned, like the text */
+    /* under a centered chart, table, image or video the link is centered too, so it lines up with what it follows. Under
+       text it stays left aligned, like the text */
     :is(.pc, figure, img, table, .video-wrapper) + .doc-link {
         justify-content: center;
     }
@@ -1263,13 +1287,26 @@
         margin: 0;
     }
 
-    /* the clip captions are full sentences that describe a moment, not titles, so they drop the caption bold */
+    /* a QR code to open a live product on a phone. Large enough to scan from a laptop screen, centered under its list */
+    .qr-code {
+        max-width: var(--measure);
+        margin: 48px 0 0;
+    }
+
+    .qr-code img {
+        display: block;
+        width: 168px;
+        height: auto;
+        margin-inline: auto;
+    }
+
+    /* the clip captions are full sentences about a moment, not titles, so they drop the caption bold */
     .phone-grid .image-caption {
         font-weight: normal;
     }
 
     .toast {
-        /* the title line colors only: no dark, red or orange tones, so it never reads as a warning */
+        /* colors for the title line only. No dark, red or orange tones, so it never reads as a warning */
         --toast-1: #9df2c4;
         --toast-2: #8fd3ff;
         --toast-3: #c7b8ff;
@@ -1392,9 +1429,9 @@
         margin-top: calc(var(--text-media) - 10px);
     }
 
-    /* a picture that reads as one chart, a poster that sums up the study (.chart-gap), sits exactly --chart-gap under
-       the text's last baseline, the same gap as a chart under a chart. Section text (15px on 27px lines) keeps 9.5px
-       under its baseline */
+    /* a picture that reads as one chart, such as the poster that sums up the study (.chart-gap). It sits exactly
+       --chart-gap under the text's last baseline, like a chart under a chart. Section text (15px on 27px lines) keeps
+       9.5px under its baseline */
     .cg-row:has(.section-description:last-child) + .cg-row:has(> .cg-col > .chart-gap:first-child) {
         margin-top: calc(var(--chart-gap) - 9.5px);
     }
@@ -1488,7 +1525,7 @@
 
         body {
             padding: var(--page-top) 12px var(--page-end);
-            --footer-gap: 136px;
+            --footer-gap: 180px;
         }
 
         .header {
@@ -1636,32 +1673,31 @@
         --badge-gap: 12px;
         /* a heading over a group of phones and the phones it heads (a caption under a phone keeps its own --fig-cap-gap) */
         --group-gap: 44px;
-        /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the near-black of the app,
-           and caps a clearly lighter, still neutral brown, so a caps line never reads as the same tone as the text under it
-           and still passes 4.5:1 on every panel color. Numbers and values (big figures, means, totals, counts) are navy and
-           names are teal, to balance it */
+        /* deep versions of the brand colors, one per text level. Titles take the brand brown, close to the app's
+           near-black. Caps take a clearly lighter, still neutral brown, so a caps line never matches the text under it.
+           Both pass 4.5:1 on every panel color. Numbers and values (big figures, means, totals, counts) are navy, and
+           names are teal, to balance the browns */
         --head: #3a2c1b;
         --label: var(--teal);
         --caps: #806245;
         --value: #2e3778;
-        /* a heading over a group of phones: the brand coral, deepened until it passes 4.5:1 on the blue and lilac panels,
-           then a little more black (12%) so it reads calmer and steadier */
+        /* a heading over a group of phones: the brand coral, deepened until it passes 4.5:1 on the blue and lilac panels.
+           Then 12% more black, so it reads calmer and steadier */
         --group: #943f25;
         --line: rgba(68, 61, 43, 0.14);
         --edge: rgba(68, 61, 43, 0.32);
-        /* pale fills come in three families. Panels, the background of a whole chart, are the deepest, so the
-           near-white cards inside read as their own layer. Quiet panels (.pc-quiet) are lighter and calmer, for a chart
+        /* pale fills come in three families. Panels, the background of a whole chart, are the deepest, so the near-white
+           cards inside read as their own layer. Quiet panels (.pc-quiet) are lighter and calmer. They are for charts
            whose content carries its own color (art, palettes, colored marks, app screens), so that color leads. Bands,
-           the rows of a banded table on a white panel, are the lightest, so the text in them stays the lead.
-           The panel bases (OKLCH lightness in %, then strength) are the means of the colors I settled on in
-           each kind of chart */
+           the rows of a banded table on a white panel, are the lightest, so the text in them leads. The panel bases
+           (OKLCH lightness in %, then strength) are the means of the colors I settled on in each kind of chart */
         --panel-l: 95.29;
         --panel-c: 0.0219;
         --quiet-l: 96.4;
         --quiet-c: 0.0179;
         --band-l: 98%;
         --band-c: 0.01;
-        /* Palet's brand cream (--cream, set on the page) mixed a quarter into white reads as a warm near-white */
+        /* Palet's brand cream (--cream, set on the page), a quarter of it mixed into white, reads as a warm near-white */
         --cream-white: color-mix(in srgb, var(--cream) 25%, #fff);
         /* bars: nearly square corners and a hairline of warm white, so the color reads as a solid block */
         --bar-r: 4px;
@@ -1673,20 +1709,22 @@
         --coral-d: #f9a27b;
         --aqua-d: #7fcde0;
         --lav-d: #aebffd;
-        /* purple for the testers' mood line: the dots a soft violet, the line deeper so it holds on the purple rating band */
+        /* purple for the testers' mood line. The dots are a soft violet, and the line is deeper so it holds on the purple
+               rating band */
         --violet: #cbb3f5;
         --violet-d: #a98be8;
         /* the near-white surface of cards, tables and code inside a panel */
         --cell: rgba(255, 255, 255, 0.98);
         --serif: "DM Serif Display", Georgia, serif;
-        /* the tracking of every DM Serif line, 0 by default. The Palet page opens it to 0.5px at every size (text inside
-           the phone screens is part of the pictures, so it keeps the app's own spacing) */
+        /* the tracking of every DM Serif line, 0 by default. The Palet page opens it to 0.5px at every size. Text inside
+           the phone screens is part of the pictures, so it keeps the app's own spacing */
         --serif-track: 0;
         --voice: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
         --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         font-family: var(--ui);
-        /* one type scale for every chart: small caps and tags, body (the site caption size, which reads about as large as the
-           Courier body text), labels, group heads, captions under images, card heads, titles, and big numbers */
+        /* one type scale for every chart: small caps and tags, body, labels, group heads, captions under images, card
+           heads, titles and big numbers. Body is the site caption size, which reads about as large as the Courier body
+           text */
         --t-small: 11px;
         /* the line of small caps (eyebrows and table heads), on a whole pixel */
         --t-small-line: 16px;
@@ -1714,23 +1752,68 @@
         --serif-track: 0.5px;
     }
 
-    /* tracking is inherited, so the panel's own font keeps its normal spacing where it sits inside a serif line
-       (a badge or pill in a label, the note under a row name) */
+    /* FaceMate charts keep every chart rule and take the app's type and inks. Fredoka for titles, names and numbers, and
+       the app's text greens. Every bar and key gets a brand-green edge, since lime and rose need one to hold */
+    /* FaceMate's buttons follow the app's own: capitals in Fredoka, lime on the brand green (10.7:1) for the live app and
+       green on rose (9.6:1) for the code. Each turns to the other color on hover, as in the app */
+    .page-facemate .project-links {
+        --app-font: "Fredoka", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --app-brown: var(--fm-brand);
+    }
+
+    .page-facemate .project-links a {
+        --button-bg: var(--fm-brand);
+        --button-ink: var(--fm-lime);
+        --button-hover-bg: var(--fm-lime);
+        --button-hover-ink: var(--fm-brand);
+        letter-spacing: 1.2px;
+        text-indent: 1.2px;
+        text-transform: uppercase;
+    }
+
+    .page-facemate .project-links a.secondary {
+        --button-bg: var(--fm-rose);
+        --button-ink: var(--fm-brand);
+        --button-hover-bg: var(--fm-brand);
+        --button-hover-ink: var(--fm-rose);
+    }
+
+    .page-facemate .pc {
+        --serif: "Fredoka", var(--ui);
+        --ink1: #293a32;
+        --ink3: #56655e;
+        --head: var(--fm-ink);
+        --label: var(--fm-brand);
+        --caps: #4d5c55;
+        --value: var(--fm-ink);
+        --group: var(--fm-brand);
+        --line: rgba(7, 60, 51, 0.14);
+        --edge: rgba(7, 60, 51, 0.32);
+        --bar-line: var(--fm-brand);
+        /* marks take the brand too. Pills are the app's rose tags, and step badges ring in the brand green */
+        --butter: var(--fm-rose);
+        --coral-d: var(--fm-brand);
+        --aqua-d: var(--fm-brand);
+        --lav-d: var(--fm-brand);
+    }
+
+    /* tracking is inherited, so the panel's own font resets it inside a serif line. That covers a badge or pill in a
+       label, and the note under a row name */
     .pc :is(.pc-badge, .pc-pill, .pc-level, .pc-note) {
         letter-spacing: 0;
     }
 
-    /* a full-width panel squares its corners where it meets the window edges, and rounds them again once a window
-       wider than 1440 leaves room around it */
+    /* a full-width panel squares its corners where it meets the window edges. It rounds them again once a window wider
+       than 1440 leaves room around it */
     .pc.size-full {
         border-radius: clamp(0px, (100vw - var(--view)) * 99, 24px);
     }
 
-    /* each panel color: its hue angle, and how far it sits from the family base to read right
-       to my eye (lightness in %, then strength). Measured colors keep their own offsets. New hues take the offsets between their two
-       nearest measured neighbors, so every color reads at the same weight. Blue-greens (sea, teal, aqua) and coral
-       read heavy to me, so they sit lighter and weaker. Eleven hues ~30 degrees apart keep
-       neighboring charts clearly different. No hue between 85 and 105: at this strength it reads as cream */
+    /* each panel color: its hue angle, and its offset from the family base (lightness in %, then strength) so it reads
+       right to my eye. Measured colors keep their own offsets. New hues take the offsets between their two nearest
+       measured neighbors, so every color reads at the same weight. Blue-greens (sea, teal, aqua) and coral read heavy to
+       me, so they sit lighter and weaker. Eleven hues about 30 degrees apart keep neighboring charts clearly different.
+       No hue between 85 and 105, because at this strength it reads as cream */
     .pc-rose { --hue: 349; --dl: 0.78; --dc: -0.0053; }
     .pc-coral { --hue: 34; --dl: 0.51; --dc: -0.0017; }
     .pc-peach { --hue: 63; --dl: 0.44; --dc: 0.0023; }
@@ -1742,7 +1825,12 @@
     .pc-peri { --hue: 272; --dl: -0.29; --dc: -0.006; }
     .pc-lilac { --hue: 300; --dl: 0.29; --dc: -0.010; }
     .pc-orchid { --hue: 325; --dl: 1.07; --dc: -0.006; }
-    :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid) {
+    /* FaceMate's panels take their hues from its own brand: the lime, the mint highlighter and the dusty rose. Each uses
+       the offsets of its nearest measured hue above, so it reads at the same weight as the Palet colors */
+    .pc-fm-lime { --hue: 132; --dl: 0.4; --dc: 0.0006; }
+    .pc-fm-mint { --hue: 172; --dl: 0.27; --dc: -0.001; }
+    .pc-fm-rose { --hue: 4; --dl: 0.69; --dc: -0.0041; }
+    :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid, .pc-fm-lime, .pc-fm-mint, .pc-fm-rose) {
         --fill: oklch(calc((var(--panel-l) + var(--dl)) * 1%) calc(var(--panel-c) + var(--dc)) var(--hue));
     }
 
@@ -1774,7 +1862,8 @@
         max-width: 64ch;
     }
 
-    /* one key sentence on its own card, such as the research question: a caps lead-in, then the sentence large in the title serif */
+    /* one key sentence on its own card, such as the research question. A caps lead-in, then the sentence large in the
+           title serif */
     .pc-question {
         margin-top: 12px;
         font-family: var(--serif);
@@ -1818,8 +1907,8 @@
         margin-top: 4px;
     }
 
-    /* captions under images and screens read one step larger than chart text: the name at the caption size, the line under it
-       at body size */
+    /* captions under images and screens read one step larger than chart text. The name is at caption size, the line under
+       it at body size */
     :is(.pc-figs, .pc-screens, .pc-pair) :is(figcaption.pc-label, figcaption > .pc-label) {
         font-size: var(--t-cap);
         line-height: 1.25;
@@ -1831,7 +1920,7 @@
     }
 
     /* the first line of a card, or of a numbered row in a table, is its title. The number is one title line tall, so it
-       sits beside the first line, also when the title wraps */
+       sits beside the first line even when the title wraps */
     :is(.pc-card, .pc-table td) > .pc-label:first-child {
         display: flex;
         align-items: flex-start;
@@ -1842,7 +1931,7 @@
         margin-top: 4px;
     }
 
-    /* the line under a numbered title starts where the title's words start, past the number and its gap, not under the number */
+    /* the line under a numbered title starts where the title's words start, past the number and its gap */
     .pc-label:has(> .pc-badge:first-child) ~ .pc-note {
         padding-left: calc(var(--badge) + var(--badge-gap));
     }
@@ -1862,8 +1951,8 @@
         font-style: italic;
     }
 
-    /* real product output in the app's own fonts: SF Pro, the brand sans, like the points card and the people's messages in
-       the app. Only Palet's own chat lines keep New York, the serif the app saves for Palet's voice */
+    /* real product output in the app's own fonts. SF Pro, the brand sans, like the points card and the people's messages
+       in the app. Only Palet's own chat lines keep New York, the serif the app saves for Palet's voice */
     .pc-sample {
         background: #fdf8ee;
         border-radius: 12px;
@@ -1954,7 +2043,7 @@
     }
 
     /* a pill keeps its own line height, so every pill is 20px tall whatever text it sits beside. Top alignment stops the
-       text line around it from adding space under the pill for letters that hang below the baseline */
+       line around it from adding space under the pill for letters that hang below the baseline */
     .pc-pill,
     .pc-level {
         display: inline-block;
@@ -1999,8 +2088,8 @@
         font-size: var(--t-small);
         font-weight: 600;
         color: var(--ink1);
-        /* a deep ring and a pale fill of one color: the step color made darker and a little richer, and the same color
-           softened and mixed toward white. Both kept low in strength, as the panels are */
+        /* a deep ring and a pale fill of one color. The ring is the step color made darker and a little richer. The fill
+           is the same color softened and mixed toward white. Both stay low in strength, like the panels */
         --badge-ring: oklch(from var(--c, var(--lav-d)) calc(l - 0.2) calc(c * 1.3) h);
         --badge-fill: color-mix(in srgb, oklch(from var(--c, var(--lav-d)) l calc(c * 0.8) h) 30%, #fff);
         background: var(--badge-fill);
@@ -2028,8 +2117,8 @@
         position: relative;
     }
 
-    /* steps under a row of pictures use the pictures' columns, so each card stands under a picture, and sit 28px under the
-       captions, closer than --part, because they read as part of the same row */
+    /* steps under a row of pictures use the pictures' columns, so each card stands under a picture. They sit 28px under
+       the captions, closer than --part, because they read as part of the same row */
     .pc-figs + .pc-steps {
         margin-top: 28px;
         column-gap: 20px;
@@ -2053,10 +2142,10 @@
         content: none;
     }
 
-    /* a swimlane flow: five phases read left to right, with a lane each for the user, the AI and my code. Color marks only
-       the lanes. The phases are parted by thin lines, and so are the steps inside a lane. Every step carries its number, so
-       the order reads across the lanes. Below a wide chart (the base rules) each phase stacks its steps as cards in number
-       order, each in its lane's fill with a tag that says who does it */
+    /* a swimlane flow: five phases read left to right, with a lane each for the user, the AI and my code. Color marks
+       only the lanes. Thin lines part the phases, and the steps inside a lane. Every step carries its number, so the
+       order reads across the lanes. Below a wide chart (the base rules) each phase stacks its steps as cards in number
+       order. Each card has its lane's fill and a tag that says who does it */
     .pc-lanes {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -2075,7 +2164,7 @@
         gap: 12px;
     }
 
-    /* between a phone and a wide chart, each card keeps the 182px of text a step has on the wide chart, so every note
+    /* between a phone and a wide chart, each card keeps the 182px of text a step has on the wide chart. Every note then
        breaks where it does there. Three cards a row, centered */
     @container (min-width: 666px) and (max-width: 959px) {
         .pc-phase {
@@ -2168,9 +2257,9 @@
     .lane-user { --c: #ccd8fe; --lane-hue: 276; --row: 2; }
     .lane-ai { --c: #a2dbe8; --lane-hue: 213; --row: 3; }
     .lane-code { --c: #fcb897; --lane-hue: 47; --row: 4; }
-    /* every row takes its own hue, so no two rows look alike unless they belong together: the phase names and the notes,
+    /* every row takes its own hue, so no two rows look alike unless they belong together. The phase names and the notes,
        the table's head and foot, share a pale rose. The rows of how testers felt take purple, butter and sage, the hues
-       left between the lanes'. No gray: here gray would read as switched off */
+       left between the lanes'. No gray, because here gray would read as switched off */
     .lane-head,
     .lane-note { --lane-hue: 355; }
     .lane-rating { --lane-hue: 321; }
@@ -2196,21 +2285,22 @@
         --lane-bg: oklch(var(--band-l) var(--band-c) var(--lane-hue));
     }
 
-    /* on a white panel with an edge, because the lanes carry the color: the edge keeps it apart from the warm page
-       without adding a color of its own */
+    /* a white panel with an edge, because the lanes carry the color. The edge sets it apart from the warm page without
+       adding a color of its own */
     .pc-white {
         --fill: #fff;
         box-shadow: inset 0 0 0 1px var(--line);
     }
 
-    /* a chart at the 10-column width of a 1440 laptop, the full content width below it */
+    /* a chart at the 10-column width of a 1440 laptop, and the full content width below that */
     .pc-columns {
         width: min(var(--columns), 100%);
         margin-inline: auto;
     }
 
-    /* a wide chart: a slim lane name, then the five phases with a 24px slot (--slot) between them. The lane fills meet 8px
-       apart (--band-gap), a white line between them, and reach 12px past the content on both sides, so no text meets their edge */
+    /* a wide chart: a slim lane name, then the five phases with a 24px slot (--slot) between them. The lane fills meet
+       8px apart (--band-gap), with a white line between them. They reach 12px past the content on both sides, so no text
+       meets their edge */
     @container (min-width: 960px) {
         .pc-lanes {
             position: relative;
@@ -2218,12 +2308,12 @@
             --band-gap: 8px;
             grid-template-columns: 16px repeat(5, minmax(0, 1fr));
             gap: var(--band-gap) var(--slot);
-            /* the table of fills gets one set of round corners, 12px out to where the fills reach */
+            /* the table of fills gets one set of round corners, 12px out where the fills end */
             clip-path: inset(0 -12px round 12px);
         }
 
         /* a lane fill is placed out of flow, so it takes no grid cells and the phases still fill the five columns. Out of
-           flow, a fill needs its row end too (span 1 in its row rule), or it would run to the bottom of the grid */
+           flow, a fill also needs its row end (span 1 in its row rule), or it would run to the bottom of the grid */
         .pc-band {
             display: block;
             position: absolute;
@@ -2241,8 +2331,8 @@
             writing-mode: vertical-rl;
             transform: rotate(180deg);
             text-align: center;
-            /* a row is always tall enough for its name, with 8px to spare at each end. In vertical text the inline
-               size is the height, and max-content keeps the grid from squeezing it */
+            /* a row is always tall enough for its name, with 8px to spare at each end. In vertical text the inline size
+               is the height, and max-content keeps the grid from squeezing it */
             inline-size: max-content;
             padding-inline: 8px;
         }
@@ -2254,7 +2344,7 @@
             gap: var(--band-gap);
         }
 
-        /* every lane shows 12px of air above and below its letters, measured on screen. The paddings are 12px less the
+        /* every lane shows 12px of space above and below its letters, measured on screen. The paddings are 12px less the
            room a line of text keeps above its letters, or the 2px a note keeps below. The phase row holds two lines and a
            pill, so it keeps 16px, or it would look tighter than the rest */
         .pc-phase-head {
@@ -2283,8 +2373,8 @@
             margin-top: -4px;
         }
 
-        /* on a wide chart a step is plain text on its lane. A thin line parts the steps in a lane, and one runs down the
-           middle of every slot between columns, across the white lines between the lanes, top to bottom */
+        /* on a wide chart a step is plain text on its lane. A thin line parts the steps in a lane. Another runs down the
+           middle of every slot between columns, across the white lines between lanes, top to bottom */
         .pc-lanes .pc-card {
             padding: 0;
             border-radius: 0;
@@ -2318,16 +2408,16 @@
             display: none;
         }
 
-        /* the lines between the columns run through the phase names too, so the numbers carry the order and no
-           arrow is needed */
+        /* the lines between the columns run through the phase names too. The numbers carry the order, so no arrow is
+           needed */
         .pc-phase + .pc-phase::before {
             content: none;
         }
     }
 
     /* how testers felt: three more rows in the user flow, under its last lane, so each phase's feelings sit under its
-       steps. One row plots the mean rating of each phase on a 1 to 5 scale, with a face for the feeling it rated. Below
-       a wide chart each phase ends with these rows as cards, after its steps */
+       steps. One row plots the mean rating of each phase on a 1 to 5 scale, with a face for the feeling. Below a wide
+       chart each phase ends with these rows as cards, after its steps */
     .pc-lane:is(.lane-feel, .lane-note) {
         order: 1000;
         display: grid;
@@ -2367,7 +2457,8 @@
     }
 
     @container (min-width: 960px) {
-        /* the rating row holds 36px above the plot for the faces, a 48px plot (12px a point) and 16px below it for the lowest tick */
+        /* the rating row holds 36px above the plot for the faces, a 48px plot (12px a point) and 16px below for the
+               lowest tick */
         .pc-feel {
             --plot: 48px;
             grid-template-rows: repeat(4, auto) calc(36px + var(--plot) + 16px) repeat(3, auto);
@@ -2385,8 +2476,9 @@
             background: none;
         }
 
-        /* rules at every whole rating, drawn by each phase's plot across its column and half of each slot, so they meet
-           in one line. They start right of the ticks, which sit just past the first column's divider, beside the first dot */
+        /* rules at every whole rating. Each phase's plot draws them across its column and half of each slot, so they meet
+           in one line. They start right of the ticks, which sit just past the first column's divider, beside the first
+           dot */
         .pc-feel-plot {
             position: absolute;
             inset: 36px 0 16px;
@@ -2460,9 +2552,9 @@
         }
     }
 
-    /* chart rhythm: text to chart, chart to text and chart to chart all look the same --chart-gap (44px). Text sits
-       --chart-text from a chart, less the air its line box keeps, and one chart sits --chart-chart under another.
-       Section titles and new sub-topics keep their own, larger gaps */
+    /* chart rhythm: text to chart, chart to text and chart to chart all look like the same --chart-gap (44px). Text sits
+       --chart-text from a chart, less the space its line box keeps. One chart sits --chart-chart under another. Section
+       titles and new sub-topics keep their own, larger gaps */
     .cg-row:has(> .cg-col > .pc) {
         margin-top: 48px;
     }
@@ -2480,9 +2572,9 @@
         margin-top: var(--chart-chart);
     }
 
-    /* a chart followed by a chart of another width, or a section's facts followed by a chart, reads as a new sub-topic:
-       the gap matches the one above a large bold sub-head, as the eye sees it. The facts' last baseline sits 8.5px above
-       their box. Another width is another column, or in the full row another size tier (or none) */
+    /* a chart followed by a chart of another width, or a section's facts followed by a chart, reads as a new sub-topic.
+       The gap matches the one above a large bold sub-head, as the eye sees it. The facts' last baseline sits 8.5px above
+       their box. Another width means another column, or in the full row another size tier (or none) */
     .cg-row:has(> .col-8 > .pc:last-child) + .cg-row:has(> .col-12 > .pc:first-child),
     .cg-row:has(> .col-12 > .pc:last-child) + .cg-row:has(> .col-8 > .pc:first-child),
     .cg-row:has(> .col-12 > .pc.size-full:last-child) + .cg-row:has(> .col-12 > .pc:not(.size-full):first-child),
@@ -2499,7 +2591,7 @@
         margin-top: calc(var(--topic-seen) - 8.5px);
     }
 
-    /* text after a chart inside the same column follows the same gap, and a new sub-topic the same --topic-gap as a row */
+    /* text after a chart in the same column follows the same gap. A new sub-topic keeps the same --topic-gap as a row */
     .pc + .section-description {
         margin-top: var(--chart-text);
     }
@@ -2514,9 +2606,9 @@
         margin-top: var(--topic-gap);
     }
 
-    /* right under a section title with no intro, the sub-head opens the section's first topic, so it keeps the title's
-       own 40px, like a picture there does */
-    /* (the same :is() list as above, so this rule always outranks it) */
+    /* right under a section title with no intro, the sub-head opens the section's first topic. It keeps the title's own
+       40px, as a picture there does */
+    /* (the same :is() list as above, so this rule always wins over it) */
     div:has(> .section-title) + .cg-row:is(:has(> .cg-col > .section-description:first-child > .desc-title.large:first-child),
                :has(> .cg-col > .text-columns:first-child > div:first-child > .section-description:first-child > .desc-title.large:first-child)) {
         margin-top: 40px;
@@ -2529,14 +2621,14 @@
         margin-inline: auto;
     }
 
-    /* a chart with long screens that open in place does not zoom, so a click there has only one meaning */
+    /* a chart with long screens that open in place does not zoom, so a click there means only one thing */
     figure.pc:not(:has(.pc-tall)),
     img.zoomable {
         cursor: zoom-in;
     }
 
-    /* the corner button that opens a chart full screen. It stays quiet until the chart is hovered or the button has focus,
-       and it is always shown on touch screens, where there is no hover */
+    /* the corner button that opens a chart full screen. It stays quiet until the chart is hovered or the button has
+       focus. Touch screens have no hover, so there it always shows */
     .pc-expand {
         position: absolute;
         top: 8px;
@@ -2567,12 +2659,11 @@
         outline-offset: 2px;
     }
 
-    /* while it is pressed the arrows take the label color, with no ring */
     .pc-expand:active {
         color: var(--label);
     }
 
-    /* back from a full screen view closed with the mouse: focus stays for the keyboard, but shows no ring */
+    /* back from a full screen view closed with the mouse. Focus stays for the keyboard but shows no ring */
     [data-quiet]:focus-visible {
         outline: none;
     }
@@ -2591,7 +2682,7 @@
         position: fixed;
         inset: 0;
         z-index: 2000;
-        /* flex with auto margins centers what fits and scrolls what does not from its top left edge */
+        /* flex with auto margins centers what fits, and scrolls what does not from its top left edge */
         display: flex;
         padding: 24px;
         overflow: auto;
@@ -2695,8 +2786,8 @@
     }
 
     .pc-table {
-        /* --cell-gap is the air between two columns, set by script.js from each table's text columns: 24px for short lines,
-           4px more for each step of longer lines, so long sentences side by side stay apart */
+        /* --cell-gap is the space between two columns. script.js sets it from each table's text columns: 24px for short
+           lines, 4px more for each step of longer lines. Long sentences side by side then stay apart */
         --cell-gap: 24px;
         width: 100%;
         border-collapse: collapse;
@@ -2722,7 +2813,7 @@
         vertical-align: top;
     }
 
-    /* the outer edges keep 12px whatever the gap between columns (rows stack in a narrow chart and set their own padding) */
+    /* the outer edges keep 12px whatever the gap between columns. In a narrow chart rows stack and set their own padding */
     @container (min-width: 600px) {
         .pc-table :is(th, td):first-child {
             padding-left: 12px;
@@ -2750,7 +2841,8 @@
     }
 
     /* a step table: one row per step, read top to bottom, the numbered step on the left and what it holds on the right.
-       More air at the outer edges and a narrower step column bring the two columns closer, so each step reads as one line */
+       More space at the outer edges and a narrower step column bring the two columns closer, so each step reads as one
+       line */
     .pc-stage-table td:first-child {
         width: 34%;
         padding-left: 24px;
@@ -2764,12 +2856,12 @@
         border-top: 0;
     }
 
-    /* each step holds several lines, so steps sit 40px apart (the same air as --part), not the 24px of a one-line row */
+    /* each step holds several lines, so steps sit 40px apart (like --part), not the 24px of a one-line row */
     .pc-stage-table td {
         padding-block: 20px;
     }
 
-    /* the keyword table: each category's five keywords as pills in the category color, the name lined up with them */
+    /* the keyword table: each category's five keywords as pills in the category color, with the name lined up with them */
     .pc-keyword-table td {
         vertical-align: middle;
     }
@@ -2780,15 +2872,15 @@
         gap: 8px;
     }
 
-    /* a column of short numbers centers them under its head. Text, and counts written as words like "4 of 5", start on the
-       head's own left line */
+    /* a column of short numbers centers them under its head. Text, and counts in words like "4 of 5", start on the head's
+       own left line */
     .pc-table .num {
         text-align: center;
         font-variant-numeric: tabular-nums;
     }
 
-    /* every column gap reads as the same 24px of cell padding, measured from each column's widest item: a number column, or a
-       short column marked .fit, hugs that item, head included, and the text columns share the rest */
+    /* every column gap reads as the same 24px of cell padding, measured from each column's widest item. A number column
+       or a short column marked .fit hugs that item, head included. The text columns share the rest */
     .pc-table :is(th.num, th.fit) {
         width: 1%;
     }
@@ -2797,7 +2889,7 @@
         white-space: nowrap;
     }
 
-    /* a table of short items (.pc-even): script.js sets each column to its widest item plus the same air, so every item
+    /* a table of short items (.pc-even): script.js sets each column to its widest item plus the same space, so every item
        stays on one line */
     .pc-table:is(.is-even, .is-fit) {
         table-layout: fixed;
@@ -2807,8 +2899,8 @@
         white-space: nowrap;
     }
 
-    /* a table that sets two versions side by side: the two compared columns share the width equally.
-       The column widths in the tables below are the layout without script. script.js sets them by measure (fitColumns) */
+    /* a table that sets two versions side by side: the two compared columns share the width equally. The column widths in
+       the tables below are the layout without script. script.js sets them by measure (fitColumns) */
     .pc-compare {
         table-layout: fixed;
     }
@@ -2873,8 +2965,13 @@
         margin-left: auto;
     }
 
-    /* groups of bars side by side. In a group the names share one column as wide as the longest name, set flush right,
-       so every name sits the same 8px from its bar, like the 8px from bar to value. The room the names no longer take
+    /* a key inside a table cell names its row, so it keeps no space above */
+    td > .pc-key:first-child {
+        margin-top: 0;
+    }
+
+    /* groups of bars side by side. In a group the names share one column as wide as the longest name, set flush right.
+       Every name then sits the same 8px from its bar, like the 8px from bar to value. The room the names no longer take
        goes to the space between groups */
     .pc-bars {
         display: grid;
@@ -2962,15 +3059,15 @@
         box-shadow: inset 1px 0 0 var(--bar-line);
     }
 
-    /* row charts share one column grid across their rows: a label or value column is as wide as its widest item, the bar
-       takes the rest, and every gap between columns is the same 24px, like the table cell padding */
+    /* row charts share one column grid across their rows. A label or value column is as wide as its widest item, and the
+       bar takes the rest. Every gap between columns is the same 24px, like the table cell padding */
     .pc-rows {
         display: grid;
         gap: 16px 24px;
     }
 
-    /* the statement and the bar share the room evenly, so every short statement fits on one line ("…fun and meaningful",
-       the longest, needs 285px of the 290) and only the long first one takes two */
+    /* the statement and the bar share the room evenly. Every short statement fits on one line ("…fun and meaningful", the
+       longest, needs 285px of the 290), and only the long first one takes two */
     .pc-rows:has(> .pc-rate) {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
         row-gap: 32px;
@@ -2988,8 +3085,8 @@
         align-items: center;
     }
 
-    /* a rating row: the bar and the mean center on the statement, and the note under it takes a second row, so a row
-       with a note keeps its bar level with its statement like every other row */
+    /* a rating row: the bar and the mean center on the statement, and the note under it takes a second row. A row with a
+       note then keeps its bar level with its statement like every other row */
     .pc-rate > :first-child {
         grid-area: 1 / 1;
     }
@@ -3054,7 +3151,7 @@
         display: block;
         width: 100%;
         height: auto;
-        aspect-ratio: 1;
+        aspect-ratio: var(--fig-ratio, 1);
         object-fit: cover;
         border-radius: 12px;
         box-shadow: 0 0 0 0.75px var(--edge);
@@ -3075,27 +3172,27 @@
         border-radius: 12px;
     }
 
-    /* a board picture shares its panel's color, so a rounded corner shows nothing and would only cut into the marks that
-       sit at the picture's edge */
+    /* a board picture shares its panel's color, so a rounded corner shows nothing. It would only cut into the marks at
+       the picture's edge */
     .pc-board .pc-shot {
         border-radius: 0;
     }
 
     /* wireframe sheets of different widths, one under another at one shared scale, so a phone is the same size on every
-       sheet. --w is a sheet's own width, and the widest sheet (1740) fills the panel. Each sheet centers on the panel,
-       so its centered title and its row of phones share one middle line */
+       sheet. --w is a sheet's own width, and the widest sheet (1740) fills the panel. Each sheet centers on the panel, so
+       its centered title and its row of phones share one middle line */
     .pc-sheets {
         display: grid;
         justify-items: center;
         /* 48 between the sheets, plus the white each sheet keeps around itself, leaves about 90 from one sheet's last
-           caption to the next sheet's title, so each stage reads as its own group */
+           caption to the next sheet's title. Each stage then reads as its own group */
         gap: 48px;
     }
 
-    /* the information architecture, in live text: the app at the top, a line down to its five areas, and each area's
-       screens in order under its head. Each area keeps the pale color it has in the brand (butter, aqua, lavender, sage,
-       coral). A screen that only the real app would have is a white card with a dashed edge, the one place gray marks
-       something switched off. Two boxes at the foot say what was left out on purpose and what the prototype skips */
+    /* the information architecture, in live text. The app sits at the top, with a line down to its five areas and each
+       area's screens in order under its head. Each area keeps its pale brand color (butter, aqua, lavender, sage, coral).
+       A screen that only the real app would have is a white card with a dashed edge, the one place gray marks something
+       switched off. Two boxes at the foot say what was left out on purpose and what the prototype skips */
     .pc-ia {
         --ia-gap: 16px;
         --ia-line: #d6cbb7;
@@ -3135,8 +3232,8 @@
         color: var(--ink1);
     }
 
-    /* on a wide chart the cards of all five areas line up in rows: each area takes the same ten rows (a head and up to
-       nine screens) through subgrid, so a row is as tall as its tallest card */
+    /* on a wide chart the cards of all five areas line up in rows. Through subgrid each area takes the same ten rows (a
+       head and up to nine screens), so a row is as tall as its tallest card */
     .ia-tabs {
         position: relative;
         display: grid;
@@ -3359,29 +3456,29 @@
         }
     }
 
-    /* the sheets stop growing at the size they have on a 1440 laptop (the widest 1240 wide), where their spacing was set
-       in page pixels: 36 from a title to its phones and 20 from the phones to their captions */
+    /* the sheets stop growing at their size on a 1440 laptop (the widest 1240 wide). Their spacing was set there in page
+       pixels: 36 from a title to its phones and 20 from the phones to their captions */
     .pc-sheets img {
         width: min(var(--w) / 1740 * 100%, var(--w) * 1240px / 1740);
         height: auto;
     }
 
-    /* a board picture (.pc-board) is laid out on its panel's own color, so the picture and its panel read as one surface.
-       The brand board keeps the light brand coral it was made on */
+    /* a board picture (.pc-board) is laid out on its panel's own color, so picture and panel read as one surface. The
+       brand board keeps the light brand coral it was made on */
     .pc-brand-coral {
         --fill: #feede4;
     }
 
-    /* the components board sits a step deeper and richer than a lilac chart (the same color is in its picture), so the
-       white parts on it stand out */
+    /* the components board sits a step deeper and richer than a lilac chart, so the white parts on it stand out. The same
+       color is in its picture */
     .pc-board.pc-lilac {
         --fill: #ede9f6;
     }
 
-    /* a group heading over phones (a before and after pair): Palet's own serif, New York, upright and
-       semibold, in deep brand coral, the one warm color among the chart's browns. It leads the group and never reads as a
-       caption (DM Serif, teal), a chart title (DM Serif, brown) or a quote (New York italic, muted).
-       --group-gap above the phones it heads */
+    /* a group heading over phones (a before and after pair): Palet's own serif, New York, upright and semibold, in deep
+       brand coral. It is the one warm color among the chart's browns. It leads the group and never reads as a caption (DM
+       Serif, teal), a chart title (DM Serif, brown) or a quote (New York italic, muted). --group-gap above the phones it
+       heads */
     .pc-group {
         margin-bottom: var(--group-gap);
         font-family: var(--voice);
@@ -3392,10 +3489,9 @@
         text-align: center;
     }
 
-    /* every main screen: four phones a row, in a panel at the big titles' width. The rows run to the
-       panel edges and the space is shared evenly, so the gap between phones equals the gap from each outer phone to the
-       panel edge. Where four do not fit (4 x 280 + 3 x 40 = 1240), two a row in a body-width panel, so every row stays
-       full */
+    /* every main screen: four phones a row, in a panel at the big titles' width. The rows run to the panel edges and
+       share the space evenly. The gap between phones then equals the gap from each outer phone to the panel edge. Where
+       four do not fit (4 x 280 + 3 x 40 = 1240), two a row in a body-width panel, so every row stays full */
     .pc-screens.pc-four {
         grid-template-columns: repeat(4, var(--screen));
         justify-content: space-evenly;
@@ -3440,7 +3536,7 @@
         text-align: center;
     }
 
-    /* captions over the phones, where a long screen opens downward: each phone shares its row's caption height (subgrid),
+    /* captions over the phones, where a long screen opens downward. Each phone shares its row's caption height (subgrid),
        so the phones of a row start on one line however many lines their captions take */
     .pc-screens.pc-caps-over > figure {
         display: grid;
@@ -3450,8 +3546,8 @@
         align-items: start;
     }
 
-    /* a caption over a phone gets a little more air than one under it, between its name and its line and below both, so it
-       reads as the phone's heading */
+    /* a caption over a phone gets a little more space than one under it, between its name and its line and below both. It
+       then reads as the phone's heading */
     .pc-screens.pc-caps-over figcaption {
         margin-top: 0;
     }
@@ -3461,8 +3557,8 @@
     }
 
     /* a long screen shows at phone height (390 by 844), fading out at the bottom, and a click opens it to full length.
-       --h is the picture's height at its 600 px width. Heights come from the button's own width (cqi), so the frame always
-       fits the picture, even where a narrow screen shrinks the phone */
+       --h is the picture's height at its 600 px width. Heights come from the button's own width (cqi), so the frame
+       always fits the picture, even where a narrow screen shrinks the phone */
     .pc-tall {
         container-type: inline-size;
         display: block;
@@ -3557,7 +3653,7 @@
         }
     }
 
-    /* the category table: the category column hugs its pill and Liam's keyword, and each part sits centered on its row */
+    /* the category table: the category column hugs its pill and Liam's keyword, and each part centers on its row */
     .pc-cat-table td {
         vertical-align: middle;
     }
@@ -3606,8 +3702,8 @@
     }
 
     /* before and after pairs at the page's phone size, one pair a row, as wide as the body text with a phone at each
-       edge. In a narrow chart the phones shrink just enough for one pair to fit (two cased screens are 146/70 of one
-       screen, plus the smallest gap) */
+       edge. In a narrow chart the phones shrink just enough for one pair to fit. Two cased screens are 146/70 of one
+       screen, plus the smallest gap */
     .pc-pairs {
         --screen: min(var(--page-screen), (100cqi - var(--pair-gap)) * 35 / 73);
         display: grid;
@@ -3616,8 +3712,8 @@
         row-gap: var(--caption-media);
     }
 
-    /* the two phones share one row and their captions the next, so a caption that runs to two lines never moves its phone.
-       The arrow centers on the phones, not on phone and caption */
+    /* the two phones share one row and their captions the next, so a two-line caption never moves its phone. The arrow
+       centers on the phones, not on phone and caption */
     .pc-pair {
         display: grid;
         grid-template-columns: var(--framed) 1fr var(--framed);
@@ -3645,7 +3741,7 @@
     }
 
     /* a phone in its case: the clip or picture is the screen, and its border is the case */
-    .phone-grid video,
+    .phone-grid :is(video, img),
     .walk-video video,
     .pc-pair img {
         box-sizing: border-box;
@@ -3658,10 +3754,10 @@
         background: var(--case-color);
     }
 
-    /* what changed on a screen is marked in code, not in the picture, so the line stays sharp at any zoom: a rounded
-       dashed box in brand coral around the part that changed. --x, --y, --w and --h are that part's own edges in the
-       screenshot's pixels (--iw by --ih), and --r its corner radius (0 for text). The box keeps one even gap from every
-       part (--mark-gap, from the part's edge to the dash), and its corners follow the part's own curve at that distance */
+    /* what changed on a screen is marked in code, not in the picture, so the line stays sharp at any zoom. It is a
+       rounded dashed box in brand coral around the part that changed. --x, --y, --w and --h are that part's edges in the
+       screenshot's pixels (--iw by --ih), and --r its corner radius (0 for text). The box keeps one even gap from the
+       part (--mark-gap, from the part's edge to the dash). Its corners follow the part's own curve at that distance */
     .pc-marked {
         /* 7 on a 280 screen, and the same share of a smaller one, so on a phone the box still fits between two cards */
         --mark-gap: calc(var(--screen) * 7 / 280);
@@ -3674,7 +3770,7 @@
 
     .pc-mark {
         --r: 0;
-        /* the screenshot inside the case. Used in left and width it is a share of the phone's width, in top and height
+        /* the screenshot inside the case. In left and width it is a share of the phone's width, in top and height a share
            of its height */
         --shot: calc(100% - 2 * var(--case));
         position: absolute;
@@ -3685,8 +3781,8 @@
         pointer-events: none;
     }
 
-    /* an SVG line, so each dash is a short straight stroke with round ends. Round caps add half the line to each end,
-       so an 8px dash shows 9.5px and a 5px gap shows 3.5px */
+    /* an SVG line, so each dash is a short straight stroke with round ends. Round caps add half the line to each end, so
+       an 8px dash shows 9.5px and a 5px gap shows 3.5px */
     .pc-mark svg {
         display: block;
         width: 100%;
@@ -3712,12 +3808,12 @@
         stroke-linecap: round;
     }
 
-    /* a moving artwork: the clip, with the square shown enlarged beside it marked on the picture (--x, --y, --w, --h in %) */
+    /* a moving artwork: the clip, with the square shown enlarged beside it marked on the picture (--x, --y, --w, --h in
+           %) */
     .pc-clip {
         position: relative;
     }
 
-    /* the clip and its enlarged frames share the width equally */
     .pc-map:has(> .pc-clip) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -3833,8 +3929,8 @@
         width: 38%;
     }
 
-    /* the score table, when its items cannot all stay on one line (.pc-even): the two people's keywords share the text
-       width, the numbers hug their heads */
+    /* the score table, when its items cannot all stay on one line (.pc-even). The two people's keywords share the text
+       width, and the numbers hug their heads */
     .pc-score-table th:nth-child(2) {
         width: 29%;
     }
@@ -3857,7 +3953,8 @@
         width: 37%;
     }
 
-    /* the matching table: the numbered step, its rule, then what it did on one persona's day, the count first in navy */
+    /* the matching table: the numbered step, its rule, then what it did on one persona's day, with the count first in
+           navy */
     .pc-match th:nth-child(1) {
         width: 28%;
     }
@@ -3879,7 +3976,7 @@
         width: 42%;
     }
 
-    /* the problems table at body width: the problem with its severity and how many testers it hit under it, what I saw,
+    /* the problems table at body width: the problem, with its severity and how many testers it hit under it, what I saw,
        then what changed */
     .pc-problem-table th:nth-child(1) {
         width: 29.3%;
@@ -3902,8 +3999,8 @@
         margin-top: 0;
     }
 
-    /* the decisions table: the decision in the label serif, the option it was chosen over, why, then what the test
-       showed or what it cost */
+    /* the decisions table: the decision in the label serif, the option it beat, why, then what the test showed or what it
+       cost */
     .pc-decision-table th:nth-child(1) {
         width: 20%;
     }
@@ -3940,7 +4037,7 @@
         width: 44%;
     }
 
-    /* cards stack only when a row of three would make each card too narrow to read (under about 165px) */
+    /* cards stack only when three in a row would make each too narrow to read (under about 165px) */
     @container (max-width: 560px) {
         .pc-steps {
             --per-row: 1;
@@ -3965,9 +4062,9 @@
         }
     }
 
-    /* a chart narrower than 600px inside (a phone) stacks its tables row by row, and its theme cards and steps one
-       under another. Read from the chart's own width, not the window's, so a tablet or a narrowed laptop window, where a
-       chart still has the room it has at 1100, keeps the same columns */
+    /* a chart narrower than 600px inside (a phone) stacks its tables row by row, and its theme cards and steps one under
+       another. It reads the chart's own width, not the window's. A tablet or a narrowed laptop window keeps the same
+       columns when its chart still has the room it has at 1100 */
     @container (max-width: 599px) {
         .pc-steps {
             --per-row: 1;
@@ -4126,8 +4223,8 @@
 }
 
 @layer utilities {
-    /* numbered text that wraps: the number keeps its own column, so every line of the text starts under the first letter
-       of the line above, never under the number. In centered text the block centers and its lines still start together */
+    /* numbered text that wraps: the number keeps its own column. Every line starts under the first letter of the line
+       above, never under the number. In centered text the block centers and its lines still start together */
     .hang {
         display: inline-grid;
         grid-template-columns: max-content minmax(0, auto);
@@ -4136,7 +4233,7 @@
     }
 
     /* a picture, clip, table or chart at one of the five media widths. It centers on its column, which centers on the
-       page, so it can run wider than the column it sits in */
+       page, so it can run wider than its column */
     .size-full {
         --size: var(--size-full);
     }
@@ -4163,8 +4260,8 @@
         margin-inline: calc((100% - var(--size)) / 2);
     }
 
-    /* the copy of a chart in the full screen view keeps its size class but sits at the stage's top left, so it opens in
-       the middle of the window. This lives here, in the same layer as the size rules, so it wins over their margins */
+    /* the copy of a chart in the full screen view keeps its size class. It sits at the stage's top left, so it opens in
+       the middle of the window. It lives in the same layer as the size rules, so it wins over their margins */
     .pc-zoom-stage > .pc {
         margin: 0;
     }
@@ -4175,7 +4272,7 @@
         height: auto;
     }
 
-    /* pictures side by side are sized as one group: the row takes the media width, and --tracks keeps each picture and
+    /* pictures side by side are sized as one group. The row takes the media width, and --tracks keeps each picture and
        the space between them in the same proportion as on the 12 column grid. On a phone they stack */
     @media (min-width: 769px) {
         .cg-row.cg-tracks {
@@ -4460,14 +4557,16 @@
             padding-left: 4px;
         }
 
-        /* the body column is never narrower than the screen allows up to the body text measure, so a wider screen never shows shorter lines than a narrower one */
+        /* the body column is never narrower than the screen allows, up to the body text measure. A wider screen never
+               shows shorter lines than a narrower one */
         .cg-row > .cg-col.col-8:not(.text-wide) {
             grid-column: 1 / -1;
             justify-self: center;
             width: max(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), min(var(--measure), 100%));
         }
 
-        /* an image with text beside it: the text column needs 405px (45 characters), so on narrower screens the text moves under the image at the body text measure */
+        /* an image with text beside it: the text column needs 405px (45 characters). On narrower screens the text moves
+               under the image at the body text measure */
         @container (max-width: 1274px) {
             .cg-row.side-by-side > .cg-col[class*="col-"] {
                 grid-column: 2 / span 10;
@@ -4493,8 +4592,8 @@
         }
     }
 
-    /* on a phone, a screen that stands alone shows one a row at full phone size, so the text inside it stays readable.
-       Only before and after pairs stay side by side, because the two are meant to be compared */
+    /* on a phone, a screen that stands alone shows one a row at full phone size, so its text stays readable. Only before
+       and after pairs stay side by side, because they are meant to be compared */
     @media (max-width: 600px) {
         /* on a phone the label takes its own line, so the links keep the full width */
         .doc-link {
@@ -4515,7 +4614,7 @@
             justify-content: center;
         }
 
-        .phone-grid video,
+        .phone-grid :is(video, img),
         .walk-video,
         .walk-video video,
         .pc-screens img {
@@ -4540,11 +4639,10 @@
         padding-bottom: 40px;
     }
 
-    /* On larger screens, a statement followed by a facts block keeps 80px of air on both sides,
-       measured to the letters: from the hero (its media, or the letters of its caption) down to the
-       statement's capitals, and from the statement's baseline down to the facts rule.
-       At 46/54 px, the capitals start 11px into the line and the baseline sits 8.9px above its end.
-       A hero caption's letters end 6.5px above its box (Courier New 14/24). */
+    /* on larger screens, a statement followed by a facts block keeps 80px of space on both sides, measured to the
+       letters. Above, from the hero (its media, or the letters of its caption) to the statement's capitals. Below, from
+       the statement's baseline to the facts rule. At 46/54 px the capitals start 11px into the line, and the baseline
+       sits 8.9px above its end. A hero caption's letters end 6.5px above its box (Courier New 14/24) */
     @media (min-width: 769px) {
         .project-section:has(> .project-facts) > .cg-statement {
             padding-top: calc(80px - 11px);
