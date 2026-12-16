@@ -141,16 +141,15 @@
         --fig-cap-gap: 20px;
     }
 
-    /* FaceMate: the app's mint lifted to a near-white, as with Palet's cream, plus the app's own green inks. The phone
-       clips draw their own phone (830 wide in an 894 clip, on white), so they show with no case around them */
+    /* FaceMate: a white page with the app's own green inks. The phone clips draw their own phone (830 wide in an
+       894 clip, on white), so they show with no case around them */
     body.page-facemate {
-        --mint: #eefaf4;
         --fm-brand: #073c33;
         --fm-ink: #09251a;
         --fm-lime: #c6ff95;
         --fm-rose: #f6dde2;
         --focus: var(--fm-brand);
-        --page-wash: color-mix(in srgb, color-mix(in oklch, var(--mint) 50%, #fff) 30%, #fffffc);
+        --page-wash: #fff;
         background-color: var(--page-wash);
         /* a phone clip's width on the page. The share clip is wider (1080) around the same phone. It and its card (also
            1080) fit side by side in the body width at 1080/894 of this */
@@ -422,8 +421,9 @@
         display: block;
         width: fit-content;
         margin-inline: auto;
-        padding-top: 2px;
-        font-family: "Zilla Slab", var(--mono);
+        padding-top: 0.18px;
+        font-family: Spectral, Georgia, serif;
+        letter-spacing: -0.5px;
         font-size: 17px;
         font-weight: 600;
         /* its own layer, so every title meets the pixel grid the same way and the line gaps match on every row */
@@ -452,7 +452,7 @@
 
     .item-name::after {
         bottom: -4.35px;
-        translate: 0 -1.28px;
+        translate: 0 -4.78px;
     }
 
     @media (hover: hover) {
@@ -493,7 +493,7 @@
     .item-type {
         display: block;
         /* 17px from the title baseline to the top of the type's capitals */
-        margin-top: 9.28px;
+        margin-top: 5.78px;
         font-size: 13px;
         font-weight: 200;
         letter-spacing: 0.5px;
