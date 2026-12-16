@@ -2807,10 +2807,12 @@
         color: var(--caps);
     }
 
+    /* pretty: a narrow cell never ends on one short word */
     .pc-table td {
         padding: 12px calc(var(--cell-gap) / 2);
         border-top: 1px solid var(--line);
         vertical-align: top;
+        text-wrap: pretty;
     }
 
     /* the outer edges keep 12px whatever the gap between columns. In a narrow chart rows stack and set their own padding */
