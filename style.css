@@ -1528,10 +1528,11 @@
             --footer-gap: 180px;
         }
 
+        /* 44px from the logo to the menu (home and 404) */
         .header {
             flex-direction: column;
             align-items: center;
-            gap: 32px;
+            gap: 44px;
             margin-bottom: 28px;
         }
 
@@ -1574,8 +1575,9 @@
             margin-top: 10%;
         }
 
+        /* 40px from the menu to the intro. It joins the header's 28px margin, the larger one counts */
         .intro-container {
-            margin-top: 8px;
+            margin-top: 40px;
             margin-bottom: 0;
         }
 
@@ -1584,8 +1586,12 @@
             max-width: 100%;
         }
 
+        /* 48px from the intro's last line to the first thumbnail, and 92px from one project's
+           words to the next thumbnail, whatever the phone's width */
         .portfolio-grid {
             --cols: 1;
+            --row-space: 92px;
+            padding-top: 48px;
         }
 
         .portfolio-item:nth-child(n + 2) {
