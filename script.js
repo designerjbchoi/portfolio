@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (below) thumb.style.marginBottom = `${-item.width * below / item.size[0]}%`;
         // the share of the image that is white above the art, so the row spacing below is measured to the art
         if (above) thumb.dataset.above = above / item.size[1];
+        if (item.air) thumb.dataset.air = item.air;
         if (item.video) {
             Object.assign(thumb, { poster: imageBase + item.poster, autoplay: true, muted: true, loop: true, playsInline: true });
             thumb.dataset.src = imageBase + item.video;
@@ -51,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
         portfolioData.filter(item => slug(item) !== current).forEach(addCard);
 
         // the row gap is measured to the tallest thumbnail, so shorter art sits further down. Each row moves up by the
-        // average of that extra space, so on average the gap above a row's art is the row gap
+        // average of that extra space, so on average the gap above a row's art is the row gap. A row of several cards
+        // then moves down by the average of their air (data.js)
         const evenRows = () => {
             const thumbs = [...grid.querySelectorAll('.thumb')];
             // reset, then read every position before writing any, so the browser lays out the grid only once
@@ -61,12 +63,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const key = Math.round(thumb.nextElementSibling.getBoundingClientRect().top);
                 if (!rows.has(key)) rows.set(key, []);
                 const box = thumb.getBoundingClientRect();
-                rows.get(key).push({ thumb, box: box.top, art: box.top + box.height * (Number(thumb.dataset.above) || 0) });
+                rows.get(key).push({ thumb, box: box.top, art: box.top + box.height * (Number(thumb.dataset.above) || 0), air: Number(thumb.dataset.air) || 0 });
             });
             rows.forEach(row => {
                 // the row gap ends at the top of the highest image
                 const rowTop = Math.min(...row.map(cell => cell.box));
-                const lift = row.reduce((sum, cell) => sum + cell.art - rowTop, 0) / row.length;
+                const lift = row.reduce((sum, cell) => sum + cell.art - (row.length > 1 ? cell.air : 0) - rowTop, 0) / row.length;
                 row.forEach(cell => { cell.thumb.style.marginTop = `${-lift}px`; });
             });
         };
@@ -150,9 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // the step-by-step phone clips play while at least SHOWN of the phone is on screen, and pause once less is. They
     // start again from the beginning after leaving the screen. A phone taller than the window counts as shown once it
-    // fills the window
+    // fills the window. A clip that shows a whole task has its own controls instead and plays only when asked
     const SHOWN = 0.7;
-    const phoneClips = reduceMotion ? [] : document.querySelectorAll('.phone-grid video');
+    const phoneClips = reduceMotion ? [] : document.querySelectorAll('.phone-grid video:not([controls])');
     if ('IntersectionObserver' in window) {
         const steps = Array.from({ length: 101 }, (_, i) => i / 100);
         const watcher = new IntersectionObserver(entries => entries.forEach(({ target: clip, intersectionRatio, boundingClientRect, rootBounds }) => {
@@ -332,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         // a number and its unit (16 px, 5 s, 3 min, 10 words) read as one value. So does a range (1 to 5, 1.07 to 1.19).
         // Neither splits across lines
-        for (const m of text.matchAll(/\d(\s)(?:px|pt|ms|s|min|fps|MB|KB|GB|seconds?|minutes?|words?|personas?|people|tries)\b/g)) glue.add(m.index + 1);
+        for (const m of text.matchAll(/\d(\s)(?:px|pt|ms|s|min|h|fps|MB|KB|GB|seconds?|minutes?|words?|personas?|people|tries)\b/g)) glue.add(m.index + 1);
         for (const m of text.matchAll(/\d(\s)to(\s)\d/g)) glue.add(m.index + 1).add(m.index + 4);
         return { glue, keep };
     };
@@ -383,6 +385,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // chosen line breaks. Each line is filled as far as it goes. It ends early only where a break would split a sentence
     // rule (see sentenceJoins). The line must also still read as full without the words that move down (DROP). Then it
     // breaks at the last free space on that line. Otherwise the line keeps the fullest break
+    // a short description of two sentences (a chart's subtitle, a caption) that does not fit on one line starts its second
+    // sentence on a new line, when each sentence fits on a line of its own. Each line is then one whole thought. Returns
+    // where the second sentence starts, or -1
+    const twoSentences = '.pc-sub, .image-caption, .pc figcaption .pc-note';
+    const secondSentence = (block, { text }) => {
+        if (!block.matches(twoSentences)) return -1;
+        const starts = [...text.matchAll(/[.?!]["')\]]*\s+(?=["'(]?[A-Z0-9])/g)].map(m => m.index + m[0].length);
+        const words = text.trim();
+        return starts.length === 1 && /[.?!]["')\]]*\s*$/.test(words) ? starts[0] : -1;
+    };
     const composeLines = (block, info, avoid) => {
         const { nodes, map, hard, text } = info;
         const style = getComputedStyle(block);
@@ -427,6 +439,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // where each word would sit if the block were one long line, so a line's width is a simple subtraction
         const x = [0];
         tokens.forEach((token, k) => { if (k) x[k] = x[k - 1] + tokens[k - 1].width + token.gap; });
+        const lineWidth = (a, b) => x[b - 1] + tokens[b - 1].width - x[a];
+        const split = secondSentence(block, info);
+        const second = split < 0 ? -1 : tokens.findIndex(token => token.start >= split);
+        const splits = second > 0 && !tokens[second].newLine && lineWidth(0, tokens.length) > firstRoom + 0.01
+            && lineWidth(0, second) <= firstRoom + 0.01 && lineWidth(second, tokens.length) <= width + 0.01;
+        if (splits) tokens[second].newLine = true;
         const breaks = new Set();
         const segments = [];
         tokens.forEach((token, k) => { if (!k || token.newLine) segments.push(k); });
@@ -445,6 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 i = k;
             }
         });
+        if (splits) breaks.add(second);
         return { tokens, breaks, breakable, width: box.width };
     };
 
@@ -514,7 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
         event.clipboardData.setData('text/plain', selection.toString().replace(/\s*\n\s*/g, ' '));
         event.preventDefault();
     });
-    // the space between table columns grows with the length of their lines: 24px up to about 250px of text, then 4px a
+    // the space between table columns grows with the length of their lines: 32px up to about 400px of text, then 4px a
     // step (max 40). It is read from the text columns only, since a number column or a short .fit column hugs its item.
     // Set before the line breaks are chosen
     const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
@@ -523,19 +542,26 @@ document.addEventListener('DOMContentLoaded', () => {
             table.classList.remove('is-even', 'is-fit');
             [...table.tHead.rows[0].cells].forEach(th => th.style.removeProperty('width'));
         }
+        table.querySelectorAll('.one-line').forEach(cell => cell.classList.remove('one-line'));
         const head = table.querySelector('thead tr');
-        if (!head || getComputedStyle(table.tHead).display === 'none') return;
+        if (head && getComputedStyle(table.tHead).display === 'none') return;
+        // a heading or a row's name of four words or fewer is a key the eye scans down, so it stays on one line. Its
+        // column takes the room it needs from the text columns (fitColumns, or the browser's own layout without a head)
+        [...table.rows].forEach(row => [...row.cells].forEach((cell, i) => {
+            if ((cell.tagName === 'TH' || i === 0) && cell.textContent.trim().split(/\s+/).length <= 4) cell.classList.add('one-line');
+        }));
+        if (!head) return;
         const gap = parseFloat(getComputedStyle(table).getPropertyValue('--cell-gap'));
         const text = [...head.children].filter(th => !th.matches('.num, .fit')).map(th => th.getBoundingClientRect().width - gap);
         if (!text.length) return;
         const line = text.reduce((sum, w) => sum + w, 0) / text.length;
-        table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(24, Math.round((16 + line / 25) / 4) * 4))}px`);
+        table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(32, Math.round((16 + line / 25) / 4) * 4))}px`);
         if (table.matches('.pc-even')) evenColumns(table);
         else if (!table.matches('.pc-compare')) fitColumns(table);
     });
     // a table of short items (.pc-even) keeps every item on one line, with the same space after each column's widest
     // item. Each column is its widest item plus an equal share of what is left. If the items do not fit with at least
-    // 20px between them, the table keeps the usual layout
+    // 32px between them, the table keeps the usual layout
     const evenColumns = table => {
         const heads = [...table.tHead.rows[0].cells];
         const widest = heads.map(() => 0);
@@ -549,7 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
         const edges = 24; // 12px at each outer edge
         const gap = (table.getBoundingClientRect().width - edges - widest.reduce((sum, w) => sum + w, 0)) / (heads.length - 1);
-        if (gap < 20) return;
+        if (gap < 32) return;
         table.style.setProperty('--cell-gap', `${gap}px`);
         table.classList.add('is-even');
         heads.forEach((th, i) => { th.style.width = `${widest[i] + (i === 0 || i === heads.length - 1 ? 12 + gap / 2 : gap)}px`; });
@@ -558,7 +584,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // layout without script). Starting from them, 8px at a time moves from one text column to another, then 4px, while
     // that makes the table shorter. No column then holds lines another could take, and the rows come out as even as the
     // text allows. A move that would push a word past its cell is not taken. A compare table keeps its two versions at
-    // equal widths
+    // equal widths. A table with data-share (one number per text column) splits its text width by those shares instead,
+    // for rows whose lines read better balanced than shortest
     const fitColumns = table => {
         const heads = [...table.tHead.rows[0].cells];
         const text = heads.map((th, i) => (th.matches('.num, .fit') ? -1 : i)).filter(i => i >= 0);
@@ -569,6 +596,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const fits = i => cells.every(row => row.cells[i].scrollWidth <= row.cells[i].clientWidth);
         table.classList.add('is-fit');
         apply();
+        // a column whose one-line keys run past it first widens by what they need, in 4px steps. The room comes from the
+        // widest text column, a step at a time
+        const short = heads.map((th, i) => Math.max(0, ...[...table.rows].map(row => row.cells.length === heads.length ? row.cells[i].scrollWidth - row.cells[i].clientWidth : 0)));
+        short.forEach((need, i) => {
+            for (let left = Math.ceil(need / 4) * 4; left > 0; left -= 4) {
+                const from = text.filter(j => j !== i && !short[j]).sort((a, b) => widths[b] - widths[a])[0];
+                if (from === undefined) break;
+                widths[from] -= 4;
+                widths[i] += 4;
+            }
+        });
+        apply();
+        const share = table.dataset.share?.split(/\s+/).map(Number);
+        if (share?.length === text.length) {
+            const room = text.reduce((sum, i) => sum + widths[i], 0);
+            const parts = share.reduce((sum, n) => sum + n, 0);
+            text.forEach((i, k) => { widths[i] = room * share[k] / parts; });
+            apply();
+            return;
+        }
         let height = table.getBoundingClientRect().height;
         for (const step of [8, 4]) {
             for (let moved = true, tries = 0; moved && tries < 40; tries++) {
@@ -591,14 +638,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     };
+    // a big number or word is one value, so it never wraps. When one in a row of tiles is wider than its tile, the whole
+    // row steps down to the smaller big size together, so the row stays even
+    const fitBig = () => {
+        const rows = new Set([...document.querySelectorAll('.pc-big')].map(big => big.parentElement.parentElement));
+        rows.forEach(row => row.classList.remove('big-tight'));
+        rows.forEach(row => {
+            if ([...row.querySelectorAll(':scope > * > .pc-big')].some(big => big.scrollWidth > big.clientWidth + 0.5)) row.classList.add('big-tight');
+        });
+    };
+    // centered captions read well only while each is one line. Once any caption in the group wraps at this width, the
+    // whole group goes back to left aligned, so its lines start at one edge
+    const fitCaps = () => document.querySelectorAll('.pc-caps-center').forEach(group => {
+        const lines = [...group.querySelectorAll(':is(.pc-figs, .pc-screens, .pc-map) figcaption :is(p, span:only-child), :is(.pc-figs, .pc-screens, .pc-map) figcaption:not(:has(p))')];
+        group.classList.toggle('caps-wrap', lines.some(el => el.getBoundingClientRect().height > parseFloat(getComputedStyle(el).lineHeight) * 1.5));
+    });
     const reglue = () => {
         unglue();
+        fitBig();
         spaceColumns();
         glueAll();
+        fitCaps();
         window.dispatchEvent(new Event('reglue'));
     };
+    fitBig();
     spaceColumns();
     glueAll();
+    fitCaps();
     // web fonts change word widths, so the breaks are worked out again once they have loaded
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(reglue);
     let glueWidth = window.innerWidth;

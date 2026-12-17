@@ -41,7 +41,9 @@
         /* the space the eye sees from a chart or text to the GitHub link under it */
         --link-gap: 84px;
         --page-end: 28px; /* under the rights line, the last thing on every page */
-        --footer-gap: 240px; /* over it: the line sits low, near the foot of the page */
+        /* over it: the line sits low, near the foot of the page, the same on a phone. The eye sees 164px, from the lowest
+           ink of the last card's type (the tail of its g) to the top of the line's tallest letter */
+        --footer-gap: 159.2px;
         /* the longest comfortable line: 80 characters of 15px body text. Body text and body-width charts share it */
         --measure: 720px;
         /* the most room text in two or three columns may take: the 10-column width of a 1440 laptop */
@@ -151,13 +153,19 @@
         --focus: var(--fm-brand);
         --page-wash: #fff;
         background-color: var(--page-wash);
-        /* a phone clip's width on the page. The share clip is wider (1080) around the same phone. It and its card (also
-           1080) fit side by side in the body width at 1080/894 of this */
-        --clip: 284px;
+        /* a phone clip's width on the page. Its screen is 786 of the clip's 822 pixels, so the screen shows at 320, larger
+           than Palet's 280, since the app's type is small. The share clip is wider (1080) around the same phone */
+        --clip: calc(320px * 822 / 786);
         --framed: var(--clip);
         --case: 0px;
         --case-color: transparent;
         --screen-radius: 0px;
+        /* bare screens in charts show at 288 */
+        --screen-max: 288px;
+        --page-screen: var(--screen-max);
+        --screen: var(--page-screen);
+        --phone-gap: 56px;
+        --pair-gap: 32px;
         --fig-cap-gap: 20px;
     }
 
@@ -371,8 +379,8 @@
         grid-template-columns: repeat(var(--cols), 1fr);
         /* from the bottom of the art to the title, the same on every card */
         --title-gap: 24px;
-        /* from one row's titles to the next row's art, on average (script.js evens out the rows) */
-        --row-space: 148px;
+        /* from one row's titles to the next row's art, on average, before each row's air (script.js and data.js) */
+        --row-space: 152px;
         column-gap: var(--gap);
         row-gap: var(--title-gap);
         padding-top: calc(var(--col) * 0.0944);
@@ -422,10 +430,8 @@
         width: fit-content;
         margin-inline: auto;
         padding-top: 0.18px;
-        font-family: Spectral, Georgia, serif;
-        letter-spacing: -0.5px;
-        font-size: 17px;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 500;
         /* its own layer, so every title meets the pixel grid the same way and the line gaps match on every row */
         will-change: transform;
     }
@@ -444,15 +450,14 @@
         transition: transform 0.38s var(--spring);
     }
 
-    /* gaps scale with the type: 17/13 of the nav gap, even above and below capital letters */
+    /* 5.6px above the capitals and 4.6px below the baseline (15/13 of the nav gap), since an even gap reads as the top
+       line sitting too close */
     .item-name::before {
-        top: -2.35px;
-        translate: 0 1.02px;
+        top: -4.24px;
     }
 
     .item-name::after {
-        bottom: -4.35px;
-        translate: 0 -4.78px;
+        bottom: -3.21px;
     }
 
     @media (hover: hover) {
@@ -492,8 +497,8 @@
 
     .item-type {
         display: block;
-        /* 17px from the title baseline to the top of the type's capitals */
-        margin-top: 5.78px;
+        /* 18px from the title baseline to the top of the type's capitals */
+        margin-top: 10.78px;
         font-size: 13px;
         font-weight: 200;
         letter-spacing: 0.5px;
@@ -1276,7 +1281,8 @@
     /* ten clips, two to a row across the body text measure. Rows sit far apart so each caption belongs to its own phone */
     .phone-grid {
         display: grid;
-        grid-template-columns: repeat(2, var(--framed));
+        /* each phone keeps its size, and shrinks only when two no longer fit side by side */
+        grid-template-columns: repeat(2, minmax(0, var(--framed)));
         justify-content: space-between;
         gap: var(--caption-media) 32px;
         max-width: var(--measure);
@@ -1287,10 +1293,208 @@
         margin: 0;
     }
 
+    /* FaceMate's user flow: numbered steps down the left, each with its screen or its two or three ways on the right.
+       A thin brand line joins the step numbers, so the steps read as one path */
+    .fm-flow {
+        list-style: none;
+        display: grid;
+        gap: 24px;
+    }
+
+    .fm-step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 30% 1fr;
+        column-gap: 24px;
+        align-items: start;
+    }
+
+    .fm-step > .pc-label {
+        display: flex;
+        gap: var(--badge-gap);
+        padding-top: 16px;
+    }
+
+    .fm-step > .pc-label > .pc-badge {
+        margin-block: calc((var(--label-line) - var(--badge)) / 2);
+    }
+
+    .fm-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--badge) / 2 - 0.75px);
+        top: calc(16px + var(--label-line) / 2 + var(--badge) / 2 + 4px);
+        bottom: calc(-24px - 16px - var(--label-line) / 2 + var(--badge) / 2 + 4px);
+        width: 1.5px;
+        background: var(--edge);
+    }
+
+    .fm-cards {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .fm-card {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cell);
+    }
+
+    .fm-card > .fm-name {
+        font-family: var(--serif);
+        font-size: var(--t-label);
+        line-height: var(--label-line);
+        color: var(--label);
+        margin-bottom: 4px;
+    }
+
+    .fm-side {
+        grid-column: 2;
+        margin-top: 8px;
+        font-size: var(--t-small);
+        line-height: 1.45;
+        color: var(--ink3);
+    }
+
+    @container (max-width: 599px) {
+        .fm-step {
+            grid-template-columns: 1fr;
+            row-gap: 12px;
+        }
+
+        .fm-step > .pc-label {
+            padding-top: 0;
+        }
+
+        .fm-step:not(:last-child)::before {
+            display: none;
+        }
+
+        .fm-cards {
+            grid-auto-flow: row;
+        }
+
+        .fm-side {
+            grid-column: 1;
+        }
+    }
+
+    /* the credits close the page in the caption size, so they read as a footnote */
+    .section-description.credits {
+        margin-top: 48px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* one phone a row, centered, for clips that each show a whole task */
+    .phone-grid.one {
+        grid-template-columns: minmax(0, var(--framed));
+        justify-content: center;
+    }
+
+    /* two phones that read as a pair. They are wider than the text measure, so the pair takes the medium media width */
+    .phone-grid.pair {
+        max-width: var(--size-medium);
+        column-gap: 68px;
+        justify-content: center;
+    }
+
+    /* a still shorter than the phone beside it sits on the phone's bottom line, so both captions share one line and one gap */
+    .phone-grid.pair figure {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .phone-grid.pair figure > img {
+        margin-top: auto;
+    }
+
+    /* FaceMate's two phones a row run from one edge of the text to the other, and two screens in a chart from one edge
+       of its content to the other. Every main screen, two a row, lines up with the text the same way */
+    @media (min-width: 769px) {
+        .page-facemate .phone-grid.pair {
+            max-width: var(--measure);
+            column-gap: 0;
+            justify-content: space-between;
+        }
+
+        .page-facemate .pc-screens:not(.pc-four) {
+            grid-template-columns: repeat(2, var(--screen));
+            justify-content: space-between;
+            column-gap: 0;
+            max-width: none;
+        }
+    }
+
     /* a QR code to open a live product on a phone. Large enough to scan from a laptop screen, centered under its list */
     .qr-code {
         max-width: var(--measure);
-        margin: 48px 0 0;
+        margin: 48px auto 0;
+    }
+
+    /* the line under the QR is its label: it sits close to the code it names, and the buttons keep clear of it.
+       The code's own white border (16px at this size) already holds most of the gap */
+    .qr-code > img + .image-caption {
+        margin-top: 4px;
+    }
+
+    .qr-code + .project-links {
+        margin-top: 48px;
+    }
+
+    /* FaceMate's invite over its QR speaks like the app's own first question: Fredoka on a lime marker stroke,
+       tilted like a note scribbled on. It names what the QR opens, so it goes with the QR on a phone */
+    .qr-invite {
+        width: fit-content;
+        margin: 48px auto 0;
+        font: 500 28px/1.25 "Fredoka", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        color: var(--fm-brand);
+        rotate: 3deg;
+    }
+
+    .qr-invite mark {
+        padding-inline: 0.15em;
+        color: inherit;
+        background: linear-gradient(transparent 50%, var(--fm-lime) 50% 92%, transparent 92%);
+    }
+
+    .qr-invite + .qr-code {
+        margin-top: 28px;
+    }
+
+    /* in the overview it follows the principles chart, which needs more room above it than a paragraph does */
+    .pc + .qr-invite {
+        margin-top: 124px;
+    }
+
+    /* the film's caption sits 8px closer to the film, without moving anything below it */
+    .page-facemate .project-hero > .image-caption {
+        translate: 0 -8px;
+    }
+
+    /* the QR only helps on a laptop. On a phone the button opens the app directly */
+    @media (max-width: 768px) {
+        .qr-code,
+        .qr-invite {
+            display: none;
+        }
+    }
+
+    /* next to the QR, the button names the laptop version. Without the QR, on a phone, it keeps the plain name */
+    .project-links .on-phone {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .project-links .on-laptop {
+            display: none;
+        }
+
+        .project-links .on-phone {
+            display: inline;
+        }
     }
 
     .qr-code img {
@@ -1525,7 +1729,6 @@
 
         body {
             padding: var(--page-top) 12px var(--page-end);
-            --footer-gap: 180px;
         }
 
         /* 44px from the logo to the menu (home and 404) */
@@ -1803,6 +2006,85 @@
         --lav-d: var(--fm-brand);
     }
 
+    /* FaceMate's charts take the app's own marks for color. Titles are in Fredoka, each on a lime highlighter as in the
+       app, and big numbers sit larger. Tiles are white with a colored band on top, table heads are rose, and step
+       numbers are rose with a brand-green edge and number */
+    .page-facemate .pc {
+        --t-title: 26px;
+        --t-big: 40px;
+    }
+
+    .page-facemate :is(.pc-title, .pc-big) {
+        font-weight: 500;
+    }
+
+    .page-facemate .pc-label {
+        font-weight: 500;
+    }
+
+    /* the highlighter runs under each line of the title, so the title flows inline. The room for the full-screen
+       button moves to the head around it */
+    .page-facemate .pc-head {
+        padding-right: 28px;
+    }
+
+    .page-facemate .pc-title {
+        display: inline;
+        padding-right: 0;
+        background: linear-gradient(transparent 52%, var(--fm-lime) 52%, var(--fm-lime) 94%, transparent 94%);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    .page-facemate .pc-head .pc-sub {
+        margin-top: 6px;
+    }
+
+    .page-facemate .pc-theme {
+        background: #fff;
+        border-top: 8px solid var(--band, var(--fm-brand));
+        --value: var(--fm-brand);
+    }
+
+    .page-facemate .pc-theme:nth-child(3n + 2) {
+        --band: var(--fm-lime);
+    }
+
+    .page-facemate .pc-theme:nth-child(3n + 3) {
+        --band: #f2b8c4;
+    }
+
+    .page-facemate .pc-table thead {
+        background: var(--fm-rose);
+    }
+
+    /* the rose head row is a colored box, so it reads as starting sooner than a line of text does. 8px less space above
+       it puts it at the same distance to the eye */
+    .page-facemate .pc-head:has(+ .pc-table) {
+        margin-bottom: calc(var(--part) - 8px);
+    }
+
+    .page-facemate .pc-badge {
+        --badge-fill: var(--fm-rose);
+        box-shadow: inset 0 0 0 1.5px var(--fm-brand);
+        color: var(--fm-brand);
+    }
+
+    /* step numbers take the color the panel is not: rose on the green panels (lime, mint), lime on a rose panel */
+    .page-facemate .pc-fm-rose .pc-badge {
+        --badge-fill: var(--fm-lime);
+    }
+
+    .page-facemate .pc-pill {
+        background: var(--fm-lime);
+        box-shadow: inset 0 0 0 1px var(--fm-brand);
+        color: var(--fm-brand);
+    }
+
+    .page-facemate tr:nth-child(even) .pc-pill {
+        background: var(--fm-rose);
+    }
+
     /* tracking is inherited, so the panel's own font resets it inside a serif line. That covers a badge or pill in a
        label, and the note under a row name */
     .pc :is(.pc-badge, .pc-pill, .pc-level, .pc-note) {
@@ -1834,7 +2116,9 @@
     /* FaceMate's panels take their hues from its own brand: the lime, the mint highlighter and the dusty rose. Each uses
        the offsets of its nearest measured hue above, so it reads at the same weight as the Palet colors */
     .pc-fm-lime { --hue: 132; --dl: 0.4; --dc: 0.0006; }
-    .pc-fm-mint { --hue: 172; --dl: 0.27; --dc: -0.001; }
+    /* the mint sits lighter and calmer than its neighbors, so a rose table head on it stands out as its own layer */
+    .pc-fm-mint { --hue: 172; --dl: 1.6; --dc: -0.004; }
+    .pc-fm-mint.pc-quiet { --dl: 0.6; }
     .pc-fm-rose { --hue: 4; --dl: 0.69; --dc: -0.0041; }
     :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid, .pc-fm-lime, .pc-fm-mint, .pc-fm-rose) {
         --fill: oklch(calc((var(--panel-l) + var(--dl)) * 1%) calc(var(--panel-c) + var(--dc)) var(--hue));
@@ -1931,6 +2215,10 @@
         display: flex;
         align-items: flex-start;
         gap: var(--badge-gap);
+    }
+
+    :is(.pc-card, .pc-table td) > .pc-label:first-child > .pc-badge:first-child {
+        margin-block: calc((var(--label-line) - var(--badge)) / 2);
     }
 
     :is(.pc-card, .pc-table td) > .pc-label:first-child + .pc-note {
@@ -2037,6 +2325,24 @@
         font-size: var(--t-big);
         line-height: 1;
         color: var(--value);
+        white-space: nowrap;
+    }
+
+    /* a row of tiles where one big value would not fit its tile (see fitBig in script.js) */
+    .big-tight > * > .pc-big {
+        font-size: 32px;
+    }
+
+    /* a row of pictures whose captions are one line at every width centers them under each picture. Captions that run
+       to two lines stay left aligned, so their lines start at one edge */
+    .pc-caps-center:not(.caps-wrap) :is(.pc-figs, .pc-screens, .pc-map) figcaption {
+        text-align: center;
+    }
+
+    /* a table heading or row name of four words or fewer stays on one line (see spaceColumns in script.js) */
+    .pc-table .one-line,
+    .pc-table .one-line * {
+        white-space: nowrap;
     }
 
     .pc-mean {
@@ -2792,9 +3098,9 @@
     }
 
     .pc-table {
-        /* --cell-gap is the space between two columns. script.js sets it from each table's text columns: 24px for short
+        /* --cell-gap is the space between two columns. script.js sets it from each table's text columns: 32px for short
            lines, 4px more for each step of longer lines. Long sentences side by side then stay apart */
-        --cell-gap: 24px;
+        --cell-gap: 32px;
         width: 100%;
         border-collapse: collapse;
         background: var(--cell);
@@ -3006,6 +3312,11 @@
         margin-top: 12px;
     }
 
+    /* the space above a row parts it from the group's label. A group with no label starts with its first bar */
+    .pc-bars > div > .pc-bar-row:first-child {
+        margin-top: 0;
+    }
+
     .pc-bar-row > :first-child {
         justify-self: end;
     }
@@ -3149,10 +3460,11 @@
         box-shadow: inset 0 0 0 0.75px var(--edge);
     }
 
+    /* --fig-gap and --fig-row-gap widen the space around pictures, for wide rows of busy screens */
     .pc-figs {
         display: grid;
         grid-template-columns: repeat(var(--per-row, var(--n, 3)), minmax(0, 1fr));
-        gap: 24px 20px;
+        gap: var(--fig-row-gap, 24px) var(--fig-gap, 20px);
     }
 
     .pc-figs figure > img {
@@ -3471,6 +3783,20 @@
         height: auto;
     }
 
+    /* a title over a picture of labeled columns starts where the first column's own heading starts. --at is that
+       heading's left edge as a share of the picture's width, so the two stay lined up at every width */
+    .pc-title-at > .pc-head {
+        --pic: min(var(--w) / 1740 * 100%, var(--w) * 1240px / 1740);
+        padding-inline-start: calc((100% - var(--pic)) / 2 + var(--pic) * var(--at));
+    }
+
+    /* on a phone the column headings are too small to line up with, and the indent would break the title */
+    @media (max-width: 600px) {
+        .pc-title-at > .pc-head {
+            padding-inline-start: 0;
+        }
+    }
+
     /* a board picture (.pc-board) is laid out on its panel's own color, so picture and panel read as one surface. The
        brand board keeps the light brand coral it was made on */
     .pc-brand-coral {
@@ -3479,6 +3805,38 @@
 
     /* the components board sits a step deeper and richer than a lilac chart, so the white parts on it stand out. The same
        color is in its picture */
+    /* a deep panel in FaceMate's own deep green, for the one chart whose pictures are pale purple app screens. Every
+       text on it is light, and the title's highlighter is a lighter green, so the dark lime band never sits under white */
+    .pc-fm-deep {
+        --fill: #073c33;
+        --head: #fff;
+        --ink1: #fff;
+        --ink2: #e3f5ef;
+        --ink3: #cfe8df;
+    }
+
+    .page-facemate .pc-fm-deep .pc-title {
+        color: #fff;
+        background-image: linear-gradient(transparent 52%, #2f6b5b 52%, #2f6b5b 94%, transparent 94%);
+    }
+
+    .pc-fm-deep :is(.pc-label, .pc-note, .pc-sub, figcaption) {
+        color: inherit;
+    }
+
+    .pc-fm-deep .pc-label {
+        color: #fff;
+    }
+
+    .pc-fm-deep :is(.pc-note, .pc-sub) {
+        color: #cfe8df;
+    }
+
+    /* FaceMate's brand board is made on the app's mint, so the panel takes the same mint */
+    .pc-fm-board {
+        --fill: #eefaf4;
+    }
+
     .pc-board.pc-lilac {
         --fill: #ede9f6;
     }
@@ -3514,6 +3872,16 @@
         }
     }
 
+    /* FaceMate's screens are 288, so four need 4 x 288 + 3 x 40 = 1272 */
+    @container (max-width: 1271px) {
+        .page-facemate .pc-screens.pc-four {
+            grid-template-columns: repeat(2, var(--screen));
+            justify-content: space-between;
+            max-width: var(--measure);
+            margin-inline: auto;
+        }
+    }
+
     @media (max-width: 1303px) {
         .pc:has(> .pc-screens.pc-four) {
             max-width: var(--measure);
@@ -3532,7 +3900,7 @@
         align-items: start;
     }
 
-    .pc-screens img {
+    .pc-screens :is(img, video) {
         display: block;
         width: 100%;
         height: auto;
@@ -3762,6 +4130,11 @@
         background: var(--case-color);
     }
 
+    /* in a phone grid the column already has the phone's width, or less when the row is tight */
+    .phone-grid :is(video, img) {
+        width: 100%;
+    }
+
     /* what changed on a screen is marked in code, not in the picture, so the line stays sharp at any zoom. It is a
        rounded dashed box in brand coral around the part that changed. --x, --y, --w and --h are that part's edges in the
        screenshot's pixels (--iw by --ih), and --r its corner radius (0 for text). The box keeps one even gap from the
@@ -3889,6 +4262,18 @@
         }
     }
 
+    /* a sheet of busy screens (FaceMate's stages) keeps its pictures at a readable size: it takes the --narrow count
+       sooner, and each caption sentence starts its own line, so every caption is two lines at any width */
+    @container (max-width: 1100px) {
+        .pc-figs.pc-stages {
+            --per-row: var(--narrow, var(--n, 3));
+        }
+    }
+
+    .pc-stages .pc-note > span {
+        display: block;
+    }
+
     /* a few lines of the prototype's real code, on a near-white cell like a table */
     .pc-code {
         margin: 24px 0 0;
@@ -3924,8 +4309,66 @@
     }
 
     .pc-code-note,
-    :is(.pc-table, .pc-figs) + .pc-note {
+    .pc > :not(.pc-head) + .pc-note {
         margin-top: 16px;
+    }
+
+    /* a panel that ends in a line of text (captions under pictures, a note, a key) keeps the same room under that line's
+       baseline as under a picture: the panel's padding. So the ending pulls up by the room its last line keeps under
+       the baseline, 5.8px for a 13px caption and 4.4px for an 11px note or key */
+    .pc > :is(.pc-figs, .pc-screens, .pc-pairs, .pc-rows):not(:has(~ :not(.pc-expand))) {
+        margin-bottom: -5.8px;
+    }
+
+    .pc > :is(.pc-note, .pc-map, .pc-swatches, .pc-key):not(:has(~ :not(.pc-expand))) {
+        margin-bottom: -4.4px;
+    }
+
+    /* pictures named by an 18px label under each */
+    .pc > .pc-figs:has(> figure > figcaption > .pc-label:last-child):not(:has(~ :not(.pc-expand))) {
+        margin-bottom: -4.5px;
+    }
+
+    /* a lane chart ends in its lanes' notes, which sit above the lanes' own end: 17.4px in the stacked lanes, 10px in
+       the wide ones */
+    .pc > .pc-lanes:not(:has(~ :not(.pc-expand))) {
+        margin-bottom: -21.8px;
+    }
+
+    @container (min-width: 960px) {
+        .pc > .pc-lanes:not(:has(~ :not(.pc-expand))) {
+            margin-bottom: -14.4px;
+        }
+    }
+
+    /* a bar chart, a code card or a worked-example table with a note under it sits halfway between the head and the
+       note: the same 28px above and below, so it reads as the middle of one block */
+    .pc > .pc-head:has(+ :is(.pc-bars, .pc-code, .pc-table) + .pc-note) {
+        margin-bottom: 28px;
+    }
+
+    .pc > :is(.pc-bars, .pc-code, .pc-table) + .pc-note {
+        margin-top: 28px;
+    }
+
+    /* on FaceMate the two gaps match as the eye reads them: from the head's last baseline to the chart's first ink, and
+       from the last bar to the note's capitals. A bar starts 33.8px under the head and a group name 39.3px, while the
+       note's capitals sit 31.7px under the bar at 28px */
+    .page-facemate .pc > .pc-bars + .pc-note {
+        margin-top: calc(var(--bars-gap) + 33.8px - 31.7px);
+    }
+
+    .page-facemate .pc > .pc-bars:has(> div > .pc-label:first-child) + .pc-note {
+        margin-top: calc(var(--bars-gap) + 39.3px - 31.7px);
+    }
+
+    /* FaceMate's bar charts keep 8px more air on both sides of the bars than the 28px of a code card or table */
+    .page-facemate .pc:has(> .pc-bars) {
+        --bars-gap: 36px;
+    }
+
+    .page-facemate .pc > .pc-head:has(+ .pc-bars + .pc-note) {
+        margin-bottom: var(--bars-gap);
     }
 
     /* a part, what it gets and what it never gets */
@@ -4061,7 +4504,7 @@
     }
 
     @media (max-width: 1100px) {
-        body.page-palet {
+        :is(body.page-palet, body.page-facemate) {
             --phone-gap: 40px;
         }
 
@@ -4202,7 +4645,7 @@
             gap: 24px;
         }
 
-        body.page-palet {
+        :is(body.page-palet, body.page-facemate) {
             /* two phones side by side, the largest that fit the screen with the page margins */
             --page-screen: min(var(--screen-max), calc((100vw - 84px) * 35 / 73));
             --phone-gap: 32px;
@@ -4260,6 +4703,13 @@
 
     .size-text {
         --size: var(--size-text);
+    }
+
+    /* the What it means clip is cropped to its three phones (1544 of 1920 pixels). Each screen is 380 pixels of it, so
+       the clip shows at the width that makes a screen 320, as in the phone clips, or narrower when the page is */
+    .page-facemate .video-wrapper.fm-three {
+        --size: min(var(--size-title), calc(1544px * 320 / 380));
+        aspect-ratio: 1544 / 1080;
     }
 
     :is(.size-full, .size-title, .size-large, .size-medium, .size-text) {
@@ -4486,6 +4936,26 @@
         margin-top: calc(var(--text-media) - 8.4px);
     }
 
+    /* a chart after a captioned video starts twice the usual 48px below the caption, so the caption stays with its video */
+    .mt-caption-far {
+        margin-top: 96px;
+    }
+
+    /* the walkthrough's credit line, then the next video 12px further than usual */
+    /* the credit line under a set of phone clips keeps 8px more air than a caption, so it reads as covering the set */
+    .image-caption.walk-note {
+        margin-top: 24px;
+    }
+
+    .cg-row:has(.walk-note) + .cg-row {
+        margin-top: 96px;
+    }
+
+    /* a picture that belongs to the line right above it sits 48px under that line's capitals */
+    .mt-text-near {
+        margin-top: calc(48px - 8.4px);
+    }
+
     .mt-132 {
         margin-top: 132px;
     }
@@ -4608,7 +5078,7 @@
             grid-template-columns: auto;
         }
 
-        body.page-palet {
+        :is(body.page-palet, body.page-facemate) {
             --page-screen: var(--screen-max);
         }
 
@@ -4647,18 +5117,23 @@
         padding-bottom: 40px;
     }
 
-    /* on larger screens, a statement followed by a facts block keeps 80px of space on both sides, measured to the
+    /* on larger screens, a statement followed by a facts block keeps 100px of space on both sides, measured to the
        letters. Above, from the hero (its media, or the letters of its caption) to the statement's capitals. Below, from
        the statement's baseline to the facts rule. At 46/54 px the capitals start 11px into the line, and the baseline
        sits 8.9px above its end. A hero caption's letters end 6.5px above its box (Courier New 14/24) */
     @media (min-width: 769px) {
         .project-section:has(> .project-facts) > .cg-statement {
-            padding-top: calc(80px - 11px);
-            padding-bottom: calc(80px - 8.9px);
+            padding-top: calc(100px - 11px);
+            padding-bottom: calc(100px - 8.9px);
         }
 
         .project-detail:has(> .project-hero > .image-caption) + .project-detail > .project-section > .cg-statement {
-            padding-top: calc(80px - 11px - 6.5px);
+            padding-top: calc(100px - 11px - 6.5px);
+        }
+
+        /* FaceMate's film caption sits 8px higher than its box (see .project-hero > .image-caption) */
+        .page-facemate .project-detail:has(> .project-hero > .image-caption) + .project-detail > .project-section > .cg-statement {
+            padding-top: calc(100px - 11px - 6.5px - 8px);
         }
     }
 }
