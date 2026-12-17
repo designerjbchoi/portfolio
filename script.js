@@ -213,8 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const textBlocks = '.intro-text, .section-description, .cg-row li, .section-subtitle, .cg-caption, .video-caption, .image-caption, .doc-link, .project-facts dd, .pc p, .pc figcaption, .pc td';
     // the home intro is fitted to its own lines later, so it keeps the simple joins instead of chosen line breaks.
     // A table cell whose column moves after its breaks are written fails the check in glueAll and gets the simple joins
-    // too
-    const joinsOnly = '.intro-text';
+    // too. So does a cell of quoted app lines (.pc-balance), which the browser splits into even lines instead
+    const joinsOnly = '.intro-text, .pc-balance td';
     // sub-heads, chart titles and labels, the research question and the big statements are short, so even lines read
     // best. "Evidence from more / than one source" beats one word alone (style.css balances them)
     const titles = '.desc-title, .pc-title, .pc-label, .ia-name, .pc-question, .how-might-we-text';
@@ -546,9 +546,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const head = table.querySelector('thead tr');
         if (head && getComputedStyle(table.tHead).display === 'none') return;
         // a heading or a row's name of four words or fewer is a key the eye scans down, so it stays on one line. Its
-        // column takes the room it needs from the text columns (fitColumns, or the browser's own layout without a head)
+        // column takes the room it needs from the text columns (fitColumns, or the browser's own layout without a head).
+        // A table marked data-keys="one-line" keeps every row's name on one line whatever its length, so its keys match
         [...table.rows].forEach(row => [...row.cells].forEach((cell, i) => {
-            if ((cell.tagName === 'TH' || i === 0) && cell.textContent.trim().split(/\s+/).length <= 4) cell.classList.add('one-line');
+            if ((cell.tagName === 'TH' || i === 0) && (table.dataset.keys === 'one-line' || cell.textContent.trim().split(/\s+/).length <= 4)) cell.classList.add('one-line');
         }));
         if (!head) return;
         const gap = parseFloat(getComputedStyle(table).getPropertyValue('--cell-gap'));
@@ -593,12 +594,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const widths = heads.map(th => th.getBoundingClientRect().width);
         const cells = [...table.rows].filter(row => row.cells.length === heads.length);
         const apply = () => heads.forEach((th, i) => { th.style.width = `${widths[i]}px`; });
-        const fits = i => cells.every(row => row.cells[i].scrollWidth <= row.cells[i].clientWidth);
+        // how far a cell's text runs past its content box. A one-line key can spill into the cell's side padding, which
+        // scrollWidth does not count, and that would eat the space between two columns
+        const over = cell => {
+            const style = getComputedStyle(cell);
+            const room = cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            const range = document.createRange();
+            range.selectNodeContents(cell);
+            return Math.max(cell.scrollWidth - cell.clientWidth, range.getBoundingClientRect().width - room);
+        };
+        const fits = i => cells.every(row => over(row.cells[i]) <= 0.5);
         table.classList.add('is-fit');
         apply();
         // a column whose one-line keys run past it first widens by what they need, in 4px steps. The room comes from the
         // widest text column, a step at a time
-        const short = heads.map((th, i) => Math.max(0, ...[...table.rows].map(row => row.cells.length === heads.length ? row.cells[i].scrollWidth - row.cells[i].clientWidth : 0)));
+        const short = heads.map((th, i) => Math.max(0, ...[...table.rows].map(row => row.cells.length === heads.length ? over(row.cells[i]) : 0))).map(need => (need > 0.5 ? need : 0));
         short.forEach((need, i) => {
             for (let left = Math.ceil(need / 4) * 4; left > 0; left -= 4) {
                 const from = text.filter(j => j !== i && !short[j]).sort((a, b) => widths[b] - widths[a])[0];

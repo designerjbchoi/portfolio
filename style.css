@@ -2119,7 +2119,11 @@
     /* the mint sits lighter and calmer than its neighbors, so a rose table head on it stands out as its own layer */
     .pc-fm-mint { --hue: 172; --dl: 1.6; --dc: -0.004; }
     .pc-fm-mint.pc-quiet { --dl: 0.6; }
+    /* behind white screens the mint steps darker, so the screens' edges read */
+    .pc-fm-mint.pc-deep { --dl: -2.2; --dc: 0.008; }
     .pc-fm-rose { --hue: 4; --dl: 0.69; --dc: -0.0041; }
+    /* behind the pale mint app screens the rose steps darker and stronger, so the screens stand apart from it */
+    .pc-fm-rose.pc-deep { --dl: -4.2; --dc: 0.014; }
     :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid, .pc-fm-lime, .pc-fm-mint, .pc-fm-rose) {
         --fill: oklch(calc((var(--panel-l) + var(--dl)) * 1%) calc(var(--panel-c) + var(--dc)) var(--hue));
     }
@@ -3203,6 +3207,12 @@
         white-space: nowrap;
     }
 
+    /* a table of quoted app lines that cannot be reworded: a line that wraps splits into two even halves, so it never
+       ends on one short word */
+    .pc-table.pc-balance td {
+        text-wrap: balance;
+    }
+
     /* a table of short items (.pc-even): script.js sets each column to its widest item plus the same space, so every item
        stays on one line */
     .pc-table:is(.is-even, .is-fit) {
@@ -3507,6 +3517,72 @@
         /* 48 between the sheets, plus the white each sheet keeps around itself, leaves about 90 from one sheet's last
            caption to the next sheet's title. Each stage then reads as its own group */
         gap: 48px;
+    }
+
+    /* three layout options side by side, each a column: its name and note on top, then its two screens one under the
+       other at close to their drawn size, so the buttons and labels stay readable. The captions share one row, so the
+       screens start on one line. In a narrow chart each option takes a row, its two screens side by side */
+    /* the share card at full size gets a thin lime edge, so its pale mint does not melt into the white page */
+    .page-facemate .fm-card-edge {
+        box-sizing: border-box;
+        border: 2px solid var(--fm-lime);
+    }
+
+    .pc-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 360px));
+        justify-content: space-evenly;
+        column-gap: 48px;
+    }
+
+    .pc-options > figure {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 24px;
+        margin: 0;
+    }
+
+    .pc-options figcaption {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        margin-bottom: calc(var(--fig-cap-gap) - 24px); /* the same 20 as a caption under a picture */
+    }
+
+    .pc-options figcaption > .pc-label {
+        font-size: var(--t-cap);
+        line-height: 1.25;
+    }
+
+    .pc-options figcaption > * + * {
+        margin-top: 4px;
+    }
+
+    .pc-options img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8.2% / 4.56%; /* the drawn screens' 32px corner on 390 x 702 */
+        box-shadow: 0 0 0 1px rgba(7, 60, 51, 0.16);
+    }
+
+    @container (max-width: 1000px) {
+        .pc-options {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 56px;
+        }
+
+        .pc-options > figure {
+            grid-row: auto;
+            grid-template-rows: none;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 24px;
+        }
+
+        .pc-options figcaption {
+            grid-column: 1 / -1;
+        }
     }
 
     /* the information architecture, in live text. The app sits at the top, with a line down to its five areas and each
@@ -3837,6 +3913,12 @@
         --fill: #eefaf4;
     }
 
+    /* the early share-card styles use every FaceMate color (deep green, lime, mint and rose), so their panel is a cool
+       gray none of them uses, a step darker than the cards, and each card reads on its own */
+    .pc-fm-gray {
+        --fill: #dfe2e5;
+    }
+
     .pc-board.pc-lilac {
         --fill: #ede9f6;
     }
@@ -3906,6 +3988,22 @@
         height: auto;
         border-radius: calc(var(--screen) * 0.1);
         box-shadow: 0 0 0 0.75px var(--edge);
+    }
+
+    /* among options tried in the process, the one picked carries a thick brand edge (lime on the deep panel), so it
+       reads apart from the options that never reached the app */
+    /* every app screen or picture shown without a phone frame gets an edge in FaceMate's deep green, 1.5 times the usual
+       edge: screens, tall screen clips, option frames and the three phone layouts. The stages chart draws its own */
+    .page-facemate :is(.pc-screens :is(img, video), .pc-tall-clip, .pc-figs:not(.pc-stages) figure > img, .pc-options img) {
+        box-shadow: 0 0 0 1.125px var(--fm-brand);
+    }
+
+    .page-facemate .pc-figs > figure.fm-pick > img {
+        box-shadow: 0 0 0 3px var(--fm-brand);
+    }
+
+    .page-facemate .pc-fm-deep .pc-figs > figure.fm-pick > img {
+        box-shadow: 0 0 0 3px var(--fm-lime);
     }
 
     .pc-screens figcaption {
@@ -4274,6 +4372,28 @@
         display: block;
     }
 
+    /* the stage number hangs in its own column, so the title and the lines under it start on one edge;
+       the caption block sits centred under its picture */
+    .pc-stages figcaption {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .pc-stages .pc-num {
+        padding-right: 0.25em; /* one word space at the title's size */
+    }
+
+    .pc-stages figcaption > :not(.pc-num) {
+        grid-column: 2;
+    }
+
+    .pc-stages figcaption > .pc-num + * {
+        margin-top: 0;
+    }
+
     /* a few lines of the prototype's real code, on a near-white cell like a table */
     .pc-code {
         margin: 24px 0 0;
@@ -4351,17 +4471,6 @@
         margin-top: 28px;
     }
 
-    /* on FaceMate the two gaps match as the eye reads them: from the head's last baseline to the chart's first ink, and
-       from the last bar to the note's capitals. A bar starts 33.8px under the head and a group name 39.3px, while the
-       note's capitals sit 31.7px under the bar at 28px */
-    .page-facemate .pc > .pc-bars + .pc-note {
-        margin-top: calc(var(--bars-gap) + 33.8px - 31.7px);
-    }
-
-    .page-facemate .pc > .pc-bars:has(> div > .pc-label:first-child) + .pc-note {
-        margin-top: calc(var(--bars-gap) + 39.3px - 31.7px);
-    }
-
     /* FaceMate's bar charts keep 8px more air on both sides of the bars than the 28px of a code card or table */
     .page-facemate .pc:has(> .pc-bars) {
         --bars-gap: 36px;
@@ -4369,6 +4478,18 @@
 
     .page-facemate .pc > .pc-head:has(+ .pc-bars + .pc-note) {
         margin-bottom: var(--bars-gap);
+    }
+
+    /* FaceMate's bars sit in their own box: the panel color with a lot of white mixed in, rounded like a card. The box
+       edge is now what the eye reads, so the note keeps the same gap from it as the head does, like a code card */
+    .page-facemate .pc > .pc-bars {
+        padding: var(--pad-x);
+        border-radius: 16px;
+        background: color-mix(in oklch, var(--fill) 35%, #fff);
+    }
+
+    .page-facemate .pc > .pc-bars + .pc-note {
+        margin-top: var(--bars-gap);
     }
 
     /* a part, what it gets and what it never gets */
@@ -4938,16 +5059,6 @@
 
     /* a chart after a captioned video starts twice the usual 48px below the caption, so the caption stays with its video */
     .mt-caption-far {
-        margin-top: 96px;
-    }
-
-    /* the walkthrough's credit line, then the next video 12px further than usual */
-    /* the credit line under a set of phone clips keeps 8px more air than a caption, so it reads as covering the set */
-    .image-caption.walk-note {
-        margin-top: 24px;
-    }
-
-    .cg-row:has(.walk-note) + .cg-row {
         margin-top: 96px;
     }
 
