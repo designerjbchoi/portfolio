@@ -535,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // the space between table columns grows with the length of their lines: 32px up to about 400px of text, then 4px a
     // step (max 40). It is read from the text columns only, since a number column or a short .fit column hugs its item.
+    // A table with data-gap keeps at least that space, for columns of short items that read better further apart.
     // Set before the line breaks are chosen
     const spaceColumns = () => document.querySelectorAll('.pc-table').forEach(table => {
         table.style.removeProperty('--cell-gap');
@@ -556,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = [...head.children].filter(th => !th.matches('.num, .fit')).map(th => th.getBoundingClientRect().width - gap);
         if (!text.length) return;
         const line = text.reduce((sum, w) => sum + w, 0) / text.length;
-        table.style.setProperty('--cell-gap', `${Math.min(40, Math.max(32, Math.round((16 + line / 25) / 4) * 4))}px`);
+        table.style.setProperty('--cell-gap', `${Math.max(+table.dataset.gap || 0, Math.min(40, Math.max(32, Math.round((16 + line / 25) / 4) * 4)))}px`);
         if (table.matches('.pc-even')) evenColumns(table);
         else if (!table.matches('.pc-compare')) fitColumns(table);
     });

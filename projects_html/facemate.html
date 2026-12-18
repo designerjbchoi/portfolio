@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=b3d024a7">
+    <link rel="stylesheet" href="../style.css?v=14d829e9">
 </head>
 
 <body class="page-facemate">
@@ -70,11 +70,11 @@
                     <ol><li><a href="#overview">Overview</a></li>
                     <li><a href="#background">Background &amp; Research</a></li>
                     <li><a href="#full-walkthrough">Full Walkthrough</a></li>
+                    <li><a href="#prototype-to-final">Prototype to Final Product</a></li>
                     <li><a href="#how-the-score-works">How the Score Works</a></li>
                     <li><a href="#making-the-score-fair">Making the Score Fair</a></li>
                     <li><a href="#privacy-and-ethics">Privacy &amp; Ethics by Design</a></li>
-                    <li><a href="#prototype-to-final">Prototype to Final Product</a></li>
-                    <li><a href="#designing-the-flow">Designing the Flow</a></li>
+                    <li><a href="#designing-the-screens">Designing the Screens</a></li>
                     <li><a href="#camera-guide">A Camera That Coaches</a></li>
                     <li><a href="#real-iphone">Tuned on a Real iPhone</a></li>
                     <li><a href="#brand-and-design-system">Brand &amp; Design System</a></li>
@@ -155,27 +155,43 @@
                 <div class="pc-theme pc-tint-sea"><p class="pc-big">Never sent</p><p class="pc-label">FaceMate</p><p>The face model runs in the browser, so photos stay on the phone.</p><p class="pc-note">No server, no account</p></div></div></figure>
             </div>
         </div>
-        <div>
-            <h2 id="full-walkthrough" class="section-title mt-140 mb-16">Full Walkthrough</h2>
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="full-walkthrough" class="section-title mb-16">Full Walkthrough</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">One path, two ways in</h3>FaceMate has no menu and no account. It is one short path from a question to a score, so every screen does one job. <strong>The only real choice is how the faces come&nbsp;in</strong>: one at a time, or both in one picture.</div>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-lime" role="group" aria-label="The FaceMate user flow, from the first screen to sharing"><div class="pc-head"><p class="pc-title">The user flow</p><p class="pc-sub">Every screen in order, and what each one holds. Back on any screen goes one step back.</p></div><ol class="fm-flow">
+                <li class="fm-step"><p class="pc-label"><span class="pc-badge">1</span>Start</p><div class="fm-cards"><div class="fm-card"><p>The logo, then "Couples, friends, family, anyone special. Curious how much your faces match?" and one button, Let's Find Out.</p></div></div></li>
+                <li class="fm-step"><p class="pc-label"><span class="pc-badge">2</span>The faces</p><div class="fm-cards fm-or"><div class="fm-card"><p class="fm-name">One at a time</p><p>First your face, then theirs. Each one by selfie with the live camera guide, or from the photos on your phone.</p></div><div class="fm-card"><p class="fm-name">Together</p><p>One selfie or one photo with both faces, read at once. Each face gets its own tag under its oval, like "Ready!"</p></div></div><p class="fm-side">A photo with a problem gets its own message and a way to try another.</p></li>
+                <li class="fm-step"><p class="pc-label"><span class="pc-badge">3</span>Reading the faces</p><div class="fm-cards"><div class="fm-card"><p>The scan shows the face model's real points on each photo. Then the two photos lean in together as the score counts up.</p></div></div></li>
+                <li class="fm-step"><p class="pc-label"><span class="pc-badge">4</span>Result</p><div class="fm-cards"><div class="fm-card"><p>The score and its label, six part bars, how rare it is among strangers, the closest part and the biggest difference.</p></div></div></li>
+                <li class="fm-step"><p class="pc-label"><span class="pc-badge">5</span>What next</p><div class="fm-cards fm-three"><div class="fm-card"><p class="fm-name">What it means</p><p>Pick couple, friends or family for lines made for just you two.</p></div><div class="fm-card"><p class="fm-name">Share card</p><p>A 9:16 card for Stories and TikTok, through the share sheet.</p></div><div class="fm-card"><p class="fm-name">Go again</p><p>Try someone else keeps your face, and Start over clears both.</p></div></div></li></ol></figure>
+            </div>
         </div>
 
         <div class="cg-row">
             <div class="cg-col col-8">
                 <div class="phone-grid pair">
                     <figure>
-                        <video src="../image/FaceMate/facemate-solo.mp4?v=03ae144e" poster="../image/FaceMate/facemate-solo-poster.webp?v=e3e52178" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one face by selfie with the camera guide, the other the same way, then the score"></video>
+                        <video src="../image/FaceMate/facemate-solo.mp4?v=03ae144e" poster="../image/FaceMate/facemate-solo-poster.webp?v=5361734d" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one face by selfie with the camera guide, the other the same way, then the score"></video>
                         <figcaption class="image-caption">Two faces, one selfie at a time. The camera guide says when to snap.</figcaption>
                     </figure>
                     <figure>
-                        <video src="../image/FaceMate/facemate-together.mp4?v=272e2e05" poster="../image/FaceMate/facemate-together-poster.webp?v=138ba134" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: an older couple takes one selfie together, each face gets its own tag, then the score"></video>
+                        <video src="../image/FaceMate/facemate-together.mp4?v=272e2e05" poster="../image/FaceMate/facemate-together-poster.webp?v=a252d115" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: an older couple takes one selfie together, each face gets its own tag, then the score"></video>
                         <figcaption class="image-caption">One selfie together. Each face gets its own tag under its own oval.</figcaption>
                     </figure>
                     <figure>
-                        <video src="../image/FaceMate/facemate-library-solo.mp4?v=1c8b4712" poster="../image/FaceMate/facemate-library-solo-poster.webp?v=32a1c438" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one photo picked from the photo library for each face, then the score"></video>
+                        <video src="../image/FaceMate/facemate-library-solo.mp4?v=1c8b4712" poster="../image/FaceMate/facemate-library-solo-poster.webp?v=035bde09" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one photo picked from the photo library for each face, then the score"></video>
                         <figcaption class="image-caption">One library photo for each face, each one checked before the score.</figcaption>
                     </figure>
                     <figure>
-                        <video src="../image/FaceMate/facemate-library-together.mp4?v=f74f5d29" poster="../image/FaceMate/facemate-library-together-poster.webp?v=1f419ed5" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one photo of a couple picked from the library, both faces read at once, then the score"></video>
+                        <video src="../image/FaceMate/facemate-library-together.mp4?v=f74f5d29" poster="../image/FaceMate/facemate-library-together-poster.webp?v=dde55f0b" width="822" height="1740" controls playsinline preload="none" aria-label="FaceMate on a phone: one photo of a couple picked from the library, both faces read at once, then the score"></video>
                         <figcaption class="image-caption">One library photo of two people. Both faces are read from it at once.</figcaption>
                     </figure>
                 </div>
@@ -188,6 +204,31 @@
                     <video class="video-iframe cg-embed" src="../image/FaceMate/facemate-results.mp4?v=d9d4141f" poster="../image/FaceMate/facemate-results-poster.webp?v=4da535a3" width="1544" height="1080" controls playsinline preload="none" aria-label="What it means, for a couple, two friends and a father and son, side by side"></video>
                 </div>
                 <p class="image-caption">What it means, for a couple, friends and family. Each gets its own lines.</p>
+            </div>
+        </div>
+
+        <div class="cg-row mt-140">
+            <div class="cg-col col-2 start-1">
+                <h2 id="prototype-to-final" class="section-title mb-16">Prototype to Final Product</h2>
+            </div>
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Six prototypes, one final product</h3>FaceMate started as a laptop prototype in p5.js. Each version fixed what the one before got wrong. Testing the sixth showed the problems below, and their fixes became <strong>the final product</strong>: a fair score, a phone-first flow, a camera guide, a brand and a share card.</div>
+            </div>
+        </div>
+        <div class="cg-row">
+            <div class="cg-col col-12">
+                <figure class="pc pc-app pc-fm-orchid size-title pc-picture" role="group" aria-label="Eight stages from the first prototype to the final product"><div class="pc-head"><p class="pc-title">How FaceMate grew</p><p class="pc-sub">Six prototypes, the phone-first build and the final product. The original code, run&nbsp;again&nbsp;with&nbsp;my photo and an AI sample face, so the scores are real outputs.</p></div><div class="pc-figs pc-stages" style="--n:4;--narrow:2;--fig-ratio:4/3;--fig-gap:64px;--fig-row-gap:56px"><figure><img src="../image/FaceMate/facemate-stage-1.webp?v=5a8490f6" alt="Two faces in gray covered with 468 green landmark dots, six circled and the eye corners joined by a ruler line." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">1.</span><p class="pc-label">Testing the face model</p><p class="pc-note"><span>The face model finds 468 points.</span> <span>Six get compared.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-2.webp?v=6c3e12fd" alt="The upload screen with two photos and an arrow to a result screen reading 0% Quite Different." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">2.</span><p class="pc-label">Two screens, one score</p><p class="pc-note"><span>The result gets its own screen.</span> <span>But the score reads 0%.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-3.webp?v=d2ee2701" alt="Six red bars that all stop at a dashed line marked floor 30%, with a total of 30%." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">3.</span><p class="pc-label">Six parts, one total</p><p class="pc-note"><span>Six bars, one per part.</span> <span>All stuck at the 30% floor.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-4.webp?v=12704bd5" alt="Two plots of nose points: far apart when placed by photo position, close together when measured from the nose tip." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">4.</span><p class="pc-label">Measuring the shape</p><p class="pc-note"><span>Nose points now start from the nose tip.</span> <span>The eye gap sets their scale.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-5.webp?v=c7ee0b86" alt="A FaceMate logo screen in sky blue and an insights page with a written summary, on a navy background." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">5.</span><p class="pc-label">A first brand</p><p class="pc-note"><span>A logo and a color set.</span> <span>A new insights page, too.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-6.webp?v=2aa852c7" alt="The intro screen with a short research line and a Start button, next to three steps of purple bars growing." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">6.</span><p class="pc-label">A guided start</p><p class="pc-note"><span>An intro line comes first.</span> <span>Then the bars grow into place.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-7.webp?v=81b2e3a7" alt="Three phone screens in the old purple: the empty first step, my photo with Got it, and a 75% result." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">7.</span><p class="pc-label">Phone first</p><p class="pc-note"><span>One face per step on a phone.</span> <span>The colors are still purple.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-8.webp?v=0200a209" alt="Two phones showing a 69% result with six green bars and the What it means screen." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">8.</span><p class="pc-label">Final Product v1.0</p><p class="pc-note"><span>New colors and photo checks.</span> <span>The score is fairer too.</span></p></figcaption></figure></div></figure>
+            </div>
+        </div>
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-fm-mint" role="group" aria-label="What the last prototype got wrong and how the final product fixed it"><div class="pc-head"><p class="pc-title">What the prototype got wrong</p><p class="pc-sub">Problems I found by testing Prototype 6, and the fix in the final product.</p></div><table class="pc-table"><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
+                <tr><td>Head tilt</td><td data-label="Fix">A 12-degree tilt dropped the same person from 100 to 50. Faces are now turned to face front first, and a tilted copy scores a median of 98.</td></tr>
+                <tr><td>Photo order</td><td data-label="Fix">Swapping the photos moved face shape from 39 to 53, as the face model tracked the last one. It now starts fresh, so both orders match.</td></tr>
+                <tr><td>Close crops</td><td data-label="Fix">A closer crop of the same photo scored 67, below two strangers at 69. Faces are now cropped to one size first, and it scores a median of 98.</td></tr>
+                <tr><td>Scores stuck midway</td><td data-label="Fix">Fixed floors and caps pushed results toward the middle. Now there is no floor, and stranger pairs set the result ranges.</td></tr>
+                <tr><td>Laptop only</td><td data-label="Fix">An 800 by 600 canvas ran off a phone screen. Every screen is now designed at 390 pixels first, then the laptop.</td></tr>
+                <tr><td>Silent failures</td><td data-label="Fix">A photo with no face showed the same browser alert as a missing photo. Each problem now has its own message.</td></tr></tbody></table></figure>
             </div>
         </div>
 
@@ -212,7 +253,7 @@
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Four steps make the score fair</h3>A similarity score only works if it means the same for every photo and every face. The prototype only scaled faces to one size, so a head tilted by 12 degrees dropped the same person from 100 to 50. <strong>The final score runs four steps</strong>, each one closing a gap I measured.</div>
+                <div class="section-description"><h3 class="desc-title large">Four steps make the score consistent</h3>A similarity score only works if it means the same for every photo and every face. Scaling faces to one size, as the prototype did, was not enough. <strong>The final score runs four steps</strong>, each one closing a gap I measured.</div>
             </div>
         </div>
 
@@ -228,7 +269,7 @@
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-fm-mint pc-picture" role="group" aria-label="The six face parts the score compares"><div class="pc-head"><p class="pc-title">What the score compares</p><p class="pc-sub">Six parts from the face model's 468 points, read by the app from an AI sample face. The prototype compared 41 points. The nose uses only its bridge, tip and base, since&nbsp;its sides move when you smile.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-parts.webp?v=8eba1c1f" alt="An AI-generated man's face with the app's 468 face points, the six parts it compares marked in color: forehead 12, eyebrows 20, eyes 32, nose 10, mouth 24 and face shape 36 points." width="1600" height="1600" loading="lazy"></figure>
+                <figure class="pc pc-fm-mint pc-picture" role="group" aria-label="The six face parts the score compares"><div class="pc-head"><p class="pc-title">What the score compares</p><p class="pc-sub">Six parts from the face model's 468 points, read by the app from an AI sample face. The prototype compared 41 points. The nose uses only its bridge, tip and base, since&nbsp;its sides move when you smile.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-parts.webp?v=19d0a46c" alt="An AI-generated man's face with the app's 468 face points, the six parts it compares marked in color: forehead 12, eyebrows 20, eyes 32, nose 10, mouth 24 and face shape 36 points." width="1600" height="1600" loading="lazy"></figure>
             </div>
         </div>
 
@@ -329,7 +370,7 @@ export function compareFaces(pointsA, pointsB) {
             <div class="cg-col col-8">
                 <figure class="pc pc-fm-mint" role="group" aria-label="Privacy and ethics decisions in FaceMate"><div class="pc-head"><p class="pc-title">Four decisions about trust</p><p class="pc-sub">Each risk of a face app, and what FaceMate does about it.</p></div><table class="pc-table" data-keys="one-line"><thead><tr><th>Risk</th><th>What FaceMate does</th></tr></thead><tbody>
                 <tr><td>Photos on a server</td><td data-label="What FaceMate does">The face model runs in the browser. There is no upload and no account, and nothing is kept after the tab closes.</td></tr>
-                <tr><td>A score that favors some groups</td><td data-label="What FaceMate does">Tested on 1,206 faces across seven groups. The fairness fix cut the gap between groups from 7.7 points to 2.7, and the score itself never looks at the group a face belongs to.</td></tr>
+                <tr><td>A score that favors some groups</td><td data-label="What FaceMate does">Tested on 1,206 faces across seven groups, and the score itself never looks at the group a face belongs to.</td></tr>
                 <tr><td>Judging people by their face</td><td data-label="What FaceMate does">Says nothing about character or compatibility. In studies of 8,213 people, most rejected AI judging character by face (Engelmann et al., 2022, Ullstein et al.,&nbsp;2024).</td></tr>
                 <tr><td>A score read as&nbsp;a&nbsp;verdict</td><td data-label="What FaceMate does">Results and share cards say "Just for fun". No line links looks to getting along, and a low score is never bad news.</td></tr></tbody></table></figure>
             </div>
@@ -337,49 +378,8 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row mt-140">
             <div class="cg-col col-2 start-1">
-                <h2 id="prototype-to-final" class="section-title mb-16">Prototype to Final Product</h2>
+                <h2 id="designing-the-screens" class="section-title mb-16">Designing the Screens</h2>
             </div>
-            <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Six prototypes, one final product</h3>FaceMate started as a laptop prototype in p5.js. Each version fixed what the one before got wrong. Testing the sixth showed the problems below, and their fixes became <strong>the final product: phone first</strong>, with a fair score, a camera guide, a brand and a share card.</div>
-            </div>
-        </div>
-        <div class="cg-row">
-            <div class="cg-col col-12">
-                <figure class="pc pc-fm-lime pc-quiet size-title pc-picture" role="group" aria-label="Eight stages from the first prototype to the final product"><div class="pc-head"><p class="pc-title">How FaceMate grew</p><p class="pc-sub">Six prototypes, the phone-first build and the final product. The original code, run&nbsp;again&nbsp;with&nbsp;my photo and an AI sample face, so the scores are real outputs.</p></div><div class="pc-figs pc-stages" style="--n:4;--narrow:2;--fig-ratio:4/3;--fig-gap:64px;--fig-row-gap:56px"><figure><img src="../image/FaceMate/facemate-stage-1.webp?v=5a8490f6" alt="Two faces in gray covered with 468 green landmark dots, six circled and the eye corners joined by a ruler line." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">1.</span><p class="pc-label">Testing the face model</p><p class="pc-note"><span>The face model finds 468 points.</span> <span>Six get compared.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-2.webp?v=6c3e12fd" alt="The upload screen with two photos and an arrow to a result screen reading 0% Quite Different." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">2.</span><p class="pc-label">Two screens, one score</p><p class="pc-note"><span>The result gets its own screen.</span> <span>But the score reads 0%.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-3.webp?v=d2ee2701" alt="Six red bars that all stop at a dashed line marked floor 30%, with a total of 30%." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">3.</span><p class="pc-label">Six parts, one total</p><p class="pc-note"><span>Six bars, one per part.</span> <span>All stuck at the 30% floor.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-4.webp?v=12704bd5" alt="Two plots of nose points: far apart when placed by photo position, close together when measured from the nose tip." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">4.</span><p class="pc-label">Measuring the shape</p><p class="pc-note"><span>Nose points now start from the nose tip.</span> <span>The eye gap sets their scale.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-5.webp?v=c7ee0b86" alt="A FaceMate logo screen in sky blue and an insights page with a written summary, on a navy background." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">5.</span><p class="pc-label">A first brand</p><p class="pc-note"><span>A logo and a color set.</span> <span>A new insights page, too.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-6.webp?v=2aa852c7" alt="The intro screen with a short research line and a Start button, next to three steps of purple bars growing." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">6.</span><p class="pc-label">A guided start</p><p class="pc-note"><span>An intro line comes first.</span> <span>Then the bars grow into place.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-7.webp?v=81b2e3a7" alt="Three phone screens in the old purple: the empty first step, my photo with Got it, and a 75% result." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">7.</span><p class="pc-label">Phone first</p><p class="pc-note"><span>One face per step on a phone.</span> <span>The colors are still purple.</span></p></figcaption></figure><figure><img src="../image/FaceMate/facemate-stage-8.webp?v=0200a209" alt="Two phones showing a 69% result with six green bars and the What it means screen." width="1600" height="1200" loading="lazy"><figcaption><span class="pc-label pc-num">8.</span><p class="pc-label">Final Product v1.0</p><p class="pc-note"><span>New colors and photo checks.</span> <span>The score is fairer too.</span></p></figcaption></figure></div></figure>
-            </div>
-        </div>
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <figure class="pc pc-fm-mint" role="group" aria-label="What the last prototype got wrong and how the final product fixed it"><div class="pc-head"><p class="pc-title">What the prototype got wrong</p><p class="pc-sub">Problems I found by testing Prototype 6, and the fix in the final product.</p></div><table class="pc-table"><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody>
-                <tr><td>Head tilt</td><td data-label="Fix">A 12-degree tilt dropped the same person from 100 to 50. Faces are now turned to face front first, and a tilted copy scores a median of 98.</td></tr>
-                <tr><td>Photo order</td><td data-label="Fix">Swapping the photos moved face shape from 39 to 53, as the face model tracked the last one. It now starts fresh, so both orders match.</td></tr>
-                <tr><td>Close crops</td><td data-label="Fix">A closer crop of the same photo scored 67, below two strangers at 69. Faces are now cropped to one size first, and it scores a median of 98.</td></tr>
-                <tr><td>Scores stuck midway</td><td data-label="Fix">Fixed floors and caps pushed results toward the middle. Now there is no floor, and stranger pairs set the result ranges.</td></tr>
-                <tr><td>Laptop only</td><td data-label="Fix">An 800 by 600 canvas ran off a phone screen. Every screen is now designed at 390 pixels first, then the laptop.</td></tr>
-                <tr><td>Silent failures</td><td data-label="Fix">A photo with no face showed the same browser alert as a missing photo. Each problem now has its own message.</td></tr></tbody></table></figure>
-            </div>
-        </div>
-        <div class="cg-row mt-140">
-            <div class="cg-col col-2 start-1">
-                <h2 id="designing-the-flow" class="section-title mb-16">Designing the Flow</h2>
-            </div>
-            <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">One path, two ways in</h3>FaceMate has no menu and no account. It is one short path from a question to a score, so every screen does one job. <strong>The only real choice is how the faces come&nbsp;in</strong>: one at a time, or both in one picture.</div>
-            </div>
-        </div>
-
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <figure class="pc pc-fm-lime" role="group" aria-label="The FaceMate user flow, from the first screen to sharing"><div class="pc-head"><p class="pc-title">The user flow</p><p class="pc-sub">Every screen in order, and what each one holds. Back on any screen goes one step back.</p></div><ol class="fm-flow">
-                <li class="fm-step"><p class="pc-label"><span class="pc-badge">1</span>Start</p><div class="fm-cards"><div class="fm-card"><p>The logo, then "Couples, friends, family, anyone special. Curious how much your faces match?" and one button, Let's Find Out.</p></div></div></li>
-                <li class="fm-step"><p class="pc-label"><span class="pc-badge">2</span>The faces</p><div class="fm-cards fm-or"><div class="fm-card"><p class="fm-name">One at a time</p><p>First your face, then theirs. Each one by selfie with the live camera guide, or from the photos on your phone.</p></div><div class="fm-card"><p class="fm-name">Together</p><p>One selfie or one photo with both faces, read at once. Each face gets its own tag under its oval, like "Ready!"</p></div></div><p class="fm-side">A photo with a problem gets its own message and a way to try another.</p></li>
-                <li class="fm-step"><p class="pc-label"><span class="pc-badge">3</span>Reading the faces</p><div class="fm-cards"><div class="fm-card"><p>The scan shows the face model's real points on each photo. Then the two photos lean in together as the score counts up.</p></div></div></li>
-                <li class="fm-step"><p class="pc-label"><span class="pc-badge">4</span>Result</p><div class="fm-cards"><div class="fm-card"><p>The score and its label, six part bars, how rare it is among strangers, the closest part and the biggest difference.</p></div></div></li>
-                <li class="fm-step"><p class="pc-label"><span class="pc-badge">5</span>What next</p><div class="fm-cards fm-three"><div class="fm-card"><p class="fm-name">What it means</p><p>Pick couple, friends or family for lines made for just you two.</p></div><div class="fm-card"><p class="fm-name">Share card</p><p>A 9:16 card for Stories and TikTok, through the share sheet.</p></div><div class="fm-card"><p class="fm-name">Go again</p><p>Try someone else keeps your face, and Start over clears both.</p></div></div></li></ol></figure>
-            </div>
-        </div>
-
-        <div class="cg-row">
             <div class="cg-col col-8">
                 <div class="section-description"><h3 class="desc-title large">Three layouts for a phone</h3>The prototype was built for a laptop and broke on a phone. Before any color, I drew three grayscale options for the phone and compared them on the screens that matter most. <strong>I chose B, one face per step</strong>: one clear task a screen and a large camera area, at the cost of one extra tap. The selfie for two from C stayed, as a link on the first step.</div>
             </div>
@@ -387,25 +387,28 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-fm-mint pc-deep size-title pc-picture" role="group" aria-label="Three grayscale phone layouts"><div class="pc-head"><p class="pc-title">Three options for the phone</p></div><div class="pc-options"><figure><figcaption><p class="pc-label">A. Both faces on one screen</p><p class="pc-note">Close to the prototype. Both faces stay in view, but four small buttons and a link compete on a phone.</p></figcaption><img src="../image/FaceMate/facemate-option-a1.webp?v=17b337b9" alt="Option A, adding faces: two empty photo boxes side by side, each with Choose Photo and Take Photo buttons, a link for one selfie of both and an Analyze Similarity button." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-a2.webp?v=c7154f29" alt="Option A, the result: both faces, six part bars, a Total Similarity box, the most and least alike parts and a Try Another Face button." width="780" height="1404" loading="lazy"></figure><figure><figcaption><p class="pc-label">B. One face per step</p><p class="pc-note">One clear task per screen with a large camera area. The total score leads the result. One extra tap.</p></figcaption><img src="../image/FaceMate/facemate-option-b1.webp?v=17f91766" alt="Option B, step 1 of 2: Add your face, a large camera preview, Take a Selfie and Choose a Photo buttons and a link for both in one selfie." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-b2.webp?v=387923f4" alt="Option B, the result: both faces, a large 71% alike overall, six part bars and a Try Another Face button." width="780" height="1404" loading="lazy"></figure><figure><figcaption><p class="pc-label">C. Choose the way first</p><p class="pc-note">Puts the selfie together up front, the most natural way for couples. Photo users take one extra step.</p></figcaption><img src="../image/FaceMate/facemate-option-c1.webp?v=f26feaa6" alt="Option C, the first screen: How do you want to compare, with two cards, Take one selfie together and Use two photos." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-c2.webp?v=6e9e4804" alt="Option C, the selfie together: a camera view with two face ovals, a Move a little closer tip and a Take Photo button." width="780" height="1404" loading="lazy"></figure></div></figure>
+                <figure class="pc pc-app pc-fm-apricot size-title pc-picture" role="group" aria-label="Three grayscale phone layouts tried early, and the one chosen"><div class="pc-head"><p class="pc-title">Phone layouts: three tried, B chosen</p><p class="pc-sub">Early grayscale wireframes, drawn before any color. B grew into the final screens below, with C's selfie for two kept as a link.</p></div><div class="pc-options"><figure><figcaption><p class="pc-label">A. Both faces on one screen</p><p class="pc-note">Close to the prototype. Both faces stay in view, but four small buttons and a link compete on a phone.</p></figcaption><img src="../image/FaceMate/facemate-option-a1.webp?v=17b337b9" alt="Option A, adding faces: two empty photo boxes side by side, each with Choose Photo and Take Photo buttons, a link for one selfie of both and an Analyze Similarity button." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-a2.webp?v=c7154f29" alt="Option A, the result: both faces, six part bars, a Total Similarity box, the most and least alike parts and a Try Another Face button." width="780" height="1404" loading="lazy"></figure><figure class="fm-pick"><figcaption><p class="pc-label"><span class="fm-hl">B. One face per step, chosen</span></p><p class="pc-note">One clear task per screen with a large camera area. The total score leads the result. One extra tap.</p></figcaption><img src="../image/FaceMate/facemate-option-b1.webp?v=17f91766" alt="Option B, step 1 of 2: Add your face, a large camera preview, Take a Selfie and Choose a Photo buttons and a link for both in one selfie." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-b2.webp?v=387923f4" alt="Option B, the result: both faces, a large 71% alike overall, six part bars and a Try Another Face button." width="780" height="1404" loading="lazy"></figure><figure><figcaption><p class="pc-label">C. Choose the way first</p><p class="pc-note">Puts the selfie together up front, the most natural way for couples. Photo users take one extra step.</p></figcaption><img src="../image/FaceMate/facemate-option-c1.webp?v=b0b1573f" alt="Option C, the first screen: How do you want to compare, with two cards, Take one selfie together and Use two photos." width="780" height="1404" loading="lazy"><img src="../image/FaceMate/facemate-option-c2.webp?v=6e9e4804" alt="Option C, the selfie together: a camera view with two face ovals, a Move a little closer tip and a Take Photo button." width="780" height="1404" loading="lazy"></figure></div></figure>
             </div>
         </div>
 
         <div class="cg-row">
             <div class="cg-col col-8">
                 <div class="section-description"><h3 class="desc-title large">A step marker that says more</h3>"Step 1/2" only counted. It became <strong>a pair indicator</strong>: two round places and a small heart at the top of the screen. Your photo flies into the left place and the right one pulses for their turn. So the marker shows how far along you are, what is done, and a way back.</div>
+            </div>
+        </div>
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-caps-center pc-app pc-lilac" role="group" aria-label="The pair indicator between the two steps"><div class="pc-head"><p class="pc-title">The pair indicator</p><p class="pc-sub">Half a second after Next, your photo flies into the left circle. Then the frame for their face slides in.</p></div><div class="pc-screens"><figure><img src="../image/FaceMate/facemate-pair-indicator.webp?v=34f3d1c9" alt="Step two at rest: my photo in the left circle, a heart, and a dotted circle waiting for their face, over the title Now, their face" width="780" height="800" loading="lazy"><figcaption><p class="pc-label">Step 2</p><p class="pc-note">Two places and a heart replace "Step 1 of 2".</p></figcaption></figure><figure><video data-src="../image/FaceMate/facemate-pair-indicator.mp4?v=5ac60c08" poster="../image/FaceMate/facemate-pair-indicator-poster.webp?v=15ef44b8" width="780" height="800" autoplay muted loop playsinline aria-label="After Next on step one, my photo flies into the left circle and the frame for their face slides in"></video><figcaption><p class="pc-label">From step 1 to step 2</p><p class="pc-note">Recorded from the final product.</p></figcaption></figure></div></figure>
+            </div>
+        </div>
+        <div class="cg-row">
+            <div class="cg-col col-8">
                 <div class="section-description"><h3 class="desc-title large">Both faces, read together</h3>After a selfie for two, the first version read only the left face and called it "your face". That chose who the user was. Now <strong>the scan reads both faces at once</strong>, between "Now, both of you" and "Reading the faces…".</div>
             </div>
         </div>
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-caps-center pc-fm-rose" role="group" aria-label="Three ways to read a selfie for two"><div class="pc-head"><p class="pc-title">Three ways to read a selfie for two</p><p class="pc-sub">A and B split the photo. C, the one chosen, reads it as it was taken.</p></div><div class="pc-figs" style="--n:3;--narrow:3;--fig-ratio:780/760"><figure><img src="../image/FaceMate/facemate-together-opt-a.webp?v=494aede6" alt="Option A: the selfie split into two framed faces with a heart between them" width="780" height="760" loading="lazy"><figcaption><p class="pc-label">A. Two frames</p><p class="pc-note">The selfie cut in two.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-together-opt-b.webp?v=cadd226a" alt="Option B: the selfie split into two tilted cards that meet at a heart" width="780" height="760" loading="lazy"><figcaption><p class="pc-label">B. Two cards</p><p class="pc-note">Tilted halves that meet.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-together-opt-c.webp?v=1cdddc92" alt="Option C: the whole selfie with both faces outlined at once, under Now, both of you" width="780" height="760" loading="lazy"><figcaption><p class="pc-label">C. One photo, chosen</p><p class="pc-note">Both faces read as taken.</p></figcaption></figure></div></figure>
-            </div>
-        </div>
-
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <figure class="pc pc-caps-center pc-fm-rose" role="group" aria-label="The pair indicator between the two steps"><div class="pc-head"><p class="pc-title">The pair indicator</p><p class="pc-sub">Half a second after Next, your photo flies into the left circle. Then the frame for their face slides in.</p></div><div class="pc-screens"><figure><img src="../image/FaceMate/facemate-pair-indicator.webp?v=34f3d1c9" alt="Step two at rest: my photo in the left circle, a heart, and a dotted circle waiting for their face, over the title Now, their face" width="780" height="800" loading="lazy"><figcaption><p class="pc-label">Step 2</p><p class="pc-note">Two places and a heart replace "Step 1 of 2".</p></figcaption></figure><figure><video data-src="../image/FaceMate/facemate-pair-indicator.mp4?v=5ac60c08" poster="../image/FaceMate/facemate-pair-indicator-poster.webp?v=15ef44b8" width="780" height="800" autoplay muted loop playsinline aria-label="After Next on step one, my photo flies into the left circle and the frame for their face slides in"></video><figcaption><p class="pc-label">From step 1 to step 2</p><p class="pc-note">Recorded from the final product.</p></figcaption></figure></div></figure>
+                <figure class="pc pc-caps-center pc-app pc-fm-coral" role="group" aria-label="Three ways to read a selfie for two"><div class="pc-head"><p class="pc-title">Three ways to read a selfie for two</p><p class="pc-sub">A and B split the photo. C, the one chosen, reads it as it was taken.</p></div><div class="pc-figs" style="--n:3;--narrow:3;--fig-ratio:780/760"><figure><img src="../image/FaceMate/facemate-together-opt-a.webp?v=494aede6" alt="Option A: the selfie split into two framed faces with a heart between them" width="780" height="760" loading="lazy"><figcaption><p class="pc-label">A. Two frames</p><p class="pc-note">The selfie cut in two.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-together-opt-b.webp?v=cadd226a" alt="Option B: the selfie split into two tilted cards that meet at a heart" width="780" height="760" loading="lazy"><figcaption><p class="pc-label">B. Two cards</p><p class="pc-note">Tilted halves that meet.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-together-opt-c.webp?v=1cdddc92" alt="Option C: the whole selfie with both faces outlined at once, under Now, both of you" width="780" height="760" loading="lazy"><figcaption><p class="pc-label"><span class="fm-hl">C. One photo, chosen</span></p><p class="pc-note">Both faces read as taken.</p></figcaption></figure></div></figure>
             </div>
         </div>
 
@@ -418,7 +421,7 @@ export function compareFaces(pointsA, pointsB) {
         <div class="cg-row mt-text-near">
             <div class="cg-col">
                 <div class="video-wrapper size-large">
-                    <video class="video-iframe cg-embed" src="../image/FaceMate/facemate-resize.mp4?v=4fe2f7c0" poster="../image/FaceMate/facemate-resize-poster.webp?v=1bfd9579" width="1920" height="1080" controls playsinline preload="none" aria-label="The FaceMate result screen as the browser narrows from a laptop to a phone width"></video>
+                    <video class="video-iframe cg-embed" data-src="../image/FaceMate/facemate-resize.mp4?v=4fe2f7c0" poster="../image/FaceMate/facemate-resize-poster.webp?v=1bfd9579" width="1920" height="1080" autoplay muted loop playsinline aria-label="The FaceMate result screen as the browser narrows from a laptop to a phone width"></video>
                 </div>
                 <p class="image-caption">The result screen as the window narrows from a laptop to a phone.</p>
             </div>
@@ -436,7 +439,7 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-caps-center pc-fm-rose size-title pc-picture" role="group" aria-label="Every main screen of FaceMate">
+                <figure class="pc pc-caps-center pc-app pc-lilac size-title pc-picture" role="group" aria-label="Every main screen of FaceMate">
                     <div class="pc-head"><p class="pc-title">Every main screen</p><p class="pc-sub">Final Product v1.0 at 390 pixels wide, in the order of the flow.</p></div>
                     <div class="pc-screens pc-four pc-caps-over">
                     <figure><figcaption><p class="pc-label">Opening</p><p class="pc-note">Who it is for, and one button.</p></figcaption><img src="../image/FaceMate/screens/facemate-screen-1.webp?v=07603e1b" alt="FaceMate on a phone: the opening screen with the FaceMate logo and Let's find out" width="780" height="1688" loading="lazy"></figure>
@@ -483,6 +486,17 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Ovals sized from 177 real selfies</h3>The camera for two people shows a dotted oval for each face. I sized them from <strong>177 real arm's-length couple selfies</strong>, using the app's face model.</div>
+                <ul class="section-description">
+                    <li><strong>Face size:</strong> a face takes about 36% of the frame's width in a portrait selfie and 23% in a landscape one. Each oval leaves room around a face that size, so two people at arm's length fit.</li>
+                    <li><strong>Distance:</strong> couples' faces sit about 1.0 to 1.1 face widths apart, cheek to cheek, so on a phone the ovals sit just as close.</li>
+                    <li><strong>Why it matters:</strong> a close camera makes the nose bigger and the face longer (Burgos-Artizzu, Ronchi and Perona, 2014). Ovals at the usual selfie distance keep both faces at the same distance.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
                 <div class="section-description"><h3 class="desc-title large">One problem, one plain message</h3>A bad photo gives a misleading score. So the camera checks the pose every 0.4 seconds and <strong>gives one short tip at a time</strong>, the most important first. With two people, each face gets its own tag under its oval.</div>
             </div>
         </div>
@@ -515,23 +529,12 @@ export function compareFaces(pointsA, pointsB) {
             </div>
         </div>
 
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Ovals sized from 177 real selfies</h3>The camera for two people shows a dotted oval for each face. I sized them from <strong>177 real arm's-length couple selfies</strong>, using the app's face model.</div>
-                <ul class="section-description">
-                    <li><strong>Face size:</strong> a face takes about 36% of the frame's width in a portrait selfie and 23% in a landscape one. Each oval leaves room around a face that size, so two people at arm's length fit.</li>
-                    <li><strong>Distance:</strong> couples' faces sit about 1.0 to 1.1 face widths apart, cheek to cheek, so on a phone the ovals sit just as close.</li>
-                    <li><strong>Why it matters:</strong> a close camera makes the nose bigger and the face longer (Burgos-Artizzu, Ronchi and Perona, 2014). Ovals at the usual selfie distance keep both faces at the same distance.</li>
-                </ul>
-            </div>
-        </div>
-
         <div class="cg-row mt-140">
             <div class="cg-col col-2 start-1">
                 <h2 id="real-iphone" class="section-title mb-16">Tuned on a Real iPhone</h2>
             </div>
             <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Checked in the hand</h3>A laptop can show a phone's size, but not a real front camera, a thumb or a short screen. So once the laptop design was done, the phone version was checked at three iPhone sizes side by side, then used on real iPhones by me, friends and acquaintances. <strong>Each problem they found changed the design</strong>, and the laptop version kept the look it already had.</div>
+                <div class="section-description"><h3 class="desc-title large">Checked in the hand</h3>A laptop can show a phone's size, but not a real front camera, a thumb or a short screen. So once both versions were designed, the phone version was checked at three iPhone sizes side by side, then used on real iPhones by me, friends and acquaintances. <strong>Each problem they found changed the design</strong>, and the laptop version kept the look it already had.</div>
             </div>
         </div>
 
@@ -555,7 +558,18 @@ export function compareFaces(pointsA, pointsB) {
         </div>
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-board pc-fm-board size-large pc-picture" role="group" aria-label="FaceMate brand board"><div class="pc-head"><p class="pc-title">Brand board</p><p class="pc-sub">The logo and app icon, five colors and their jobs, Fredoka and its sizes, the buttons and stickers, the voice, and three principles.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-brand.webp?v=510b3091" alt="FaceMate brand board: the FaceMate logo in lime and rose with the app icon, five colors with hex codes and roles, Fredoka in four weights with its type scale and an outlined 79%, four verdict stickers, two tilted photos, three pill buttons, three lines of app copy on a highlighter, the Just for fun note, the share card, and three principles" width="2608" height="2000" loading="lazy"></figure>
+                <figure class="pc pc-board pc-fm-mint size-large pc-picture" role="group" aria-label="FaceMate brand board"><div class="pc-head"><p class="pc-title">Brand board</p><p class="pc-sub">The logo and app icon, five colors and their jobs, Fredoka and its sizes, <span class="nowrap">the buttons and stickers,</span> the voice, and three principles.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-brand.webp?v=3c9c0e9d" alt="FaceMate brand board: the FaceMate logo in lime and rose with the app icon, five colors with hex codes and roles, Fredoka with its letters, four weights on stickers, its type scale, an outlined 79% and the two outlined step titles, four verdict stickers, two tilted photos with You and Them, three pill buttons, three lines of app copy on a highlighter, the Just for fun note, the share card, three principles, the app icons on stickers, the card recipe on fanned cards and the circle rule" width="2608" height="2432" loading="lazy"></figure>
+            </div>
+        </div>
+
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <div class="section-description"><h3 class="desc-title large">Contrast fixed before color</h3>Before the new colors, I checked the old screens against WCAG. <strong>Four color pairs failed and were fixed</strong>: button text went from 3.5:1 to 4.6:1, the empty photo place from 1.1:1 to 4.4:1, the plus sign from 2.5:1 to 4.9:1 and a button's edge from 3.3:1 to 4.4:1. Type moved to Apple's text sizes.</div>
+            </div>
+        </div>
+        <div class="cg-row">
+            <div class="cg-col col-8">
+                <figure class="pc pc-caps-center pc-app pc-fm-coral" role="group" aria-label="The same screen before and after the contrast fix"><div class="pc-head"><p class="pc-title">Contrast, before and after</p><p class="pc-sub">The first step on a phone, still in the prototype colors.</p></div><div class="pc-screens"><figure><img src="../image/FaceMate/facemate-contrast-before.webp?v=7f9fcbc4" alt="Before: a pale cream button and a faint empty photo place on a sky-blue screen" width="780" height="1688" loading="lazy"><figcaption><p class="pc-label">Before</p><p class="pc-note">Button text 3.5:1, empty place 1.1:1.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-contrast-after.webp?v=1002a6a9" alt="After: a darker purple button and a dotted purple empty photo place" width="780" height="1688" loading="lazy"><figcaption><p class="pc-label">After</p><p class="pc-note">Button text 4.6:1, empty place 4.4:1.</p></figcaption></figure></div></figure>
             </div>
         </div>
 
@@ -566,7 +580,7 @@ export function compareFaces(pointsA, pointsB) {
         </div>
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-white size-title pc-picture" role="group" aria-label="The color search, round by round"><div class="pc-head"><p class="pc-title">From the prototype to the final colors</p><p class="pc-sub">The same opening screen in five of the rounds, with each round's colors below it.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-colors-rounds.webp?v=8cc0ab42" alt="Five phone opening screens in a row: the prototype in sky blue and purple, then ten palettes tried, forest green and pink, pink out and lime in, and the final with rose back" width="3200" height="1072" loading="lazy"></figure>
+                <figure class="pc pc-app pc-lilac size-title pc-picture" role="group" aria-label="The color search, round by round"><div class="pc-head"><p class="pc-title">From the prototype to the final colors</p><p class="pc-sub">The same opening screen in five of the rounds, with each round's colors below it.</p></div><div class="fm-rounds"><figure><figcaption><p class="pc-label">Start</p><p class="pc-note">Prototype colors</p></figcaption><img src="../image/FaceMate/facemate-round-start.webp?v=3859ae4f" alt="A sky-blue opening screen with a purple button" width="780" height="1688" loading="lazy"><p class="fm-pal"><span style="--c:#d2e6ff">#d2e6ff</span><span style="--c:#9945a9">#9945a9</span></p></figure><figure><figcaption><p class="pc-label">Round 1</p><p class="pc-note">Ten palettes tried</p></figcaption><img src="../image/FaceMate/facemate-round-round1.webp?v=f58f7595" alt="A cream opening screen with a dark plum button and pink dots" width="780" height="1688" loading="lazy"><p class="fm-pal"><span style="--c:#f9f6f1">#f9f6f1</span><span style="--c:#352a31">#352a31</span><span style="--c:#ffaacb">#ffaacb</span></p></figure><figure><figcaption><p class="pc-label">Round 3</p><p class="pc-note">Forest green and pink</p></figcaption><img src="../image/FaceMate/facemate-round-round3.webp?v=ed411571" alt="A mint opening screen with a forest green button and a pink logo" width="780" height="1688" loading="lazy"><p class="fm-pal"><span style="--c:#eefaf4">#eefaf4</span><span style="--c:#005035">#005035</span><span style="--c:#ffb0cf">#ffb0cf</span></p></figure><figure><figcaption><p class="pc-label">Round 14</p><p class="pc-note">Pink out, lime in</p></figcaption><img src="../image/FaceMate/facemate-round-round14.webp?v=0c3cb92a" alt="A mint opening screen with a deep green button and a lime logo" width="780" height="1688" loading="lazy"><p class="fm-pal"><span style="--c:#eefaf4">#eefaf4</span><span style="--c:#073c33">#073c33</span><span style="--c:#c6ff95">#c6ff95</span></p></figure><figure><figcaption><p class="pc-label">Final</p><p class="pc-note">Rose back for them</p></figcaption><img src="../image/FaceMate/facemate-round-final.webp?v=07603e1b" alt="The final opening screen: lime logo, rose circles and a deep green button" width="780" height="1688" loading="lazy"><p class="fm-pal"><span style="--c:#eefaf4">#eefaf4</span><span style="--c:#073c33">#073c33</span><span style="--c:#c6ff95">#c6ff95</span><span style="--c:#f6dde2">#f6dde2</span></p></figure></div></figure>
             </div>
         </div>
 
@@ -578,22 +592,11 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-white" role="group" aria-label="FaceMate's colors, their roles and contrast"><div class="pc-head"><p class="pc-title">Every color has a role</p><p class="pc-sub">Contrast checked against WCAG 2.2: 4.5:1 for text, 3:1 for large text and controls.</p></div><table class="pc-table"><thead><tr><th>Color</th><th>Role</th><th>Contrast</th></tr></thead><tbody>
+                <figure class="pc pc-fm-lime" role="group" aria-label="FaceMate's colors, their roles and contrast"><div class="pc-head"><p class="pc-title">Every color has a role</p><p class="pc-sub">Contrast checked against WCAG 2.2: 4.5:1 for text, 3:1 for large text and controls.</p></div><table class="pc-table" data-gap="48"><thead><tr><th>Color</th><th>Role</th><th>Contrast</th></tr></thead><tbody>
                 <tr><td><span class="pc-key"><span><i style="--c:#073c33"></i>Deep green</span></span></td><td data-label="Role">Buttons, bars and logo outline</td><td data-label="Contrast">Lime text on it: 10.7:1</td></tr>
                 <tr><td><span class="pc-key"><span><i style="--c:#c6ff95"></i>Lime</span></span></td><td data-label="Role">You. The score, button text, the first step</td><td data-label="Contrast">Only 1.08:1 on the background, so it always sits inside a green edge</td></tr>
                 <tr><td><span class="pc-key"><span><i style="--c:#f6dde2"></i>Dusty rose</span></span></td><td data-label="Role">Them. Second buttons, hearts, the second step</td><td data-label="Contrast">Green text on it: 9.6:1</td></tr>
                 <tr><td><span class="pc-key"><span><i style="--c:#eefaf4"></i>Mint white</span></span></td><td data-label="Role">The background</td><td data-label="Contrast">Body text on it: 11.2:1</td></tr></tbody></table></figure>
-            </div>
-        </div>
-
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Contrast fixed before color</h3>Before the new colors, I checked the old screens against WCAG. <strong>Four color pairs failed and were fixed</strong>: button text went from 3.5:1 to 4.6:1, the empty photo place from 1.1:1 to 4.4:1, the plus sign from 2.5:1 to 4.9:1 and a button's edge from 3.3:1 to 4.4:1. Type moved to Apple's text sizes.</div>
-            </div>
-        </div>
-        <div class="cg-row">
-            <div class="cg-col col-8">
-                <figure class="pc pc-caps-center pc-fm-rose" role="group" aria-label="The same screen before and after the contrast fix"><div class="pc-head"><p class="pc-title">Contrast, before and after</p><p class="pc-sub">The first step on a phone, still in the prototype colors.</p></div><div class="pc-screens"><figure><img src="../image/FaceMate/facemate-contrast-before.webp?v=7f9fcbc4" alt="Before: a pale cream button and a faint empty photo place on a sky-blue screen" width="780" height="1688" loading="lazy"><figcaption><p class="pc-label">Before</p><p class="pc-note">Button text 3.5:1, empty place 1.1:1.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-contrast-after.webp?v=1002a6a9" alt="After: a darker purple button and a dotted purple empty photo place" width="780" height="1688" loading="lazy"><figcaption><p class="pc-label">After</p><p class="pc-note">Button text 4.6:1, empty place 4.4:1.</p></figcaption></figure></div></figure>
             </div>
         </div>
 
@@ -605,7 +608,7 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-fm-mint" role="group" aria-label="FaceMate design tokens and type scale"><div class="pc-head"><p class="pc-title">Tokens and type scale</p><p class="pc-sub">From the app's stylesheet, in pixels. The laptop sizes start at a 640-pixel window.</p></div><table class="pc-table"><thead><tr><th>Token</th><th class="num">Phone</th><th class="num">Laptop</th><th>Use</th></tr></thead><tbody>
+                <figure class="pc pc-fm-mint" role="group" aria-label="FaceMate design tokens and type scale"><div class="pc-head"><p class="pc-title">Tokens and type scale</p><p class="pc-sub">From the app's stylesheet, in pixels. The laptop sizes start at a 640-pixel window.</p></div><table class="pc-table" data-gap="40"><thead><tr><th>Token</th><th class="num">Phone</th><th class="num">Laptop</th><th>Use</th></tr></thead><tbody>
                 <tr><td>Score</td><td class="num" data-label="Phone">60</td><td class="num" data-label="Laptop">72</td><td data-label="Use">The big outlined score</td></tr>
                 <tr><td>Question</td><td class="num" data-label="Phone">28</td><td class="num" data-label="Laptop">32</td><td data-label="Use">The first screen's question</td></tr>
                 <tr><td>Title</td><td class="num" data-label="Phone">24</td><td class="num" data-label="Laptop">28</td><td data-label="Use">Screen titles</td></tr>
@@ -621,7 +624,7 @@ export function compareFaces(pointsA, pointsB) {
         </div>
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-white size-title pc-picture" role="group" aria-label="UI components of FaceMate"><div class="pc-head"><p class="pc-title">UI components</p><p class="pc-sub">Cut from the final product at 390 pixels wide.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-components.webp?v=5fda9168" alt="FaceMate UI parts in eleven groups: buttons, round stickers, the step pair, photo frames, the camera for two, highlighter and chips, the score, part bars, hearts, display type, and cards and stickers" width="3200" height="3250" loading="lazy"></figure>
+                <figure class="pc pc-fm-rose size-title pc-picture" role="group" aria-label="UI components of FaceMate"><div class="pc-head"><p class="pc-title">UI components</p><p class="pc-sub">Cut from the final product at 390 pixels wide.</p></div><img class="pc-shot" src="../image/FaceMate/facemate-components.webp?v=f7744ed5" alt="FaceMate UI parts in eleven groups: buttons, round stickers and the step pair, the score, photo frames, the camera for two, hearts with the app icon and the burst, part bars with one bar up close, highlighter and chips, display type, and the result cards with the five verdicts, the note and How it works" width="3200" height="3868" loading="lazy"></figure>
             </div>
         </div>
 
@@ -639,7 +642,7 @@ export function compareFaces(pointsA, pointsB) {
                 <h2 id="words" class="section-title mb-16">Words That Keep It Light</h2>
             </div>
             <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">Talks like a friend</h3>The app talks like a friend. What it means has a card on how rare the score is and a card on what studies say, <strong>written for each relationship and each of the twelve ranges</strong>: 48 lines on rarity and 36 on research. A low score is never bad news. For a couple, a low score reads: "Opposites on the face chart. Good news: there's no face test for love."</div>
+                <div class="section-description"><h3 class="desc-title large">Talks like a friend</h3>The app talks like a friend. The "What it means" screen has a card on how rare the score is and a card on what studies say, <strong>written for each relationship and each of the twelve ranges</strong>: 48 lines on rarity and 36 on research. A low score is never bad news. For a couple, a low score reads: "Opposites on the face chart. Good news: there's no face test for love."</div>
                 <div class="section-description"><h3 class="desc-title large">Rules before writing</h3>Before writing a line, I listed what the app must never say. Each rule is a claim the research does not back, and <strong>every line in the app was checked against all nine</strong>, from the result cards to the share card.</div>
             </div>
         </div>
@@ -657,7 +660,7 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <div class="section-description"><h3 class="desc-title large">One card for each relationship</h3>What it means asks "So, what are you two?" and offers couple, friends or family. One research card for all would have overstated things, since no study shows friends look alike. So <strong>each relationship gets its own card</strong>. With nothing picked, a card explains how the score is measured.</div>
+                <div class="section-description"><h3 class="desc-title large">One card for each relationship</h3>The "What it means" screen asks "So, what are you two?" and offers couple, friends or family. One research card for all would have overstated things, since no study shows friends look alike. So <strong>each relationship gets its own card</strong>. With nothing picked, a card explains how the score is measured.</div>
             </div>
         </div>
 
@@ -682,17 +685,17 @@ export function compareFaces(pointsA, pointsB) {
         </div>
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-caps-center pc-fm-rose size-large" role="group" aria-label="Five face scan options and the one chosen"><div class="pc-head"><p class="pc-title">Face scan: five tried, two merged</p><p class="pc-sub">Five early options, made while the app was still blue and purple. Two of them were merged into the scan in the app, shown last.</p></div><div class="pc-figs" style="--n:3;--narrow:2;--fig-ratio:340/420"><figure><img src="../image/FaceMate/facemate-scan-s1-crop.webp?v=3d358751" alt="Scan option 1: dots spreading out from the nose" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Ripple</p><p class="pc-note">Dots spread out from the nose.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s2-crop.webp?v=fc884e05" alt="Scan option 2: only the outlines of the eyes, brows, nose, mouth and face" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Outline</p><p class="pc-note">Only the parts are drawn.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s3-crop.webp?v=cac2b252" alt="Scan option 3: dots joined by thin lines" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Constellation</p><p class="pc-note">Dots joined by thin lines.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s4-crop.webp?v=a6885c34" alt="Scan option 4: the photo frame's dashes turning" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Dotted frame</p><p class="pc-note">The frame turns, then closes.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s5-crop.webp?v=34d92575" alt="Scan option 5: one part lit at a time, with Reading the eyes" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Part spotlight</p><p class="pc-note">Each part lit in turn, by name.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-scan-s6-crop.webp?v=b0c63878" alt="The chosen scan: outlines and points in white with a lime glow on the final mint screen" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">In the app: outline and points</p><p class="pc-note">Two options merged, white with a lime glow.</p></figcaption></figure></div></figure>
+                <figure class="pc pc-caps-center pc-app pc-fm-apricot size-large" role="group" aria-label="Five face scan options and the one chosen"><div class="pc-head"><p class="pc-title">Face scan: five tried, two merged</p><p class="pc-sub">Five early options, made while the app was still blue and purple. Two of them were merged into the scan in the app, shown last.</p></div><div class="pc-figs" style="--n:3;--narrow:2;--fig-ratio:340/420"><figure><img src="../image/FaceMate/facemate-scan-s1-crop.webp?v=3d358751" alt="Scan option 1: dots spreading out from the nose" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Ripple</p><p class="pc-note">Dots spread out from the nose.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s2-crop.webp?v=fc884e05" alt="Scan option 2: only the outlines of the eyes, brows, nose, mouth and face" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Outline</p><p class="pc-note">Only the parts are drawn.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s3-crop.webp?v=cac2b252" alt="Scan option 3: dots joined by thin lines" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Constellation</p><p class="pc-note">Dots joined by thin lines.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s4-crop.webp?v=a6885c34" alt="Scan option 4: the photo frame's dashes turning" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Dotted frame</p><p class="pc-note">The frame turns, then closes.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-scan-s5-crop.webp?v=34d92575" alt="Scan option 5: one part lit at a time, with Reading the eyes" width="680" height="840" loading="lazy"><figcaption><p class="pc-label">Part spotlight</p><p class="pc-note">Each part lit in turn, by name.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-scan-s6-crop.webp?v=b0c63878" alt="The chosen scan: outlines and points in white with a lime glow on the final mint screen" width="680" height="840" loading="lazy"><figcaption><p class="pc-label"><span class="fm-hl">In the app: outline and points</span></p><p class="pc-note">Two options merged, white with a lime glow.</p></figcaption></figure></div></figure>
             </div>
         </div>
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-caps-center pc-fm-deep size-large" role="group" aria-label="Five score reveal options and the hug that was chosen"><div class="pc-head"><p class="pc-title">Score reveal: five tried, then the hug</p><p class="pc-sub">Five early options, made while the app was still blue and purple. None made it into the app. Three ways for the photos to meet came next, and the hug won.</p></div><div class="pc-figs" style="--n:3;--narrow:2;--fig-ratio:340/270"><figure><img src="../image/FaceMate/facemate-reveal-r1-crop.webp?v=f7a1c202" alt="Reveal option 1: six dots between the faces fill one by one" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Dot link</p><p class="pc-note">A dot fills for each part.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r2-crop.webp?v=97bdb554" alt="Reveal option 2: a progress bar under the words" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Progress bar</p><p class="pc-note">A bar under the words.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r3-crop.webp?v=cf226633" alt="Reveal option 3: cards with a dot face about to flip" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Card flip</p><p class="pc-note">Cards turn over to the photos.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r4-crop.webp?v=b6000259" alt="Reveal option 4: the same part lit on both faces" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Matching parts</p><p class="pc-note">Both faces light the same part.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r5-crop.webp?v=dd7275e1" alt="Reveal option 5: still photos, only the part word changes" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Quiet</p><p class="pc-note">Only the part word changes.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-reveal-h3-crop.webp?v=d70c1263" alt="The chosen reveal: the two photos leaning in to hug on the final mint screen" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">In the app: the hug</p><p class="pc-note">The photos lean in, hug, then part.</p></figcaption></figure></div></figure>
+                <figure class="pc pc-caps-center pc-app pc-fm-orchid size-large" role="group" aria-label="Five score reveal options and the hug that was chosen"><div class="pc-head"><p class="pc-title">Score reveal: five tried, then the hug</p><p class="pc-sub">Five early options, made while the app was still blue and purple. None made it into the app. Three ways for the photos to meet came next, and the hug won.</p></div><div class="pc-figs" style="--n:3;--narrow:2;--fig-ratio:340/270"><figure><img src="../image/FaceMate/facemate-reveal-r1-crop.webp?v=f7a1c202" alt="Reveal option 1: six dots between the faces fill one by one" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Dot link</p><p class="pc-note">A dot fills for each part.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r2-crop.webp?v=97bdb554" alt="Reveal option 2: a progress bar under the words" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Progress bar</p><p class="pc-note">A bar under the words.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r3-crop.webp?v=cf226633" alt="Reveal option 3: cards with a dot face about to flip" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Card flip</p><p class="pc-note">Cards turn over to the photos.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r4-crop.webp?v=b6000259" alt="Reveal option 4: the same part lit on both faces" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Matching parts</p><p class="pc-note">Both faces light the same part.</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-reveal-r5-crop.webp?v=dd7275e1" alt="Reveal option 5: still photos, only the part word changes" width="680" height="540" loading="lazy"><figcaption><p class="pc-label">Quiet</p><p class="pc-note">Only the part word changes.</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-reveal-h3-crop.webp?v=d70c1263" alt="The chosen reveal: the two photos leaning in to hug on the final mint screen" width="680" height="540" loading="lazy"><figcaption><p class="pc-label"><span class="fm-hl">In the app: the hug</span></p><p class="pc-note">The photos lean in, hug, then part.</p></figcaption></figure></div></figure>
             </div>
         </div>
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-fm-rose pc-deep" role="group" aria-label="The scan and the score reveal in the final product"><div class="pc-head"><p class="pc-title">In the final product</p><p class="pc-sub">Recorded at real speed.</p></div><div class="pc-screens"><figure><video data-src="../image/FaceMate/facemate-motion-scan.mp4?v=af36c26a" poster="../image/FaceMate/facemate-motion-scan-poster.webp?v=332320d8" width="390" height="844" autoplay muted loop playsinline aria-label="The face scan: a photo goes in, white points and lines read the face, then Got it"></video><figcaption><p class="pc-label">Face scan</p><p class="pc-note">Up to 2.5 seconds, until the model is done.</p></figcaption></figure><figure><video data-src="../image/FaceMate/facemate-motion-reveal.mp4?v=352d0d81" poster="../image/FaceMate/facemate-motion-reveal-poster.webp?v=579f6417" width="390" height="844" autoplay muted loop playsinline aria-label="The score reveal: the photos hug, the score counts up to 66 percent, then hearts burst"></video><figcaption><p class="pc-label">Score reveal</p><p class="pc-note">The hug, the count up, then the hearts.</p></figcaption></figure></div></figure>
+                <figure class="pc pc-app pc-aqua" role="group" aria-label="The scan and the score reveal in the final product"><div class="pc-head"><p class="pc-title">In the final product</p><p class="pc-sub">Recorded at real speed.</p></div><div class="pc-screens"><figure><video data-src="../image/FaceMate/facemate-motion-scan.mp4?v=af36c26a" poster="../image/FaceMate/facemate-motion-scan-poster.webp?v=332320d8" width="390" height="844" autoplay muted loop playsinline aria-label="The face scan: a photo goes in, white points and lines read the face, then Got it"></video><figcaption><p class="pc-label">Face scan</p><p class="pc-note">Up to 2.5 seconds, until the model is done.</p></figcaption></figure><figure><video data-src="../image/FaceMate/facemate-motion-reveal.mp4?v=352d0d81" poster="../image/FaceMate/facemate-motion-reveal-poster.webp?v=aec5c908" width="390" height="844" autoplay muted loop playsinline aria-label="The score reveal: the photos hug, the score counts up to 66 percent, then hearts burst"></video><figcaption><p class="pc-label">Score reveal</p><p class="pc-note">The hug, the count up, then the hearts.</p></figcaption></figure></div></figure>
             </div>
         </div>
 
@@ -713,11 +716,11 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-12">
-                <figure class="pc pc-caps-center pc-fm-gray size-title" role="group" aria-label="Five of the six early styles tried for the share card"><div class="pc-head"><p class="pc-title">Early card styles</p><p class="pc-sub">Five of six first-round styles, made with the real card code. Mint won, since nothing sits over the words or the faces. The final card, below, grew out of it.</p></div><div class="pc-figs" style="--n:5;--narrow:3;--fig-ratio:540/960"><figure><img src="../image/FaceMate/facemate-card-deep.webp?v=458418fa" alt="Share card option Deep green: a 79% result on a deep green style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Deep green</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-dots.webp?v=6cd9afd9" alt="Share card option Dots: a 79% result on a dots style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Dots</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-edges.webp?v=3c11b95c" alt="Share card option Edges: a 79% result on a edges style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Edges</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-lime.webp?v=0ba5ab8b" alt="Share card option Lime: a 79% result on a lime style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Lime</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-card-mint.webp?v=9f163662" alt="Share card option Mint: a 79% result on a mint style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Mint, chosen</p></figcaption></figure></div></figure>
+                <figure class="pc pc-caps-center pc-app pc-lilac size-full fm-spread" role="group" aria-label="Five of the six early styles tried for the share card"><div class="pc-head"><p class="pc-title">Early card styles</p><p class="pc-sub">Five of six first-round styles, made with the real card code. Mint won, since nothing sits over the words or the faces. The final card, below, grew out of it.</p></div><div class="pc-figs" style="--n:5;--narrow:3;--fig-ratio:540/960"><figure><img src="../image/FaceMate/facemate-card-deep.webp?v=458418fa" alt="Share card option Deep green: a 79% result on a deep green style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Deep green</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-dots.webp?v=6cd9afd9" alt="Share card option Dots: a 79% result on a dots style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Dots</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-edges.webp?v=3c11b95c" alt="Share card option Edges: a 79% result on a edges style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Edges</p></figcaption></figure><figure><img src="../image/FaceMate/facemate-card-lime.webp?v=0ba5ab8b" alt="Share card option Lime: a 79% result on a lime style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label">Lime</p></figcaption></figure><figure class="fm-pick"><img src="../image/FaceMate/facemate-card-mint.webp?v=9f163662" alt="Share card option Mint: a 79% result on a mint style background" width="540" height="960" loading="lazy"><figcaption><p class="pc-label"><span class="fm-hl">Mint, chosen</span></p></figcaption></figure></div></figure>
             </div>
         </div>
 
-        <div class="cg-row mt-text-media">
+        <div class="cg-row">
             <div class="cg-col col-12">
                 <div class="phone-grid pair">
                     <figure>
@@ -725,8 +728,8 @@ export function compareFaces(pointsA, pointsB) {
                         <figcaption class="image-caption">From the result to the card.</figcaption>
                     </figure>
                     <figure>
-                        <img class="fm-card-edge" src="../image/FaceMate/facemate-card.webp?v=76690f0b" alt="The FaceMate share card: two faces, 79%, Strikingly alike, and the line Top 3%. Couple goals, face edition." width="1080" height="1920" loading="lazy">
-                        <figcaption class="image-caption">The final card at full size.</figcaption>
+                        <img src="../image/FaceMate/facemate-card-story.webp?v=36845032" alt="The final FaceMate share card shown as an Instagram Story on the account jb.chill: two faces, 79%, Strikingly alike, and the line Top 3%. Couple goals, face edition." width="822" height="1740" loading="lazy">
+                        <figcaption class="image-caption">The final card in an Instagram Story.</figcaption>
                     </figure>
                 </div>
             </div>
@@ -761,10 +764,10 @@ export function compareFaces(pointsA, pointsB) {
 
         <div class="cg-row">
             <div class="cg-col col-8">
-                <figure class="pc pc-fm-lime" role="group" aria-label="Three next steps and why"><div class="pc-head"><p class="pc-title">Three next steps</p><p class="pc-sub">What I would test next, and why.</p></div><table class="pc-table"><thead><tr><th>Step</th><th>Why</th></tr></thead><tbody>
-                <tr><td>Tests with new users</td><td data-label="Why">So far, only people who know me have tried the flow.</td></tr>
-                <tr><td>Faces of mixed heritage</td><td data-label="Why">The fairness test covered seven groups. Faces of mixed heritage were not yet measured on their own.</td></tr>
-                <tr><td>More face sets</td><td data-label="Why">More face sets would show whether the 2.7-point gap holds.</td></tr></tbody></table></figure>
+                <figure class="pc pc-fm-lime" role="group" aria-label="Three next steps, why, and how I would test them"><div class="pc-head"><p class="pc-title">Three next steps</p><p class="pc-sub">What I would test next, why it matters, and how I would run each test.</p></div><table class="pc-table"><thead><tr><th>Step</th><th>Why</th><th>How I would test it</th></tr></thead><tbody>
+                <tr><td>Tests with new users</td><td data-label="Why">Friends and acquaintances caught bugs, but they knew the app well. New users would show where the flow is still unclear.</td><td data-label="How I would test it">Five to eight people use it on their own phones with no help from me. I note where they stop, then ask what their score meant to them.</td></tr>
+                <tr><td>Faces of mixed heritage</td><td data-label="Why">The fairness test covered FairFace's seven groups. Its labels put each face in one group, so faces of mixed heritage got no test of their own.</td><td data-label="How I would test it">I would use a face set where people name their own heritage, then check that their stranger scores sit inside the range of the seven groups.</td></tr>
+                <tr><td>More face sets</td><td data-label="Why">The 2.7-point gap comes from a single face set: 1,206 FairFace faces, with 152 to 202 faces in each of the seven groups.</td><td data-label="How I would test it">I would run the same stranger-pair test on a second balanced set. If the gap grows there, the 22 average faces would need more portraits behind them.</td></tr></tbody></table></figure>
                 <p class="section-description credits">Credits: face landmarks by ml5.js with the MediaPipe Face Mesh model. Average faces built from FairFace (Kärkkäinen and Joo, 2021), CC BY 4.0. Fredoka by Milena Brandão, SIL Open Font License. iPhone HEIC photos opened with heic-to.</p>
             </div>
         </div>
@@ -801,7 +804,7 @@ export function compareFaces(pointsA, pointsB) {
     </footer>
 
     <script src="../data.js?v=81ac8a13"></script>
-    <script src="../script.js?v=f8d5d0d3"></script>
+    <script src="../script.js?v=408bc63c"></script>
 </body>
 
 </html>

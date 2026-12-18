@@ -2119,12 +2119,23 @@
     /* the mint sits lighter and calmer than its neighbors, so a rose table head on it stands out as its own layer */
     .pc-fm-mint { --hue: 172; --dl: 1.6; --dc: -0.004; }
     .pc-fm-mint.pc-quiet { --dl: 0.6; }
-    /* behind white screens the mint steps darker, so the screens' edges read */
-    .pc-fm-mint.pc-deep { --dl: -2.2; --dc: 0.008; }
     .pc-fm-rose { --hue: 4; --dl: 0.69; --dc: -0.0041; }
-    /* behind the pale mint app screens the rose steps darker and stronger, so the screens stand apart from it */
-    .pc-fm-rose.pc-deep { --dl: -4.2; --dc: 0.014; }
-    :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid, .pc-fm-lime, .pc-fm-mint, .pc-fm-rose) {
+    /* a FaceMate chart that shows app screens takes a hue the brand never uses, so the green, lime, rose and mint screens
+       never blend into it: lilac, aqua, orchid, coral or apricot. Old blue and purple screens sit on
+       apricot. The panel is light but clearly colored, never a near gray (gray only behind wireframes), and the
+       screens' deep green edges set them apart */
+    .page-facemate .pc-app { --panel-l: 96.3; --panel-c: 0.03; }
+    /* lilac with more white in it, on every chart that uses it (user, 2026-12-18) */
+    .page-facemate .pc-app.pc-lilac { --dl: 1.4; --dc: -0.017; }
+    /* orchid, a pale pink-violet, picked by the user from the options sheet (2026-12-18); it replaced blush on every
+       chart that had it */
+    .pc-fm-orchid { --hue: 325; --dl: 1.4; --dc: -0.012; }
+    /* a soft coral for Three ways and Contrast, so the middle of the page does not alternate lilac and orchid (user,
+       2026-12-18) */
+    .pc-fm-coral { --hue: 25; --dl: 1.8; --dc: -0.015; }
+    /* a pale apricot for screen charts (user, 2026-12-18: it replaced butter, which replaced sky blue) */
+    .pc-fm-apricot { --hue: 62; --dl: 1.0; --dc: -0.008; }
+    :is(.pc-rose, .pc-coral, .pc-peach, .pc-sage, .pc-sea, .pc-teal, .pc-aqua, .pc-blue, .pc-peri, .pc-lilac, .pc-orchid, .pc-fm-lime, .pc-fm-mint, .pc-fm-rose, .pc-fm-orchid, .pc-fm-coral, .pc-fm-apricot) {
         --fill: oklch(calc((var(--panel-l) + var(--dl)) * 1%) calc(var(--panel-c) + var(--dc)) var(--hue));
     }
 
@@ -2888,6 +2899,12 @@
         margin-top: var(--chart-chart);
     }
 
+    /* a row of phones or a video under a chart sits the full text-to-media space below it, like the QR under Palet's
+       last chart. Neither box has a line box to subtract */
+    .cg-row:has(> .cg-col > .pc:last-child) + .cg-row:has(> .cg-col > :is(.phone-grid, .video-wrapper):first-child) {
+        margin-top: var(--text-media);
+    }
+
     /* a chart followed by a chart of another width, or a section's facts followed by a chart, reads as a new sub-topic.
        The gap matches the one above a large bold sub-head, as the eye sees it. The facts' last baseline sits 8.5px above
        their box. Another width means another column, or in the full row another size tier (or none) */
@@ -3519,18 +3536,13 @@
         gap: 48px;
     }
 
-    /* three layout options side by side, each a column: its name and note on top, then its two screens one under the
-       other at close to their drawn size, so the buttons and labels stay readable. The captions share one row, so the
-       screens start on one line. In a narrow chart each option takes a row, its two screens side by side */
-    /* the share card at full size gets a thin lime edge, so its pale mint does not melt into the white page */
-    .page-facemate .fm-card-edge {
-        box-sizing: border-box;
-        border: 2px solid var(--fm-lime);
-    }
 
+    /* three layout options side by side, each a column: its name and note on top, then its two screens one under the
+       other at the page's screen width, like every bare screen in a chart. The captions share one row, so the
+       screens start on one line. In a narrow chart each option takes a row, its two screens side by side */
     .pc-options {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 360px));
+        grid-template-columns: repeat(3, minmax(0, var(--screen)));
         justify-content: space-evenly;
         column-gap: 48px;
     }
@@ -3567,7 +3579,7 @@
         box-shadow: 0 0 0 1px rgba(7, 60, 51, 0.16);
     }
 
-    @container (max-width: 1000px) {
+    @container (max-width: 700px) {
         .pc-options {
             grid-template-columns: minmax(0, 1fr);
             row-gap: 56px;
@@ -3879,46 +3891,6 @@
         --fill: #feede4;
     }
 
-    /* the components board sits a step deeper and richer than a lilac chart, so the white parts on it stand out. The same
-       color is in its picture */
-    /* a deep panel in FaceMate's own deep green, for the one chart whose pictures are pale purple app screens. Every
-       text on it is light, and the title's highlighter is a lighter green, so the dark lime band never sits under white */
-    .pc-fm-deep {
-        --fill: #073c33;
-        --head: #fff;
-        --ink1: #fff;
-        --ink2: #e3f5ef;
-        --ink3: #cfe8df;
-    }
-
-    .page-facemate .pc-fm-deep .pc-title {
-        color: #fff;
-        background-image: linear-gradient(transparent 52%, #2f6b5b 52%, #2f6b5b 94%, transparent 94%);
-    }
-
-    .pc-fm-deep :is(.pc-label, .pc-note, .pc-sub, figcaption) {
-        color: inherit;
-    }
-
-    .pc-fm-deep .pc-label {
-        color: #fff;
-    }
-
-    .pc-fm-deep :is(.pc-note, .pc-sub) {
-        color: #cfe8df;
-    }
-
-    /* FaceMate's brand board is made on the app's mint, so the panel takes the same mint */
-    .pc-fm-board {
-        --fill: #eefaf4;
-    }
-
-    /* the early share-card styles use every FaceMate color (deep green, lime, mint and rose), so their panel is a cool
-       gray none of them uses, a step darker than the cards, and each card reads on its own */
-    .pc-fm-gray {
-        --fill: #dfe2e5;
-    }
-
     .pc-board.pc-lilac {
         --fill: #ede9f6;
     }
@@ -3990,24 +3962,111 @@
         box-shadow: 0 0 0 0.75px var(--edge);
     }
 
-    /* among options tried in the process, the one picked carries a thick brand edge (lime on the deep panel), so it
-       reads apart from the options that never reached the app */
     /* every app screen or picture shown without a phone frame gets an edge in FaceMate's deep green, 1.5 times the usual
        edge: screens, tall screen clips, option frames and the three phone layouts. The stages chart draws its own */
-    .page-facemate :is(.pc-screens :is(img, video), .pc-tall-clip, .pc-figs:not(.pc-stages) figure > img, .pc-options img) {
+    .page-facemate :is(.pc-screens :is(img, video), .pc-tall-clip, .pc-figs:not(.pc-stages) figure > img, .pc-options img, .fm-rounds img) {
         box-shadow: 0 0 0 1.125px var(--fm-brand);
     }
 
-    .page-facemate .pc-figs > figure.fm-pick > img {
-        box-shadow: 0 0 0 3px var(--fm-brand);
+    /* option charts (a row of candidates with one chosen): the candidates take a thin light gray edge, and the chosen
+       one a lime edge wrapped in a deep green edge, both as thin as the candidates', and its name carries the lime
+       highlighter (user, 2026-12-18) */
+    .page-facemate :is(.pc-figs, .pc-options):has(> .fm-pick) {
+        --cand-edge: 1px;
     }
 
-    .page-facemate .pc-fm-deep .pc-figs > figure.fm-pick > img {
-        box-shadow: 0 0 0 3px var(--fm-lime);
+    .page-facemate :is(.pc-figs, .pc-options):has(> .fm-pick) > figure:not(.fm-pick) > img {
+        box-shadow: 0 0 0 var(--cand-edge) #9ea5a1;
+    }
+
+    .page-facemate :is(.pc-figs, .pc-options) > figure.fm-pick > img {
+        --pick-edge: var(--cand-edge);
+        box-shadow: 0 0 0 var(--pick-edge) var(--fm-lime), 0 0 0 calc(var(--pick-edge) + var(--cand-edge)) var(--fm-brand);
+    }
+
+
+    /* a chosen option's name carries the lime highlighter of the chart titles */
+    .page-facemate .fm-hl {
+        background: linear-gradient(transparent 52%, var(--fm-lime) 52%, var(--fm-lime) 94%, transparent 94%);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
 
     .pc-screens figcaption {
         text-align: center;
+    }
+
+    /* the color rounds: five opening screens in a row, each with its round on top and its colors under it. All of it is
+       page text on the chart type scale (label, note, small), so nothing shrinks below 11px. The captions share one row
+       (subgrid), so the screens start on one line. Where five no longer fit, the rows wrap and stay centered. On a phone
+       two screens share a row */
+    .fm-rounds {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 170px);
+        justify-content: space-evenly;
+        gap: 48px 24px;
+    }
+
+    @container (max-width: 420px) {
+        .fm-rounds {
+            grid-template-columns: repeat(2, calc((100% - 24px) / 2));
+        }
+
+        /* the last round, alone on its row, sits in the middle at the same size as the others */
+        .fm-rounds > figure:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            width: calc((100% - 24px) / 2);
+            justify-self: center;
+        }
+    }
+
+    .fm-rounds > figure {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--fig-cap-gap, 16px);
+        justify-items: center;
+        margin: 0;
+        text-align: center;
+    }
+
+    .fm-rounds figcaption > * + * {
+        margin-top: 4px;
+    }
+
+    .fm-rounds img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 17px;
+    }
+
+    /* each round's colors: a chip with a deep green edge over its hex code */
+    .fm-pal {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 -16px;
+        font-size: var(--t-small);
+        line-height: var(--t-small-line);
+        color: var(--ink2);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fm-pal span {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+    }
+
+    .fm-pal span::before {
+        content: "";
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: inset 0 0 0 1.5px var(--fm-brand);
     }
 
     /* captions over the phones, where a long screen opens downward. Each phone shares its row's caption height (subgrid),
@@ -4085,6 +4144,11 @@
     }
 
     /* the hint under the phone, in the caption's teal, with an arrow that turns when the screen is open */
+    /* a chart that ends with "Show the whole screen" keeps 2.5 times the usual room under it (user, 2026-12-18) */
+    .page-facemate figure.pc > .pc-screens:has(.pc-tall):last-child {
+        margin-bottom: 39px;
+    }
+
     .pc-tall-hint {
         display: inline-flex;
         align-items: center;
@@ -4358,6 +4422,14 @@
         .pc-figs {
             --per-row: var(--narrow, var(--n, 3));
         }
+    }
+
+    /* a row of cards on the full window width keeps each card at its title width size, and the extra width goes into
+       the space between them (FaceMate's early card styles, user 2026-12-18) */
+    .page-facemate .fm-spread .pc-figs {
+        --row: var(--per-row, var(--n));
+        grid-template-columns: repeat(var(--row), calc((var(--size-title) - 2 * var(--pad-x) - (var(--row) - 1) * var(--fig-gap, 20px)) / var(--row)));
+        justify-content: space-between;
     }
 
     /* a sheet of busy screens (FaceMate's stages) keeps its pictures at a readable size: it takes the --narrow count
